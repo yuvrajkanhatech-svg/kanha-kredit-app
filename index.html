@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanha Kredit - Instant Loan Eligibility</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f7fb; margin: 0; padding: 20px; color: #1e293b; }
+    .container { max-width: 440px; margin: 20px auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    h2 { color: #0f172a; margin-top: 0; }
+    label { display: block; margin-top: 12px; font-size: 14px; font-weight: bold; }
+    input, select { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 15px; }
+    button { width: 100%; padding: 12px; margin-top: 16px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    .hidden { display: none; }
+    .consent { display: flex; align-items: flex-start; gap: 8px; margin-top: 14px; font-size: 12px; color: #475569; }
+    .consent input { width: auto; margin-top: 2px; }
+    .msg { margin-top: 12px; font-size: 14px; font-weight: bold; color: #16a34a; }
+    .err { color: #dc2626; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Kanha Kredit</h2>
+  <p style="font-size: 13px; color: #64748b;">RBI-Compliant Digital Lending Platform</p>
+
+  <!-- Step 1: Phone Login -->
+  <div id="login-section">
+    <label>Mobile Number (+91 ke saath)</label>
+    <input type="tel" id="phone" placeholder="+919876543210" />
+    <div id="recaptcha-container" style="margin-top: 10px;"></div>
+    <button onclick="sendOTP()">Send OTP</button>
+
+    <div id="otp-box" class="hidden">
+      <label>Enter 6-Digit OTP</label>
+      <input type="number" id="otp" placeholder="123456" />
+      <button onclick="verifyOTP()">Verify & Continue</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Loan Application Form -->
+  <div id="loan-section" class="hidden">
+    <label>Full Name (As per PAN)</label>
+    <input type="text" id="fullName" placeholder="e.g. Rahul Sharma" />
+
+    <label>PAN Number</label>
+    <input type="text" id="pan" placeholder="ABCDE1234F" style="text-transform: uppercase;" />
+
+    <label>Loan Amount (₹)</label>
+    <input type="number" id="amount" placeholder="50000" />
+
+    <label>Employment Type</label>
+    <select id="empType">
+      <option value="Salaried">Salaried</option>
+      <option value="Self-Employed">Self-Employed / Business</option>
+    </select>
+
+    <div class="consent">
+      <input type="checkbox" id="rbiConsent" />
+      <span>Main Kanha Yujalash Pvt. Ltd. (Kanha Kredit) ki <b>Privacy Policy</b> aur <b>Terms & Conditions</b> se sehmat hoon, aur apna credit score check karne ki anumati deta hoon.</span>
+    </div>
+
+    <button onclick="submitLead()">Check Eligibility & Submit</button>
+  </div>
+
+  <div id="status-msg" class="msg"></div>
+</div>
+
+<!-- Firebase Compat SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDOuqEgXCUQzINZuVlz-ymI-Qv524dLCEQ",
+    authDomain: "kanhakredit.firebaseapp.com",
+    projectId: "kanhakredit",
+    storageBucket: "kanhakredit.firebasestorage.app",
+    messagingSenderId: "1072843934824",
+    appId: "1:1072843934824:web:56f7bb40c4bad2dcdc3fdd",
+    measurementId: "G-H0GH68M4WN"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  let confirmationResult;
+
+  window.onload = function() {
+    window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+      'size': 'normal'
+    });
+  };
+
+  function showMsg(text, isError = false) {
+    const el = document.getElementById('status-msg');
+    el.innerText = text;
+    el.className = isError ? 'msg err' : 'msg';
+  }
+
+  function sendOTP() {
+    const phoneNumber = document.getElementById('phone').value.trim();
+    if (!phoneNumber.startsWith('+')) {
+      return showMsg("Kripya +91 ke saath number dalein.", true);
+    }
+    auth.signInWithPhoneNumber(phoneNumber, window.recaptchaVerifier)
+      .then((result) => {
+        confirmationResult = result;
+        document.getElementById('otp-box').classList.remove('hidden');
+        showMsg("OTP bhej diya gaya hai!");
+      }).catch((err) => {
+        showMsg("Error: " + err.message, true);
+      });
+  }
+
+  function verifyOTP() {
+    const code = document.getElementById('otp').value.trim();
+    confirmationResult.confirm(code).then((result) => {
+      document.getElementById('login-section').classList.add('hidden');
+      document.getElementById('loan-section').classList.remove('hidden');
+      showMsg("Login safal! Ab apni details bharein.");
+    }).catch((err) => {
+      showMsg("Galat OTP: " + err.message, true);
+    });
+  }
+
+  function submitLead() {
+    const user = auth.currentUser;
+    const name = document.getElementById('fullName').value.trim();
+    const pan = document.getElementById('pan').value.trim().toUpperCase();
+    const amount = Number(document.getElementById('amount').value);
+    const empType = document.getElementById('empType').value;
+    const consent = document.getElementById('rbiConsent').checked;
+
+    if (!name || !pan || !amount) return showMsg("Saari details bharna zaroori hai.", true);
+    if (!consent) return showMsg("Aage badhne ke liye RBI Consent checkbox tick karein.", true);
+
+    const timestamp = firebase.firestore.FieldValue.serverTimestamp();
+
+    Promise.all([
+      db.collection("leads").add({
+        uid: user.uid,
+        phone: user.phoneNumber,
+        name: name,
+        pan: pan,
+        amount: amount,
+        empType: empType,
+        consentGiven: true,
+        status: "New",
+        createdAt: timestamp
+      }),
+      db.collection("consent_logs").add({
+        uid: user.uid,
+        phone: user.phoneNumber,
+        consentText: "Accepted Kanha Kredit Privacy Policy, T&C, and Credit Check Consent",
+        acceptedAt: timestamp
+      })
+    ]).then(() => {
+      showMsg("Dhanyawad! Aapki loan application submit ho gayi hai.");
+    }).catch((err) => {
+      showMsg("Save error: " + err.message, true);
+    });
+  }
+</script>
+</body>
+</html>
