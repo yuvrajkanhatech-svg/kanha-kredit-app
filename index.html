@@ -41,6 +41,11 @@
     .kfs-box { background: #f8fafc; border: 1px dashed #94a3b8; padding: 12px; border-radius: 8px; margin-top: 14px; font-size: 13px; }
     .kfs-row { display: flex; justify-content: space-between; margin: 5px 0; }
 
+    /* Upload Box */
+    .upload-box { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; padding: 10px; margin-top: 8px; }
+    .upload-box input[type="file"] { border: none; padding: 4px 0; font-size: 12px; margin-top: 2px; }
+    .preview-img { width: 100%; max-height: 120px; object-fit: contain; margin-top: 8px; border-radius: 6px; border: 1px solid #cbd5e1; display: none; }
+
     /* Consent */
     .consent { display: flex; align-items: flex-start; gap: 8px; margin-top: 14px; font-size: 12px; color: #475569; }
     .consent input { width: auto; margin-top: 2px; }
@@ -62,7 +67,6 @@
 </div>
 
 <div class="container">
-  <!-- Progress Bar -->
   <div id="progress-bar" class="progress-wrap hidden">
     <div class="step-dot" id="dot-2">1</div>
     <div class="step-dot" id="dot-3">2</div>
@@ -112,11 +116,11 @@
     <div class="row">
       <div>
         <label>PAN Number</label>
-        <input type="text" id="pan" placeholder="ABCDE1234F" style="text-transform:uppercase;" />
+        <input type="text" id="pan" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase;" />
       </div>
       <div>
         <label>Pin Code</label>
-        <input type="number" id="pincode" placeholder="491441" />
+        <input type="text" id="pincode" placeholder="491441" maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
       </div>
     </div>
 
@@ -177,13 +181,13 @@
     <button class="btn-secondary" onclick="showStep(2)">← Edit Details</button>
   </div>
 
-  <!-- STEP 4: KYC & ADDRESS -->
+  <!-- STEP 4: KYC, SELFIE & PAN UPLOAD -->
   <div id="step-4" class="hidden">
-    <h2>KYC & Address Verification</h2>
-    <p class="sub">Apna Aadhaar aur current address bharein</p>
+    <h2>KYC & Document Upload</h2>
+    <p class="sub">Apna Aadhaar (last 4 digits), Selfie aur PAN upload karein</p>
 
-    <label>Aadhaar Number (Last 4 Digits for Verification)</label>
-    <input type="number" id="aadhaarLast4" placeholder="e.g. 4829" />
+    <label>Aadhaar Number (Sirf Last 4 Digits)</label>
+    <input type="text" id="aadhaarLast4" placeholder="e.g. 4829" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
 
     <label>Current Address</label>
     <input type="text" id="address" placeholder="House No, Street, Area" />
@@ -199,11 +203,23 @@
       </div>
     </div>
 
+    <div class="upload-box">
+      <label style="margin:0;">1. Upload Live Selfie (Photo)</label>
+      <input type="file" accept="image/*" capture="user" onchange="handleImageUpload(this, 'selfie')" />
+      <img id="prev-selfie" class="preview-img" />
+    </div>
+
+    <div class="upload-box">
+      <label style="margin:0;">2. Upload PAN Card Photo</label>
+      <input type="file" accept="image/*" onchange="handleImageUpload(this, 'pan')" />
+      <img id="prev-pan" class="preview-img" />
+    </div>
+
     <button class="btn-primary" onclick="goToBank()">Save KYC & Add Bank →</button>
     <button class="btn-secondary" onclick="showStep(3)">← Back to Offer</button>
   </div>
 
-  <!-- STEP 5: BANK DETAILS -->
+  <!-- STEP 5: BANK DETAILS & PROOF -->
   <div id="step-5" class="hidden">
     <h2>Bank Account Details</h2>
     <p class="sub">Loan amount isi bank account mein transfer hoga</p>
@@ -217,7 +233,7 @@
     <div class="row">
       <div>
         <label>IFSC Code</label>
-        <input type="text" id="ifsc" placeholder="SBIN0001234" style="text-transform:uppercase;" />
+        <input type="text" id="ifsc" placeholder="SBIN0001234" maxlength="11" style="text-transform:uppercase;" />
       </div>
       <div>
         <label>Bank Name</label>
@@ -225,7 +241,13 @@
       </div>
     </div>
 
-    <button class="btn-primary" onclick="submitFullApplication()">Submit Loan Application ✓</button>
+    <div class="upload-box">
+      <label style="margin:0;">3. Bank Passbook / Cancelled Cheque Photo</label>
+      <input type="file" accept="image/*" onchange="handleImageUpload(this, 'bank')" />
+      <img id="prev-bank" class="preview-img" />
+    </div>
+
+    <button class="btn-primary" id="submit-btn" onclick="submitFullApplication()">Submit Loan Application ✓</button>
     <button class="btn-secondary" onclick="showStep(4)">← Back to KYC</button>
   </div>
 
@@ -243,7 +265,7 @@
         <span id="tr-badge" class="status-pill">New</span>
       </div>
 
-      <div class="track-step completed"><div class="track-dot"></div><div><b>1. Application Submitted</b><br/><span style="font-size:12px; color:#64748b;">Details & RBI Consent received</span></div></div>
+      <div class="track-step completed"><div class="track-dot"></div><div><b>1. Application Submitted</b><br/><span style="font-size:12px; color:#64748b;">Details, Docs & RBI Consent received</span></div></div>
       <div class="track-step" id="ts-review"><div class="track-dot"></div><div><b>2. Under Verification (In Review)</b><br/><span style="font-size:12px; color:#64748b;">KYC & Lender Eligibility Check</span></div></div>
       <div class="track-step" id="ts-approved"><div class="track-dot"></div><div><b>3. Loan Approved</b><br/><span style="font-size:12px; color:#64748b;">Sanction letter & e-Mandate ready</span></div></div>
       <div class="track-step" id="ts-disbursed"><div class="track-dot"></div><div><b>4. Amount Disbursed</b><br/><span style="font-size:12px; color:#64748b;">Transferred to your bank account</span></div></div>
@@ -276,6 +298,7 @@
   const db = firebase.firestore();
   let confirmationResult;
   let currentStep = 1;
+  let uploadedDocs = { selfie: "", pan: "", bank: "" };
 
   window.onload = function() {
     window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { 'size': 'normal' });
@@ -300,9 +323,7 @@
   function showStep(n) {
     currentStep = n;
     showMsg("");
-    for (let i = 1; i <= 6; i++) {
-      document.getElementById('step-' + i).classList.add('hidden');
-    }
+    for (let i = 1; i <= 6; i++) document.getElementById('step-' + i).classList.add('hidden');
     document.getElementById('step-' + n).classList.remove('hidden');
 
     const pb = document.getElementById('progress-bar');
@@ -317,6 +338,32 @@
         else if (i === n) dot.classList.add('active');
       }
     }
+  }
+
+  // Auto-compress image to ~60KB JPEG Base64 for direct Firestore storage
+  function handleImageUpload(input, docKey) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const maxW = 700;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL('image/jpeg', 0.65);
+        uploadedDocs[docKey] = compressed;
+        const prev = document.getElementById('prev-' + docKey);
+        prev.src = compressed;
+        prev.style.display = 'block';
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
   }
 
   function sendOTP() {
@@ -337,9 +384,7 @@
       .catch((err) => showMsg("Galat OTP: " + err.message, true));
   }
 
-  function logout() {
-    auth.signOut();
-  }
+  function logout() { auth.signOut(); }
 
   function checkExistingLead(uid) {
     db.collection("leads").where("uid", "==", uid).orderBy("createdAt", "desc").limit(1)
@@ -366,7 +411,6 @@
     if (!name || !pan || !income) return showMsg("Name, PAN aur Monthly Income bharna zaroori hai.", true);
     if (!consent) return showMsg("Aage badhne ke liye RBI Consent tick karein.", true);
 
-    // Simple Moneyview-style eligibility formula (up to 10x monthly income, max ₹5,00,000)
     let maxEligible = Math.min(Math.max(income * 8, 25000), 500000);
     maxEligible = Math.floor(maxEligible / 5000) * 5000;
 
@@ -382,9 +426,9 @@
   function calculateEMI() {
     const P = Number(document.getElementById('loan-slider').value);
     const N = Number(document.getElementById('tenure-slider').value);
-    const r = 18 / 12 / 100; // 18% p.a. reducing
+    const r = 18 / 12 / 100;
     const emi = Math.round((P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1));
-    const pf = Math.round(P * 0.02 * 1.18); // 2% + 18% GST
+    const pf = Math.round(P * 0.02 * 1.18);
     const net = P - pf;
 
     document.getElementById('slider-amt-val').innerText = "₹" + P.toLocaleString('en-IN');
@@ -397,7 +441,9 @@
   function goToBank() {
     const aadhaar = document.getElementById('aadhaarLast4').value.trim();
     const addr = document.getElementById('address').value.trim();
-    if (!aadhaar || !addr) return showMsg("Aadhaar aur Address bharna zaroori hai.", true);
+    if (aadhaar.length !== 4) return showMsg("Aadhaar ke sirf last 4 digits bharein.", true);
+    if (!addr) return showMsg("Current Address bharna zaroori hai.", true);
+    if (!uploadedDocs.selfie || !uploadedDocs.pan) return showMsg("Kripya Selfie aur PAN Card dono upload karein.", true);
     document.getElementById('accName').value = document.getElementById('fullName').value.trim();
     showStep(5);
   }
@@ -407,6 +453,11 @@
     const accNo = document.getElementById('accNo').value.trim();
     const ifsc = document.getElementById('ifsc').value.trim().toUpperCase();
     if (!accNo || !ifsc) return showMsg("Bank Account Number aur IFSC Code bharna zaroori hai.", true);
+    if (!uploadedDocs.bank) return showMsg("Kripya Bank Passbook ya Cancelled Cheque photo upload karein.", true);
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.innerText = "Submitting...";
 
     const amount = Number(document.getElementById('loan-slider').value);
     const tenure = Number(document.getElementById('tenure-slider').value);
@@ -431,6 +482,9 @@
       bankName: document.getElementById('bankName').value.trim(),
       accountNo: accNo,
       ifsc: ifsc,
+      docSelfie: uploadedDocs.selfie,
+      docPan: uploadedDocs.pan,
+      docBank: uploadedDocs.bank,
       consentGiven: true,
       status: "New",
       createdAt: timestamp
@@ -445,10 +499,16 @@
         acceptedAt: timestamp
       })
     ]).then(() => {
+      btn.disabled = false;
+      btn.innerText = "Submit Loan Application ✓";
       renderTracker(leadData);
       showStep(6);
-      showMsg("Application successfully submitted!");
-    }).catch((err) => showMsg("Save Error: " + err.message, true));
+      showMsg("Application & Documents successfully submitted!");
+    }).catch((err) => {
+      btn.disabled = false;
+      btn.innerText = "Submit Loan Application ✓";
+      showMsg("Save Error: " + err.message, true);
+    });
   }
 
   function renderTracker(d) {
@@ -463,6 +523,7 @@
   }
 
   function startNewApplication() {
+    uploadedDocs = { selfie: "", pan: "", bank: "" };
     showStep(2);
   }
 </script>
