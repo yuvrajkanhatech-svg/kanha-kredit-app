@@ -45,12 +45,15 @@
     .badge-inactive { background: #fee2e2; color: #991b1b; }
 
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .toolbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
     /* Lead Details Modal */
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
-    .modal-box { background: #fff; width: 100%; max-width: 600px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }
+    .modal-box { background: #fff; width: 100%; max-width: 620px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }
     .modal-header { background: #0b192c; color: #d4af37; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
     .modal-header h3 { margin: 0; font-size: 17px; }
+    .modal-actions { display: flex; align-items: center; gap: 10px; }
     .modal-close { background: transparent; border: none; color: #fff; font-size: 22px; cursor: pointer; }
     .modal-body { padding: 18px 20px; font-size: 13px; }
     .detail-section { margin-bottom: 14px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #f8fafc; }
@@ -105,9 +108,12 @@
 
   <!-- Tab 1: Leads -->
   <div id="tab-leads" class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <div class="toolbar">
       <h3 style="margin:0;">Customer Loan Applications</h3>
-      <input type="text" id="lead-search" placeholder="Search Name, Phone or PAN..." style="max-width:260px; margin:0;" oninput="renderLeads()" />
+      <div class="toolbar-actions">
+        <input type="text" id="lead-search" placeholder="Search Name, Phone or PAN..." style="width:230px; margin:0; padding:8px;" oninput="renderLeads()" />
+        <button class="btn btn-green" style="padding:9px 14px;" onclick="exportLeadsCSV()">⬇ Export Excel (CSV)</button>
+      </div>
     </div>
     <table>
       <thead>
@@ -190,7 +196,10 @@
   <div class="modal-box">
     <div class="modal-header">
       <h3 id="m-title">Customer Details</h3>
-      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-actions">
+        <button class="btn btn-gold" onclick="printCurrentLead()">🖨 Print / PDF</button>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
     </div>
     <div class="modal-body" id="m-body"></div>
   </div>
@@ -217,6 +226,7 @@
   const db = firebase.firestore();
   let confirmationResult;
   let allLeads = [];
+  let currentLeadObj = null;
 
   window.onload = function() {
     window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { 'size': 'normal' });
@@ -368,9 +378,34 @@
     });
   }
 
+  function exportLeadsCSV() {
+    if (!allLeads.length) return alert("Export karne ke liye koi lead nahi hai.");
+    const headers = ["Date", "Name", "Phone", "DOB", "Gender", "PAN", "Aadhaar Last 4", "Pin Code", "Employment", "Monthly Income", "Loan Amount", "Tenure (Months)", "Address", "City", "State", "Bank Name", "Account No", "IFSC", "Status"];
+    const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+
+    const rows = allLeads.map(l => {
+      const dt = l.createdAt ? l.createdAt.toDate().toLocaleDateString('en-IN') : '';
+      return [
+        dt, l.name, l.phone, l.dob, l.gender, l.pan, l.aadhaarLast4, l.pincode,
+        l.empType, l.monthlyIncome, l.amount, l.tenure, l.address, l.city, l.state,
+        l.bankName, l.accountNo, l.ifsc, l.status
+      ].map(esc).join(",");
+    });
+
+    const csv = [headers.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Kanha_Kredit_Leads_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   function viewLead(id) {
     const l = allLeads.find(x => x.id === id);
     if (!l) return;
+    currentLeadObj = l;
     document.getElementById('m-title').innerText = (l.name || 'Customer') + " — Full Application";
     document.getElementById('m-body').innerHTML = `
       <div class="detail-section">
@@ -431,6 +466,76 @@
       </div>
     `;
     document.getElementById('lead-modal').classList.remove('hidden');
+  }
+
+  function printCurrentLead() {
+    if (!currentLeadObj) return;
+    const l = currentLeadObj;
+    const dt = l.createdAt ? l.createdAt.toDate().toLocaleString('en-IN') : '-';
+    const w = window.open("", "_blank");
+    w.document.write(`
+      <html>
+      <head>
+        <title>Kanha Kredit - ${l.name || 'Application'}</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 24px; color: #0f172a; }
+          .hdr { border-bottom: 3px solid #0b192c; padding-bottom: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+          .hdr h2 { margin: 0; color: #0b192c; }
+          .box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; margin-bottom: 14px; }
+          .box h4 { margin: 0 0 8px; color: #0b192c; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+          table { width: 100%; border-collapse: collapse; font-size: 13px; }
+          td { padding: 5px 8px; width: 50%; }
+          .docs { display: flex; gap: 12px; margin-top: 8px; }
+          .docs img { max-width: 180px; max-height: 140px; border: 1px solid #94a3b8; border-radius: 4px; }
+        </style>
+      </head>
+      <body>
+        <div class="hdr">
+          <div>
+            <h2>KANHA KREDIT</h2>
+            <small>Kanha Yujalash Pvt. Ltd. • Loan Application Form</small>
+          </div>
+          <div style="text-align:right; font-size:12px;">
+            <b>Date:</b> ${dt}<br/>
+            <b>Status:</b> ${l.status || 'New'}
+          </div>
+        </div>
+        <div class="box">
+          <h4>Personal & KYC Details</h4>
+          <table>
+            <tr><td><b>Name:</b> ${l.name || '-'}</td><td><b>Phone:</b> ${l.phone || '-'}</td></tr>
+            <tr><td><b>DOB / Gender:</b> ${l.dob || '-'} / ${l.gender || '-'}</td><td><b>PAN:</b> ${l.pan || '-'}</td></tr>
+            <tr><td><b>Aadhaar (Last 4):</b> XXXX-XXXX-${l.aadhaarLast4 || '----'}</td><td><b>Pin Code:</b> ${l.pincode || '-'}</td></tr>
+          </table>
+        </div>
+        <div class="box">
+          <h4>Loan, Income & Address</h4>
+          <table>
+            <tr><td><b>Loan Amount:</b> ₹${Number(l.amount || 0).toLocaleString('en-IN')}</td><td><b>Tenure:</b> ${l.tenure || '-'} Months</td></tr>
+            <tr><td><b>Employment:</b> ${l.empType || '-'}</td><td><b>Monthly Income:</b> ₹${Number(l.monthlyIncome || 0).toLocaleString('en-IN')}</td></tr>
+            <tr><td colspan="2"><b>Address:</b> ${l.address || '-'}, ${l.city || '-'}, ${l.state || '-'} (${l.pincode || '-'})</td></tr>
+          </table>
+        </div>
+        <div class="box">
+          <h4>Bank Account Details</h4>
+          <table>
+            <tr><td><b>Bank Name:</b> ${l.bankName || '-'}</td><td><b>Account No:</b> ${l.accountNo || '-'}</td></tr>
+            <tr><td><b>IFSC Code:</b> ${l.ifsc || '-'}</td><td><b>RBI Consent:</b> Accepted ✓</td></tr>
+          </table>
+        </div>
+        <div class="box">
+          <h4>Attached KYC Documents</h4>
+          <div class="docs">
+            ${l.docSelfie ? `<div><small>Selfie</small><br/><img src="${l.docSelfie}"/></div>` : ''}
+            ${l.docPan ? `<div><small>PAN Card</small><br/><img src="${l.docPan}"/></div>` : ''}
+            ${l.docBank ? `<div><small>Bank Proof</small><br/><img src="${l.docBank}"/></div>` : ''}
+          </div>
+        </div>
+        <script>window.onload = function(){ window.print(); }<\/script>
+      </body>
+      </html>
+    `);
+    w.document.close();
   }
 
   function closeModal() {
