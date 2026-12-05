@@ -48,7 +48,7 @@
 
     /* Lead Details Modal */
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
-    .modal-box { background: #fff; width: 100%; max-width: 580px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }
+    .modal-box { background: #fff; width: 100%; max-width: 600px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }
     .modal-header { background: #0b192c; color: #d4af37; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
     .modal-header h3 { margin: 0; font-size: 17px; }
     .modal-close { background: transparent; border: none; color: #fff; font-size: 22px; cursor: pointer; }
@@ -58,6 +58,8 @@
     .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .detail-item span { display: block; font-size: 11px; color: #64748b; }
     .detail-item b { color: #0f172a; }
+    .doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+    .doc-thumb { width: 100%; height: 85px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 1px solid #cbd5e1; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -409,12 +411,35 @@
           <div class="detail-item"><span>Status</span><b>${l.status || 'New'}</b></div>
         </div>
       </div>
+
+      <div class="detail-section">
+        <h4>Uploaded Documents (Click to Zoom)</h4>
+        <div class="doc-grid">
+          <div>
+            <span style="font-size:11px; color:#64748b;">Selfie</span><br/>
+            ${l.docSelfie ? `<img src="${l.docSelfie}" onclick="openDoc('${l.docSelfie}')" class="doc-thumb"/>` : '<i>Not uploaded</i>'}
+          </div>
+          <div>
+            <span style="font-size:11px; color:#64748b;">PAN Card</span><br/>
+            ${l.docPan ? `<img src="${l.docPan}" onclick="openDoc('${l.docPan}')" class="doc-thumb"/>` : '<i>Not uploaded</i>'}
+          </div>
+          <div>
+            <span style="font-size:11px; color:#64748b;">Bank Proof</span><br/>
+            ${l.docBank ? `<img src="${l.docBank}" onclick="openDoc('${l.docBank}')" class="doc-thumb"/>` : '<i>Not uploaded</i>'}
+          </div>
+        </div>
+      </div>
     `;
     document.getElementById('lead-modal').classList.remove('hidden');
   }
 
   function closeModal() {
     document.getElementById('lead-modal').classList.add('hidden');
+  }
+
+  function openDoc(src) {
+    const w = window.open("");
+    w.document.write(`<img src="${src}" style="max-width:100%; display:block; margin:auto;"/>`);
   }
 
   function updateLeadStatus(id, newStatus) {
