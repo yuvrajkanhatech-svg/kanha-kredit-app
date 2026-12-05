@@ -1,0 +1,17 @@
+{
+  "name": "Kanha Kredit - Instant Personal Loan",
+  "short_name": "Kanha Kredit",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0b192c",
+  "theme_color": "#0b192c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2830/2830284.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
