@@ -25,6 +25,7 @@
 
     .btn-primary { width: 100%; padding: 13px; margin-top: 18px; background: #0b192c; color: #d4af37; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
     .btn-primary:hover { background: #162a47; }
+    .btn-gold { width: 100%; padding: 13px; margin-top: 14px; background: #d4af37; color: #0b192c; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
     .btn-secondary { width: 100%; padding: 10px; margin-top: 10px; background: #e2e8f0; color: #334155; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
 
     .hidden { display: none !important; }
@@ -267,10 +268,11 @@
 
       <div class="track-step completed"><div class="track-dot"></div><div><b>1. Application Submitted</b><br/><span style="font-size:12px; color:#64748b;">Details, Docs & RBI Consent received</span></div></div>
       <div class="track-step" id="ts-review"><div class="track-dot"></div><div><b>2. Under Verification (In Review)</b><br/><span style="font-size:12px; color:#64748b;">KYC & Lender Eligibility Check</span></div></div>
-      <div class="track-step" id="ts-approved"><div class="track-dot"></div><div><b>3. Loan Approved</b><br/><span style="font-size:12px; color:#64748b;">Sanction letter & e-Mandate ready</span></div></div>
+      <div class="track-step" id="ts-approved"><div class="track-dot"></div><div><b>3. Loan Approved</b><br/><span style="font-size:12px; color:#64748b;">Sanction letter & KFS ready</span></div></div>
       <div class="track-step" id="ts-disbursed"><div class="track-dot"></div><div><b>4. Amount Disbursed</b><br/><span style="font-size:12px; color:#64748b;">Transferred to your bank account</span></div></div>
     </div>
 
+    <button id="sanction-btn" class="btn-gold hidden" onclick="downloadSanctionLetter()">📄 Download Sanction Letter & KFS (PDF)</button>
     <button class="btn-secondary" onclick="startNewApplication()">+ Apply for Another Loan</button>
   </div>
 
@@ -299,6 +301,7 @@
   let confirmationResult;
   let currentStep = 1;
   let uploadedDocs = { selfie: "", pan: "", bank: "" };
+  let currentTrackedLead = null;
 
   window.onload = function() {
     window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { 'size': 'normal' });
@@ -340,7 +343,6 @@
     }
   }
 
-  // Auto-compress image to ~60KB JPEG Base64 for direct Firestore storage
   function handleImageUpload(input, docKey) {
     const file = input.files[0];
     if (!file) return;
@@ -512,6 +514,7 @@
   }
 
   function renderTracker(d) {
+    currentTrackedLead = d;
     document.getElementById('tr-name').innerText = d.name || '-';
     document.getElementById('tr-amt').innerText = `₹${Number(d.amount || 0).toLocaleString('en-IN')} • ${d.tenure || 12} Months`;
     document.getElementById('tr-badge').innerText = d.status || 'New';
@@ -520,6 +523,84 @@
     document.getElementById('ts-review').classList.toggle('completed', ['In Review', 'Approved', 'Disbursed'].includes(s));
     document.getElementById('ts-approved').classList.toggle('completed', ['Approved', 'Disbursed'].includes(s));
     document.getElementById('ts-disbursed').classList.toggle('completed', s === 'Disbursed');
+
+    // Show Sanction Letter button when Approved or Disbursed
+    const sanctionBtn = document.getElementById('sanction-btn');
+    if (['Approved', 'Disbursed'].includes(s)) {
+      sanctionBtn.classList.remove('hidden');
+    } else {
+      sanctionBtn.classList.add('hidden');
+    }
+  }
+
+  function downloadSanctionLetter() {
+    if (!currentTrackedLead) return;
+    const l = currentTrackedLead;
+    const P = Number(l.amount || 0);
+    const N = Number(l.tenure || 12);
+    const r = 18 / 12 / 100;
+    const emi = Math.round((P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1));
+    const pf = Math.round(P * 0.02 * 1.18);
+    const net = P - pf;
+    const totalPayable = emi * N;
+    const today = new Date().toLocaleDateString('en-IN');
+
+    const w = window.open("", "_blank");
+    w.document.write(`
+      <html>
+      <head>
+        <title>Sanction Letter & KFS - ${l.name || 'Customer'}</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 28px; color: #0f172a; line-height: 1.5; }
+          .hdr { border-bottom: 3px solid #0b192c; padding-bottom: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
+          .hdr h1 { margin: 0; color: #0b192c; font-size: 22px; }
+          .badge { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 12px; }
+          table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+          th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+          th { background: #f8fafc; color: #0b192c; width: 42%; }
+          .terms { font-size: 12px; color: #475569; margin-top: 16px; border-top: 1px dashed #94a3b8; padding-top: 10px; }
+        </style>
+      </head>
+      <body>
+        <div class="hdr">
+          <div>
+            <h1>KANHA KREDIT</h1>
+            <small><b>Kanha Yujalash Pvt. Ltd.</b> • UDYAM-CG-15-0041488 • kanhayujalash@gmail.com</small>
+          </div>
+          <div style="text-align:right; font-size:12px;">
+            <span class="badge">${l.status || 'Approved'}</span><br/>
+            <b>Date:</b> ${today}
+          </div>
+        </div>
+
+        <h3 style="text-align:center; color:#0b192c; margin-bottom:6px;">LOAN SANCTION LETTER & KEY FACT STATEMENT (KFS)</h3>
+        <p style="font-size:13px;">Dear <b>${l.name || 'Customer'}</b>, we are pleased to inform you that your personal loan application has been approved subject to the following terms:</p>
+
+        <table>
+          <tr><th>Applicant Name</th><td>${l.name || '-'}</td></tr>
+          <tr><th>Mobile / PAN</th><td>${l.phone || '-'} / ${l.pan || '-'}</td></tr>
+          <tr><th>Address</th><td>${l.address || '-'}, ${l.city || '-'}, ${l.state || '-'} (${l.pincode || '-'})</td></tr>
+          <tr><th>Sanctioned Loan Amount</th><td><b>₹${P.toLocaleString('en-IN')}</b></td></tr>
+          <tr><th>Loan Tenure</th><td>${N} Months</td></tr>
+          <tr><th>Rate of Interest (Reducing)</th><td>18% p.a.</td></tr>
+          <tr><th>Monthly EMI</th><td><b>₹${emi.toLocaleString('en-IN')}</b></td></tr>
+          <tr><th>Processing Fee (2% + 18% GST)</th><td>₹${pf.toLocaleString('en-IN')}</td></tr>
+          <tr><th>Net Disbursal Amount</th><td><b style="color:#16a34a;">₹${net.toLocaleString('en-IN')}</b></td></tr>
+          <tr><th>Total Repayment Amount</th><td>₹${totalPayable.toLocaleString('en-IN')}</td></tr>
+          <tr><th>Disbursal Bank Account</th><td>${l.bankName || '-'} • A/C: ${l.accountNo || '-'} • IFSC: ${l.ifsc || '-'}</td></tr>
+        </table>
+
+        <div class="terms">
+          <b>Important Terms (RBI Digital Lending Guidelines):</b><br/>
+          1. This Sanction Letter & KFS is generated digitally by Kanha Yujalash Pvt. Ltd. (LSP) on behalf of its partnered Regulated Entity (Bank/NBFC).<br/>
+          2. A cooling-off / look-up period of 3 days applies from the date of loan disbursal.<br/>
+          3. This is a computer-generated document and does not require a physical signature.
+        </div>
+        <script>window.onload = function(){ window.print(); }<\/script>
+      </body>
+      </html>
+    `);
+    w.document.close();
   }
 
   function startNewApplication() {
