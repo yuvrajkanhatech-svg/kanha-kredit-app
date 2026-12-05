@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kanha Kredit - Instant Personal Loan</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b192c" />
   <style>
     * { box-sizing: border-box; }
     body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f5f9; margin: 0; color: #0f172a; }
@@ -524,7 +526,6 @@
     document.getElementById('ts-approved').classList.toggle('completed', ['Approved', 'Disbursed'].includes(s));
     document.getElementById('ts-disbursed').classList.toggle('completed', s === 'Disbursed');
 
-    // Show Sanction Letter button when Approved or Disbursed
     const sanctionBtn = document.getElementById('sanction-btn');
     if (['Approved', 'Disbursed'].includes(s)) {
       sanctionBtn.classList.remove('hidden');
@@ -606,6 +607,10 @@
   function startNewApplication() {
     uploadedDocs = { selfie: "", pan: "", bank: "" };
     showStep(2);
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
   }
 </script>
 </body>
