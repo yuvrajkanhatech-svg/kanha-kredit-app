@@ -37,7 +37,6 @@
       position: relative;
     }
 
-    /* 1-Second Splash */
     .splash-screen {
       position: fixed;
       inset: 0;
@@ -70,7 +69,6 @@
     .splash-title { font-size: 24px; font-weight: 900; letter-spacing: 0.5px; margin: 0; }
     .splash-sub { font-size: 12px; color: #d1fae5; margin-top: 6px; font-weight: 600; }
 
-    /* Top Brand Bar */
     .top-brand-bar {
       background: #fff;
       padding: 12px 16px 8px;
@@ -141,7 +139,6 @@
     .content { padding: 14px 16px; }
     .hidden { display: none !important; }
 
-    /* Side Drawer Menu */
     .drawer-overlay {
       position: fixed;
       inset: 0;
@@ -181,7 +178,6 @@
     .drawer-item:hover { background: #f8fafc; }
     .new-tag { background: #fef3c7; color: #b45309; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; margin-left: 6px; }
 
-    /* Cards */
     .hero-card {
       background: linear-gradient(135deg, #064e3b 0%, #047857 58%, #10b981 100%);
       color: #fff;
@@ -272,12 +268,12 @@
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .btn-primary { width: 100%; padding: 13px; margin-top: 13px; background: var(--emerald); color: #fff; border: none; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .btn-primary:disabled, .btn-gold:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-google { width: 100%; padding: 12px; margin-top: 10px; background: #fff; color: var(--text); border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
     .btn-secondary { width: 100%; padding: 10px; margin-top: 8px; background: #f1f5f9; color: #334155; border: none; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn-gold { width: 100%; padding: 12px; margin-top: 10px; background: var(--gold); color: #0f172a; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
     .divider { text-align: center; font-size: 11px; font-weight: 700; color: #94a3b8; margin: 14px 0 6px; }
 
-    /* Loan Overview Row Buttons */
     .list-row-btn {
       width: 100%;
       background: #fff;
@@ -339,14 +335,12 @@
 </head>
 <body>
 <div class="app-shell">
-  <!-- 1 SECOND SPLASH -->
   <div id="splash-screen" class="splash-screen">
     <div class="splash-logo-box"><img src="/logo.png" alt="Kanha Kredit" /></div>
     <h1 class="splash-title">KANHA KREDIT</h1>
     <div class="splash-sub">Kanha Yujalash Pvt. Ltd.</div>
   </div>
 
-  <!-- SIDE DRAWER MENU -->
   <div id="drawer-overlay" class="drawer-overlay hidden" onclick="if(event.target===this) toggleDrawer(false)">
     <div class="drawer-panel">
       <div class="drawer-head">
@@ -364,7 +358,6 @@
     </div>
   </div>
 
-  <!-- TOP BRAND BAR -->
   <div class="top-brand-bar">
     <div class="brand-left">
       <button class="menu-btn hidden" id="menu-btn" onclick="toggleDrawer(true)">☰</button>
@@ -381,14 +374,12 @@
     </div>
   </div>
 
-  <!-- GREETING STRIP -->
   <div class="greeting-strip">
     <div class="greeting-text" id="greeting-title">Namaste! 👋</div>
     <div class="verified-pill" id="verified-badge">● Secure</div>
   </div>
 
   <div class="content">
-    <!-- LOGIN + MANDATORY MOBILE OTP -->
     <div id="login-view" class="panel hidden">
       <div class="hero-card" style="margin-bottom:14px;">
         <span class="hero-badge">KANHA YUJALASH PVT. LTD.</span>
@@ -407,7 +398,7 @@
       <div id="otp-verify-box" class="hidden" style="margin-top:8px;">
         <label>Enter 6-Digit OTP</label>
         <input type="text" id="otp-code" placeholder="123456" maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
-        <button class="btn-gold" onclick="verifyCustomerOTP()">Verify OTP &amp; Continue →</button>
+        <button class="btn-gold" id="verify-otp-btn" onclick="verifyCustomerOTP()">Verify OTP &amp; Continue →</button>
       </div>
 
       <div id="google-login-wrap">
@@ -419,7 +410,6 @@
       </div>
     </div>
 
-    <!-- HOME SCREEN -->
     <div id="home-view" class="hidden">
       <div class="hero-card">
         <div class="hero-top">
@@ -480,7 +470,6 @@
       </div>
     </div>
 
-    <!-- LOAN OVERVIEW & EMI DETAILS (MONEYVIEW STYLE) -->
     <div id="overview-tab-view" class="hidden">
       <div class="panel">
         <h3 style="margin:0 0 12px;">Loan Overview</h3>
@@ -500,7 +489,6 @@
       <button class="btn-secondary" onclick="goHome()">← Back to Home</button>
     </div>
 
-    <!-- REFER & EARN (REFERENCE SCHEME) -->
     <div id="referral-tab-view" class="hidden">
       <div class="panel" style="text-align:center;">
         <div class="icon-sq sq-purple" style="margin:0 auto 10px;">🎁</div>
@@ -515,12 +503,11 @@
       </div>
     </div>
 
-    <!-- HELP & SUPPORT / FAQS -->
     <div id="help-tab-view" class="hidden">
       <div class="panel">
         <h3 style="margin:0 0 10px;">Help &amp; Support (FAQs)</h3>
         <p style="font-size:13px; line-height:1.6;">
-          <b>1. Loan kitne samay mein milta hai?</b><br/>KYC aur verification ke baad turant bank account mein transfer hota hai.<br/><br/>
+          <b>1. Loan kitne samay mein milta hai?</b><br/>KYC aur verification ke baad bank account mein transfer hota hai.<br/><br/>
           <b>2. EMI kaise pay karein?</b><br/>Aap Loan Overview mein jakar UPI ya Auto-Debit se EMI pay kar sakte hain.<br/><br/>
           <b>3. Support Email:</b> kanhayujalash@gmail.com
         </p>
@@ -528,7 +515,6 @@
       </div>
     </div>
 
-    <!-- ABOUT KANHA KREDIT -->
     <div id="about-tab-view" class="hidden">
       <div class="panel">
         <h3 style="margin:0 0 10px;">About Kanha Kredit</h3>
@@ -541,7 +527,6 @@
       </div>
     </div>
 
-    <!-- LOANS TAB -->
     <div id="loans-tab-view" class="hidden">
       <div class="panel">
         <h3 style="margin:0 0 10px;">Available Loan Products</h3>
@@ -558,7 +543,6 @@
       </div>
     </div>
 
-    <!-- CREDIT SCORE TAB -->
     <div id="credit-tab-view" class="hidden">
       <div class="panel" style="text-align:center;">
         <div style="font-size:12px; font-weight:700; color:var(--muted);">CREDIT SCORE</div>
@@ -568,7 +552,6 @@
       </div>
     </div>
 
-    <!-- PROFILE TAB -->
     <div id="profile-tab-view" class="hidden">
       <div class="panel">
         <h3 style="margin:0 0 10px;">My Profile</h3>
@@ -583,7 +566,6 @@
       </div>
     </div>
 
-    <!-- LOAN WIZARD -->
     <div id="wizard-view" class="panel hidden">
       <div class="progress-wrap">
         <div class="step-dot" id="dot-2">1</div>
@@ -696,7 +678,6 @@
     <div id="status-msg" class="msg"></div>
   </div>
 
-  <!-- BOTTOM 4-TAB BAR (HIDDEN UNTIL LOGGED IN + OTP VERIFIED) -->
   <nav class="bottom-nav hidden" id="bottom-nav">
     <button class="nav-btn active" id="nav-home" onclick="goHome()"><span>🏠</span><span id="nl-home">Home</span></button>
     <button class="nav-btn" id="nav-loans" onclick="openLoansTab()"><span>💰</span><span id="nl-loans">Loans</span></button>
@@ -730,6 +711,14 @@
   let recaptchaWidget = null;
   let splashDone = false;
 
+  function calcMonthlyEMI(P, N = 12) {
+    const amt = Number(P || 0);
+    const months = Math.max(1, Number(N || 12));
+    if (!amt) return 0;
+    const r = 18 / 12 / 100;
+    return Math.round((amt * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1));
+  }
+
   function triggerSplashThenRoute(user) {
     const splash = document.getElementById('splash-screen');
     splash.classList.remove('hidden');
@@ -760,7 +749,6 @@
 
     const phoneLinked = !!user.phoneNumber || sessionStorage.getItem('kk_otp_verified_' + user.uid) === '1';
     if (!phoneLinked) {
-      // Google login ke baad bhi Mobile OTP mandatory
       nav.classList.add('hidden');
       menuBtn.classList.add('hidden');
       showLogin();
@@ -818,8 +806,7 @@
 
   function updateHomeSlider() {
     const P = Number(document.getElementById('home-amt-slider').value);
-    const r = 18 / 12 / 100;
-    const emi = Math.round((P * r * Math.pow(1 + r, 12)) / (Math.pow(1 + r, 12) - 1));
+    const emi = calcMonthlyEMI(P, 12);
     document.getElementById('home-slider-amt').innerText = "₹" + P.toLocaleString('en-IN');
     document.getElementById('home-emi-pill').innerText = "EMI: ₹" + emi.toLocaleString('en-IN') + "/mo";
   }
@@ -836,6 +823,8 @@
   function sendCustomerOTP() {
     const ph = document.getElementById('login-phone').value.trim();
     if (ph.length !== 10) return showMsg("10-digit mobile number dalein.", true);
+    const btn = document.getElementById('send-otp-btn');
+    btn.disabled = true;
     try {
       if (!recaptchaWidget) {
         recaptchaWidget = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'normal' });
@@ -847,11 +836,16 @@
         : auth.signInWithPhoneNumber(phoneStr, recaptchaWidget);
 
       promise.then((res) => {
+        btn.disabled = false;
         otpConfirmation = res;
         document.getElementById('otp-verify-box').classList.remove('hidden');
         showMsg("OTP bhej diya gaya hai.");
-      }).catch((err) => showMsg("OTP Error: " + err.message, true));
+      }).catch((err) => {
+        btn.disabled = false;
+        showMsg("OTP Error: " + err.message, true);
+      });
     } catch (e) {
+      btn.disabled = false;
       showMsg("OTP Error: " + e.message, true);
     }
   }
@@ -860,8 +854,11 @@
     const code = document.getElementById('otp-code').value.trim();
     const ph = document.getElementById('login-phone').value.trim();
     if (!otpConfirmation || code.length < 4) return showMsg("Sahi OTP dalein.", true);
+    const btn = document.getElementById('verify-otp-btn');
+    btn.disabled = true;
     otpConfirmation.confirm(code)
       .then((res) => {
+        btn.disabled = false;
         const u = res.user || auth.currentUser;
         if (u) {
           sessionStorage.setItem('kk_otp_verified_' + u.uid, '1');
@@ -869,7 +866,10 @@
         }
         applyAuthRoute(u);
       })
-      .catch((err) => showMsg("Invalid OTP: " + err.message, true));
+      .catch((err) => {
+        btn.disabled = false;
+        showMsg("Invalid OTP: " + err.message, true);
+      });
   }
 
   function loginWithGoogle() {
@@ -918,8 +918,7 @@
     if (l) {
       const P = Number(l.amount || 0);
       const N = Number(l.tenure || 12);
-      const r = 18 / 12 / 100;
-      const emi = P ? Math.round((P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1)) : 0;
+      const emi = calcMonthlyEMI(P, N);
       document.getElementById('ov-amount').innerText = "₹" + P.toLocaleString('en-IN');
       document.getElementById('ov-emi').innerText = "₹" + emi.toLocaleString('en-IN');
       document.getElementById('ov-id').innerText = l.lspRefId || "--";
@@ -928,7 +927,7 @@
   }
 
   function payEmiUpiInfo() {
-    showMsg("UPI EMI payment option active loan disbursement ke baad enabled hoga.");
+    showMsg("UPI EMI payment option loan disbursement ke baad active hoga.");
   }
 
   function shareReferral() {
@@ -936,9 +935,10 @@
     const text = `Kanha Kredit par instant loan ke liye apply karein! Mera Referral Code use karein: ${code} — https://app.kanhayujalash.in`;
     if (navigator.share) {
       navigator.share({ title: "Kanha Kredit", text }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => showMsg("Referral link copy ho gaya!"));
     } else {
-      navigator.clipboard?.writeText(text);
-      showMsg("Referral link copy ho gaya!");
+      showMsg("Referral Code: " + code);
     }
   }
 
@@ -1031,14 +1031,15 @@
       slider.value = Math.min(homeChosen, maxEligible);
       calculateEMI();
       showStep(3);
-    }).catch(() => { showStep(3); });
+    }).catch((err) => {
+      showMsg("Check Error: " + err.message, true);
+    });
   }
 
   function calculateEMI() {
     const P = Number(document.getElementById('loan-slider').value);
     const N = Number(document.getElementById('tenure-slider').value);
-    const r = 18 / 12 / 100;
-    const emi = Math.round((P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1));
+    const emi = calcMonthlyEMI(P, N);
     const pf = Math.round(P * 0.02 * 1.18);
     document.getElementById('slider-amt-val').innerText = "₹" + P.toLocaleString('en-IN');
     document.getElementById('slider-tenure-val').innerText = N + " Months";
@@ -1059,6 +1060,7 @@
 
   function submitFullApplication() {
     const user = auth.currentUser;
+    if (!user) return showLogin();
     const accNo = document.getElementById('accNo').value.trim();
     const ifsc = document.getElementById('ifsc').value.trim().toUpperCase();
     if (!accNo || !ifsc) return showMsg("Bank Account Number aur IFSC Code zaroori hai.", true);
@@ -1139,6 +1141,10 @@
         btn.innerText = "Submit Application ✓";
         showMsg("Save Error: " + err.message, true);
       });
+    }).catch((err) => {
+      btn.disabled = false;
+      btn.innerText = "Submit Application ✓";
+      showMsg("Check Error: " + err.message, true);
     });
   }
 
@@ -1159,8 +1165,7 @@
     const l = currentTrackedLead;
     const P = Number(l.amount || 0);
     const N = Number(l.tenure || 12);
-    const r = 18 / 12 / 100;
-    const emi = Math.round((P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1));
+    const emi = calcMonthlyEMI(P, N);
     const pf = Math.round(P * 0.02 * 1.18);
     const w = window.open("", "_blank");
     w.document.write(`<html><body><h2>KANHA KREDIT - LOAN STATEMENT</h2><p>Ref: ${l.lspRefId || '--'} | Name: ${l.name} | Amount: ₹${P.toLocaleString('en-IN')} | EMI: ₹${emi.toLocaleString('en-IN')} | PF: ₹${pf.toLocaleString('en-IN')}</p><script>window.onload = function(){ window.print(); }<\/script></body></html>`);
