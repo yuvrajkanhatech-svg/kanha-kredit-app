@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanha Kredit - Admin & Team Portal</title>
+  <title>Kanha Kredit - LSP Admin & Team Portal</title>
   <link rel="icon" type="image/png" href="/logo.png" />
   <style>
     * { box-sizing: border-box; }
@@ -81,7 +81,7 @@
 
 <!-- Login Section -->
 <div id="login-view" class="login-box">
-  <h2>Admin & Team Portal</h2>
+  <h2>LSP Admin & Team Portal</h2>
   <p style="font-size: 13px; color: #64748b;">Sirf authorized Kanha Yujalash Pvt. Ltd. team ke liye</p>
   <button class="btn-google" onclick="loginWithGoogle()">
     <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" height="20" alt="G" />
@@ -93,13 +93,13 @@
 <!-- Dashboard Section -->
 <div id="dashboard-view" class="container hidden">
   <div class="stats">
-    <div class="stat-card"><span>Total Leads</span><h3 id="stat-leads">0</h3></div>
+    <div class="stat-card"><span>Total LSP Leads</span><h3 id="stat-leads">0</h3></div>
     <div class="stat-card"><span>Total Loan Volume (₹)</span><h3 id="stat-amount">0</h3></div>
     <div class="stat-card" id="stat-team-card"><span>Active Team Members</span><h3 id="stat-team">0</h3></div>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('leads', this)">Loan Leads</button>
+    <button class="tab-btn active" onclick="switchTab('leads', this)">LSP Loan Leads</button>
     <button class="tab-btn hidden" id="tab-btn-team" onclick="switchTab('team', this)">Team (500-User RBAC)</button>
     <button class="tab-btn hidden" id="tab-btn-consents" onclick="switchTab('consents', this)">RBI Consent Logs</button>
   </div>
@@ -107,9 +107,14 @@
   <!-- Tab 1: Leads -->
   <div id="tab-leads" class="card">
     <div class="toolbar">
-      <h3 style="margin:0;">Customer Loan Applications</h3>
+      <h3 style="margin:0;">LSP Customer Applications</h3>
       <div class="toolbar-actions">
-        <input type="text" id="lead-search" placeholder="Search Name, Phone or PAN..." style="width:230px; margin:0; padding:8px;" oninput="renderLeads()" />
+        <select id="product-filter" style="width:150px; margin:0; padding:8px;" onchange="renderLeads()">
+          <option value="ALL">All Products</option>
+          <option value="Personal Loan">Personal Loan</option>
+          <option value="Business Loan">Business Loan</option>
+        </select>
+        <input type="text" id="lead-search" placeholder="Search Ref, Name, Phone or PAN..." style="width:230px; margin:0; padding:8px;" oninput="renderLeads()" />
         <button id="export-csv-btn" class="btn btn-green hidden" style="padding:9px 14px;" onclick="exportLeadsCSV()">⬇ Export Excel (CSV)</button>
       </div>
     </div>
@@ -117,11 +122,12 @@
       <thead>
         <tr>
           <th>Date</th>
+          <th>LSP Ref</th>
           <th>Customer Name</th>
           <th>Phone</th>
           <th>PAN</th>
           <th>Amount (₹)</th>
-          <th>Type</th>
+          <th>Product</th>
           <th>Status</th>
           <th>Details</th>
         </tr>
@@ -179,8 +185,9 @@
       <thead>
         <tr>
           <th>Timestamp</th>
+          <th>LSP Ref</th>
           <th>Phone</th>
-          <th>UID</th>
+          <th>Product</th>
           <th>Consent Text</th>
         </tr>
       </thead>
@@ -260,7 +267,6 @@
         document.getElementById('dashboard-view').classList.remove('hidden');
         document.getElementById('header-user').classList.remove('hidden');
 
-        // Role-Based Visibility
         const isSuper = (d.role === "super_admin");
         document.getElementById('tab-btn-team').classList.toggle('hidden', !isSuper);
         document.getElementById('tab-btn-consents').classList.toggle('hidden', !isSuper);
@@ -341,8 +347,9 @@
         tbody.innerHTML += `
           <tr>
             <td>${dt}</td>
+            <td><b>${d.lspRefId || '-'}</b></td>
             <td>${d.phone || '-'}</td>
-            <td style="font-size:11px; color:#64748b;">${d.uid || '-'}</td>
+            <td>${d.loanProduct || 'Personal Loan'}</td>
             <td>${d.consentText || '-'}</td>
           </tr>`;
       });
@@ -351,22 +358,29 @@
 
   function renderLeads() {
     const q = document.getElementById('lead-search').value.toLowerCase();
+    const prod = document.getElementById('product-filter').value;
     const tbody = document.getElementById('leads-tbody');
     tbody.innerHTML = "";
-    allLeads.filter(l =>
-      (l.name || '').toLowerCase().includes(q) ||
-      (l.phone || '').toLowerCase().includes(q) ||
-      (l.pan || '').toLowerCase().includes(q)
-    ).forEach(l => {
+    allLeads.filter(l => {
+      const itemProd = l.loanProduct || 'Personal Loan';
+      const matchProd = (prod === 'ALL') || (itemProd === prod);
+      const matchSearch =
+        (l.name || '').toLowerCase().includes(q) ||
+        (l.phone || '').toLowerCase().includes(q) ||
+        (l.pan || '').toLowerCase().includes(q) ||
+        (l.lspRefId || '').toLowerCase().includes(q);
+      return matchProd && matchSearch;
+    }).forEach(l => {
       const dt = l.createdAt ? l.createdAt.toDate().toLocaleDateString('en-IN') : '-';
       tbody.innerHTML += `
         <tr>
           <td>${dt}</td>
+          <td><b>${l.lspRefId || '-'}</b></td>
           <td><b>${l.name || '-'}</b></td>
           <td>${l.phone || '-'}</td>
           <td>${l.pan || '-'}</td>
           <td>₹${Number(l.amount || 0).toLocaleString('en-IN')}</td>
-          <td>${l.empType || '-'}</td>
+          <td>${l.loanProduct || 'Personal Loan'}</td>
           <td>
             <select onchange="updateLeadStatus('${l.id}', this.value)" style="padding:5px; margin:0; width:auto;">
               ${['New', 'In Review', 'Approved', 'Rejected', 'Disbursed'].map(s =>
@@ -381,15 +395,15 @@
 
   function exportLeadsCSV() {
     if (!allLeads.length) return alert("Export karne ke liye koi lead nahi hai.");
-    const headers = ["Date", "Name", "Phone", "DOB", "Gender", "PAN", "Aadhaar Last 4", "Pin Code", "Employment", "Monthly Income", "Loan Amount", "Tenure (Months)", "Address", "City", "State", "Bank Name", "Account No", "IFSC", "Status"];
+    const headers = ["Date", "LSP Ref ID", "Loan Product", "Name", "Phone", "DOB", "Gender", "PAN", "Aadhaar Last 4", "Pin Code", "Employment", "Monthly Income", "Loan Amount", "Tenure (Months)", "Address", "City", "State", "Bank Name", "Account No", "IFSC", "Status"];
     const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
 
     const rows = allLeads.map(l => {
       const dt = l.createdAt ? l.createdAt.toDate().toLocaleDateString('en-IN') : '';
       return [
-        dt, l.name, l.phone, l.dob, l.gender, l.pan, l.aadhaarLast4, l.pincode,
-        l.empType, l.monthlyIncome, l.amount, l.tenure, l.address, l.city, l.state,
-        l.bankName, l.accountNo, l.ifsc, l.status
+        dt, l.lspRefId || '', l.loanProduct || 'Personal Loan', l.name, l.phone, l.dob, l.gender,
+        l.pan, l.aadhaarLast4, l.pincode, l.empType, l.monthlyIncome, l.amount, l.tenure,
+        l.address, l.city, l.state, l.bankName, l.accountNo, l.ifsc, l.status
       ].map(esc).join(",");
     });
 
@@ -398,7 +412,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Kanha_Kredit_Leads_${new Date().toISOString().slice(0,10)}.csv`;
+    a.download = `Kanha_Kredit_LSP_Leads_${new Date().toISOString().slice(0,10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -407,11 +421,13 @@
     const l = allLeads.find(x => x.id === id);
     if (!l) return;
     currentLeadObj = l;
-    document.getElementById('m-title').innerText = (l.name || 'Customer') + " — Full Application";
+    document.getElementById('m-title').innerText = `${l.name || 'Customer'} (${l.lspRefId || 'LSP'})`;
     document.getElementById('m-body').innerHTML = `
       <div class="detail-section">
-        <h4>Personal & KYC Details</h4>
+        <h4>LSP & Applicant Details</h4>
         <div class="detail-grid">
+          <div class="detail-item"><span>LSP Reference ID</span><b>${l.lspRefId || '-'}</b></div>
+          <div class="detail-item"><span>Loan Product</span><b>${l.loanProduct || 'Personal Loan'}</b></div>
           <div class="detail-item"><span>Full Name</span><b>${l.name || '-'}</b></div>
           <div class="detail-item"><span>Mobile</span><b>${l.phone || '-'}</b></div>
           <div class="detail-item"><span>DOB / Gender</span><b>${l.dob || '-'} / ${l.gender || '-'}</b></div>
@@ -477,7 +493,7 @@
     w.document.write(`
       <html>
       <head>
-        <title>Kanha Kredit - ${l.name || 'Application'}</title>
+        <title>Kanha Kredit LSP - ${l.name || 'Application'}</title>
         <style>
           body { font-family: Arial, sans-serif; padding: 24px; color: #0f172a; }
           .hdr { border-bottom: 3px solid #0b192c; padding-bottom: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
@@ -494,19 +510,20 @@
         <div class="hdr">
           <div>
             <h2>KANHA KREDIT</h2>
-            <small>Kanha Yujalash Pvt. Ltd. • Loan Application Form</small>
+            <small>Kanha Yujalash Pvt. Ltd. (LSP) • Loan Application Summary</small>
           </div>
           <div style="text-align:right; font-size:12px;">
+            <b>Ref:</b> ${l.lspRefId || '-'}<br/>
             <b>Date:</b> ${dt}<br/>
             <b>Status:</b> ${l.status || 'New'}
           </div>
         </div>
         <div class="box">
-          <h4>Personal & KYC Details</h4>
+          <h4>Applicant & LSP Details</h4>
           <table>
             <tr><td><b>Name:</b> ${l.name || '-'}</td><td><b>Phone:</b> ${l.phone || '-'}</td></tr>
-            <tr><td><b>DOB / Gender:</b> ${l.dob || '-'} / ${l.gender || '-'}</td><td><b>PAN:</b> ${l.pan || '-'}</td></tr>
-            <tr><td><b>Aadhaar (Last 4):</b> XXXX-XXXX-${l.aadhaarLast4 || '----'}</td><td><b>Pin Code:</b> ${l.pincode || '-'}</td></tr>
+            <tr><td><b>Product:</b> ${l.loanProduct || 'Personal Loan'}</td><td><b>PAN:</b> ${l.pan || '-'}</td></tr>
+            <tr><td><b>DOB / Gender:</b> ${l.dob || '-'} / ${l.gender || '-'}</td><td><b>Aadhaar (Last 4):</b> XXXX-XXXX-${l.aadhaarLast4 || '----'}</td></tr>
           </table>
         </div>
         <div class="box">
@@ -521,7 +538,7 @@
           <h4>Bank Account Details</h4>
           <table>
             <tr><td><b>Bank Name:</b> ${l.bankName || '-'}</td><td><b>Account No:</b> ${l.accountNo || '-'}</td></tr>
-            <tr><td><b>IFSC Code:</b> ${l.ifsc || '-'}</td><td><b>RBI Consent:</b> Accepted ✓</td></tr>
+            <tr><td><b>IFSC Code:</b> ${l.ifsc || '-'}</td><td><b>RBI / LSP Consent:</b> Accepted ✓</td></tr>
           </table>
         </div>
         <div class="box">
