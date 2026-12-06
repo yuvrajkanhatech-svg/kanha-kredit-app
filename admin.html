@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanha Kredit - LSP Command Center</title>
+  <title>Kanha Kredit - LSP Department Command</title>
   <link rel="icon" type="image/png" href="/logo.png" />
   <style>
     :root {
       --navy: #071324;
       --navy-2: #0f2342;
       --gold: #eab308;
-      --gold-soft: #fef9c3;
       --bg: #eef2f7;
       --card: #ffffff;
       --border: #dbe3ee;
@@ -30,7 +29,6 @@
       color: var(--text);
     }
 
-    /* Top Command Bar */
     header {
       background: linear-gradient(90deg, var(--navy) 0%, var(--navy-2) 100%);
       color: #fff;
@@ -52,7 +50,6 @@
       object-fit: contain;
       background: #fff;
       padding: 2px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
     }
     header h1 { margin: 0; font-size: 19px; color: var(--gold); letter-spacing: 0.4px; }
     .brand-sub { display: block; font-size: 11px; color: #cbd5e1; font-weight: 500; }
@@ -65,7 +62,6 @@
       padding: 5px 10px;
       border-radius: 999px;
       font-weight: 700;
-      letter-spacing: 0.3px;
     }
 
     .btn {
@@ -75,9 +71,7 @@
       cursor: pointer;
       font-weight: 700;
       font-size: 12px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    .btn:active { transform: scale(0.98); }
     .btn-gold { background: var(--gold); color: var(--navy); }
     .btn-navy { background: var(--navy); color: #fff; }
     .btn-red { background: var(--red); color: #fff; }
@@ -100,10 +94,8 @@
       gap: 10px;
     }
     .btn-google:hover { background: #f8fafc; border-color: var(--navy); }
-
     .hidden { display: none !important; }
 
-    /* Login Box */
     .login-box {
       max-width: 430px;
       margin: 65px auto;
@@ -125,18 +117,14 @@
       font-size: 13px;
       background: #fff;
     }
-    input:focus, select:focus { outline: none; border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(15, 35, 66, 0.12); }
-
     .msg { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--green); word-break: break-all; }
     .err { color: var(--red); }
 
-    /* Dashboard Container */
     .container { max-width: 1240px; margin: 22px auto; padding: 0 16px; }
 
-    /* KPI Stats */
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
@@ -149,9 +137,8 @@
       box-shadow: 0 8px 20px rgba(7, 19, 36, 0.12);
     }
     .stat-card span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #cbd5e1; font-weight: 600; }
-    .stat-card h3 { margin: 8px 0 0; font-size: 25px; color: var(--gold); }
+    .stat-card h3 { margin: 8px 0 0; font-size: 23px; color: var(--gold); }
 
-    /* Navigation Tabs */
     .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn {
       padding: 10px 18px;
@@ -167,10 +154,8 @@
       background: var(--navy);
       color: var(--gold);
       border-color: var(--navy);
-      box-shadow: 0 4px 12px rgba(7, 19, 36, 0.18);
     }
 
-    /* Main Card & Table */
     .card {
       background: var(--card);
       padding: 20px;
@@ -199,7 +184,6 @@
       font-weight: 700;
       font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
     }
     tbody tr:hover { background: #f8fafc; }
 
@@ -227,7 +211,6 @@
       border: 1px solid #e2e8f0;
     }
 
-    /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -276,20 +259,20 @@
     <img src="/logo.png" alt="Kanha Kredit" class="header-logo" />
     <div>
       <h1>Kanha Kredit Admin</h1>
-      <span class="brand-sub">Kanha Yujalash Pvt. Ltd. • LSP Hierarchy & Operations</span>
+      <span class="brand-sub">Kanha Yujalash Pvt. Ltd. • Department-Locked LSP Portal</span>
     </div>
   </div>
   <div id="header-user" class="user-info hidden">
     <span id="admin-name-display">Team Member</span>
-    <span id="admin-scope-chip" class="role-chip">SCOPE</span>
+    <span id="admin-scope-chip" class="role-chip">DEPT</span>
     <button class="btn btn-gold" onclick="logout()">Logout</button>
   </div>
 </header>
 
-<!-- Login Section -->
+<!-- Login View -->
 <div id="login-view" class="login-box">
   <h2>LSP Command Login</h2>
-  <p style="font-size: 13px; color: var(--muted);">Super Admin, Department Manager, TL & Staff Portal</p>
+  <p style="font-size: 13px; color: var(--muted);">Super Admin ya Department Member (Manager / TL / Staff)</p>
   <button class="btn-google" onclick="loginWithGoogle()">
     <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" height="20" alt="G" />
     Sign in with Google
@@ -297,53 +280,45 @@
   <div id="login-msg" class="msg"></div>
 </div>
 
-<!-- Dashboard Section -->
+<!-- Dashboard View -->
 <div id="dashboard-view" class="container hidden">
-  <div class="stats">
-    <div class="stat-card"><span>Visible Department Leads</span><h3 id="stat-leads">0</h3></div>
-    <div class="stat-card"><span>Visible Loan Volume (₹)</span><h3 id="stat-amount">0</h3></div>
-    <div class="stat-card" id="stat-dept-card"><span>Active Department</span><h3 id="stat-dept" style="font-size:17px; padding-top:4px;">ALL</h3></div>
-    <div class="stat-card" id="stat-team-card"><span>Active Team Members</span><h3 id="stat-team">0</h3></div>
+  <div class="stats" id="stats-row">
+    <div class="stat-card"><span id="stat-1-lbl">Records</span><h3 id="stat-1-val">0</h3></div>
+    <div class="stat-card"><span id="stat-2-lbl">Volume / Amount</span><h3 id="stat-2-val">₹0</h3></div>
+    <div class="stat-card"><span>Department</span><h3 id="stat-dept-val" style="font-size:16px; padding-top:4px;">-</h3></div>
+    <div class="stat-card hidden" id="stat-team-card"><span>Active Team</span><h3 id="stat-team-val">0</h3></div>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('leads', this)">LSP Department Leads</button>
+    <button class="tab-btn active" id="tab-btn-work" onclick="switchTab('work', this)">Department Workspace</button>
     <button class="tab-btn hidden" id="tab-btn-team" onclick="switchTab('team', this)">Hierarchy & Team RBAC</button>
     <button class="tab-btn hidden" id="tab-btn-consents" onclick="switchTab('consents', this)">RBI Consent Logs</button>
   </div>
 
-  <!-- Tab 1: Leads -->
-  <div id="tab-leads" class="card">
+  <!-- WORKSPACE 1: SALES & PARTNER ACQUISITION (OR SUPER ADMIN ALL LEADS) -->
+  <div id="work-sales" class="card hidden">
     <div class="toolbar">
       <div>
-        <h3 style="margin:0;">Department Lead Queue</h3>
-        <small id="leads-scope-note" style="color:var(--muted);">Loading department scope...</small>
+        <h3 id="sales-title" style="margin:0;">Sales & Partner Acquisition — Leads & Pipeline</h3>
+        <small id="sales-sub" style="color:var(--muted);">Customer applications, acquisition & partner routing</small>
       </div>
       <div class="toolbar-actions">
-        <select id="dept-filter" style="width:190px; margin:0; padding:8px;" onchange="renderLeads()">
-          <option value="ALL">All Departments (Super Admin)</option>
+        <select id="super-dept-filter" class="hidden" style="width:195px; margin:0; padding:8px;" onchange="renderSalesLeads()">
+          <option value="ALL">All Departments</option>
           <option value="Sales & Partner Acquisition">Sales & Partner Acquisition</option>
           <option value="Operations & Credit">Operations & Credit</option>
-          <option value="Tech & Product">Tech & Product</option>
           <option value="Finance & Accounts">Finance & Accounts</option>
-          <option value="Admin & HR">Admin & HR</option>
         </select>
-        <select id="product-filter" style="width:150px; margin:0; padding:8px;" onchange="renderLeads()">
-          <option value="ALL">All Products</option>
-          <option value="Personal Loan">Personal Loan</option>
-          <option value="Business Loan">Business Loan</option>
-        </select>
-        <input type="text" id="lead-search" placeholder="Search Ref, Name, Phone or PAN..." style="width:225px; margin:0; padding:8px;" oninput="renderLeads()" />
+        <input type="text" id="lead-search" placeholder="Search Ref, Name, Phone or PAN..." style="width:220px; margin:0; padding:8px;" oninput="renderSalesLeads()" />
         <button id="export-csv-btn" class="btn btn-green hidden" style="padding:9px 14px;" onclick="exportLeadsCSV()">⬇ Export CSV</button>
       </div>
     </div>
-
     <table>
       <thead>
         <tr>
           <th>Date</th>
           <th>LSP Ref</th>
-          <th>Customer Name</th>
+          <th>Customer</th>
           <th>Phone</th>
           <th>Department</th>
           <th>Amount (₹)</th>
@@ -352,11 +327,161 @@
           <th>Details</th>
         </tr>
       </thead>
-      <tbody id="leads-tbody"></tbody>
+      <tbody id="sales-tbody"></tbody>
     </table>
   </div>
 
-  <!-- Tab 2: Hierarchy & Team Management (Super Admin Only) -->
+  <!-- WORKSPACE 2: OPERATIONS & CREDIT (KYC, DOCS & APPROVAL) -->
+  <div id="work-ops" class="card hidden">
+    <div class="toolbar">
+      <div>
+        <h3 style="margin:0;">Operations & Credit — KYC, Document & Credit Queue</h3>
+        <small style="color:var(--muted);">Sirf verification, KYC/API status aur loan approval/credit action</small>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>LSP Ref</th>
+          <th>Applicant & PAN</th>
+          <th>Income / Loan</th>
+          <th>KYC API Status</th>
+          <th>Bureau Status</th>
+          <th>Credit Decision</th>
+          <th>Docs</th>
+        </tr>
+      </thead>
+      <tbody id="ops-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- WORKSPACE 3: TECH & PRODUCT (SYSTEM HEALTH, API & TECH TICKETS — NO LOANS) -->
+  <div id="work-tech" class="card hidden">
+    <div class="toolbar">
+      <div>
+        <h3 style="margin:0;">Tech & Product — App, APIs & Technical Tickets</h3>
+        <small style="color:var(--muted);">Sirf platform/tech operations (Loan leads aur salary/finance data yahan nahi hai)</small>
+      </div>
+    </div>
+    <div class="form-grid" style="margin-top:12px;">
+      <div>
+        <label>Module / API</label>
+        <select id="tech-module">
+          <option value="index.html (LSP Hub)">index.html (LSP Hub)</option>
+          <option value="admin.html (Command)">admin.html (Command)</option>
+          <option value="Firebase Auth & Firestore">Firebase Auth & Firestore</option>
+          <option value="Setu / Decentro API">Setu / Decentro API</option>
+          <option value="PWA / manifest.json">PWA / manifest.json</option>
+        </select>
+      </div>
+      <div>
+        <label>Issue / Task Title</label>
+        <input type="text" id="tech-title" placeholder="e.g. Check webhook latency / UI build" />
+      </div>
+      <div>
+        <label>Priority</label>
+        <select id="tech-priority">
+          <option value="Normal">Normal</option>
+          <option value="High">High</option>
+          <option value="Critical">Critical</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn btn-navy" style="width:100%; padding:11px;" onclick="addTechTicket()">+ Log Tech Task</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Module</th>
+          <th>Task / Issue</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="tech-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- WORKSPACE 4: FINANCE & ACCOUNTS (DISBURSAL, PAYOUTS & SETTLEMENT) -->
+  <div id="work-finance" class="card hidden">
+    <div class="toolbar">
+      <div>
+        <h3 style="margin:0;">Finance & Accounts — Disbursal, Payouts & Bank Settlements</h3>
+        <small style="color:var(--muted);">Approved/Disbursed cases, bank account details aur payout tracking</small>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>LSP Ref</th>
+          <th>Beneficiary</th>
+          <th>Bank & IFSC</th>
+          <th>Loan Amt (₹)</th>
+          <th>Est. PF (2%+GST)</th>
+          <th>Disbursal Status</th>
+        </tr>
+      </thead>
+      <tbody id="finance-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- WORKSPACE 5: ADMIN & HR (TEAM DIRECTORY, ATTENDANCE & SALARY — NO LOAN LEADS) -->
+  <div id="work-hr" class="card hidden">
+    <div class="toolbar">
+      <div>
+        <h3 style="margin:0;">Admin & HR — Staff Directory, Attendance & Salary</h3>
+        <small style="color:var(--muted);">Sirf employee records, department posting aur monthly salary (Loan leads yahan nahi hain)</small>
+      </div>
+    </div>
+    <div class="form-grid" style="margin-top:12px;">
+      <div>
+        <label>Employee Name</label>
+        <input type="text" id="hr-emp-name" placeholder="e.g. Shubham Yadav" />
+      </div>
+      <div>
+        <label>Department</label>
+        <select id="hr-emp-dept">
+          <option value="Sales & Partner Acquisition">Sales & Partner Acquisition</option>
+          <option value="Operations & Credit">Operations & Credit</option>
+          <option value="Tech & Product">Tech & Product</option>
+          <option value="Finance & Accounts">Finance & Accounts</option>
+          <option value="Admin & HR">Admin & HR</option>
+        </select>
+      </div>
+      <div>
+        <label>Post</label>
+        <select id="hr-emp-post">
+          <option value="Manager">Manager</option>
+          <option value="TL">TL</option>
+          <option value="Staff">Staff</option>
+        </select>
+      </div>
+      <div>
+        <label>Monthly Salary (₹)</label>
+        <input type="number" id="hr-emp-salary" placeholder="15000" />
+      </div>
+      <div>
+        <button class="btn btn-navy" style="width:100%; padding:11px;" onclick="addHrRecord()">+ Save Staff / Salary</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Department</th>
+          <th>Post</th>
+          <th>Monthly Salary (₹)</th>
+          <th>Attendance</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="hr-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- TAB: HIERARCHY & TEAM RBAC (SUPER ADMIN ONLY) -->
   <div id="tab-team" class="card hidden">
     <h3 style="margin-top:0;">Assign Department & Post (Super Admin → Manager → TL → Staff)</h3>
     <div class="form-grid">
@@ -371,7 +496,6 @@
       <div>
         <label>Department</label>
         <select id="team-dept">
-          <option value="All Departments">All Departments (Super Admin)</option>
           <option value="Sales & Partner Acquisition">Sales & Partner Acquisition</option>
           <option value="Operations & Credit">Operations & Credit</option>
           <option value="Tech & Product">Tech & Product</option>
@@ -380,12 +504,12 @@
         </select>
       </div>
       <div>
-        <label>Post / Hierarchy Level</label>
+        <label>Post</label>
         <select id="team-role">
-          <option value="super_admin">Super Admin (All Access)</option>
-          <option value="manager">Department Manager</option>
-          <option value="tl">Team Lead (TL)</option>
-          <option value="staff">Department Staff</option>
+          <option value="super_admin">Super Admin (Sab Dikhega)</option>
+          <option value="manager">Manager</option>
+          <option value="tl">TL (Team Lead)</option>
+          <option value="staff">Staff</option>
         </select>
       </div>
       <div>
@@ -394,7 +518,7 @@
     </div>
     <div id="team-msg" class="msg"></div>
 
-    <h3 style="margin-top:24px;">Active Hierarchy Roster</h3>
+    <h3 style="margin-top:24px;">Active Team Roster</h3>
     <table>
       <thead>
         <tr>
@@ -410,7 +534,7 @@
     </table>
   </div>
 
-  <!-- Tab 3: Consent Logs (Super Admin Only) -->
+  <!-- TAB: RBI CONSENT LOGS (SUPER ADMIN ONLY) -->
   <div id="tab-consents" class="card hidden">
     <h3 style="margin-top:0;">RBI Digital Lending Consent Logs</h3>
     <table>
@@ -442,7 +566,6 @@
   </div>
 </div>
 
-<!-- Firebase Compat SDKs -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -462,23 +585,17 @@
   const auth = firebase.auth();
   const db = firebase.firestore();
 
-  const DEPARTMENTS = [
-    "Sales & Partner Acquisition",
-    "Operations & Credit",
-    "Tech & Product",
-    "Finance & Accounts",
-    "Admin & HR"
-  ];
-
   let allLeads = [];
-  let visibleLeads = [];
+  let techTickets = [];
+  let hrRecords = [];
   let currentLeadObj = null;
-  let currentUserProfile = null;
+  let currentUser = null;
 
   auth.onAuthStateChanged((user) => {
     if (user) {
       checkTeamAccess(user);
     } else {
+      currentUser = null;
       document.getElementById('login-view').classList.remove('hidden');
       document.getElementById('dashboard-view').classList.add('hidden');
       document.getElementById('header-user').classList.add('hidden');
@@ -494,24 +611,24 @@
   function loginWithGoogle() {
     const provider = new firebase.auth.GoogleAuthProvider();
     auth.signInWithPopup(provider)
-      .then(() => showLoginMsg("Verifying hierarchy access..."))
+      .then(() => showLoginMsg("Verifying department access..."))
       .catch((err) => showLoginMsg("Login Error: " + err.message, true));
   }
+
+  function logout() { auth.signOut(); }
 
   function formatPostLabel(role) {
     const map = {
       super_admin: "SUPER ADMIN",
       manager: "MANAGER",
-      tl: "TEAM LEAD (TL)",
+      tl: "TL",
       staff: "STAFF"
     };
     return map[role] || (role || "STAFF").toUpperCase();
   }
 
   function inferDepartment(lead) {
-    if (lead.department && DEPARTMENTS.includes(lead.department)) {
-      return lead.department;
-    }
+    if (lead.department) return lead.department;
     const st = (lead.status || "New").toLowerCase();
     if (st === "new") return "Sales & Partner Acquisition";
     if (st === "in review" || st === "approved") return "Operations & Credit";
@@ -527,11 +644,11 @@
         const isSuper = (role === "super_admin");
         const dept = isSuper ? "All Departments" : (d.department || "Sales & Partner Acquisition");
 
-        currentUserProfile = { uid: user.uid, ...d, role, department: dept, isSuper };
+        currentUser = { uid: user.uid, ...d, role, department: dept, isSuper };
 
-        document.getElementById('admin-name-display').innerText = `${d.name} • ${formatPostLabel(role)}`;
-        document.getElementById('admin-scope-chip').innerText = isSuper ? "ALL DEPARTMENTS" : dept;
-        document.getElementById('stat-dept').innerText = isSuper ? "ALL DEPTS" : dept;
+        document.getElementById('admin-name-display').innerText = `${d.name} (${formatPostLabel(role)})`;
+        document.getElementById('admin-scope-chip').innerText = isSuper ? "SUPER ADMIN" : dept;
+        document.getElementById('stat-dept-val').innerText = isSuper ? "ALL DEPTS" : dept;
 
         document.getElementById('login-view').classList.add('hidden');
         document.getElementById('dashboard-view').classList.remove('hidden');
@@ -539,21 +656,12 @@
 
         document.getElementById('tab-btn-team').classList.toggle('hidden', !isSuper);
         document.getElementById('tab-btn-consents').classList.toggle('hidden', !isSuper);
-        document.getElementById('export-csv-btn').classList.toggle('hidden', !isSuper);
         document.getElementById('stat-team-card').classList.toggle('hidden', !isSuper);
+        document.getElementById('super-dept-filter').classList.toggle('hidden', !isSuper);
+        document.getElementById('export-csv-btn').classList.toggle('hidden', !isSuper);
 
-        const deptSelect = document.getElementById('dept-filter');
-        if (isSuper) {
-          deptSelect.disabled = false;
-          deptSelect.value = "ALL";
-          document.getElementById('leads-scope-note').innerText = "Super Admin Access: Sabhi departments ka complete data dikh raha hai.";
-        } else {
-          deptSelect.value = dept;
-          deptSelect.disabled = true;
-          document.getElementById('leads-scope-note').innerText = `Restricted Department View (${formatPostLabel(role)}): Sirf "${dept}" ka data dikh raha hai.`;
-        }
-
-        loadAllData(isSuper);
+        setupDepartmentWorkspace();
+        loadDepartmentData(isSuper, dept);
       } else {
         showLoginMsg(
           `Access Denied: Aapka account active team mein nahi hai.<br/><br/>` +
@@ -569,32 +677,79 @@
     });
   }
 
-  function logout() { auth.signOut(); }
-
-  function switchTab(tab, btn) {
-    ['leads', 'team', 'consents'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
-    document.getElementById('tab-' + tab).classList.remove('hidden');
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+  function hideAllWorkspaces() {
+    ['work-sales', 'work-ops', 'work-tech', 'work-finance', 'work-hr', 'tab-team', 'tab-consents']
+      .forEach(id => document.getElementById(id).classList.add('hidden'));
   }
 
-  function loadAllData(isSuper) {
-    db.collection("leads").orderBy("createdAt", "desc").onSnapshot((snap) => {
-      allLeads = [];
-      snap.forEach(doc => {
-        const raw = doc.data();
-        allLeads.push({
-          id: doc.id,
-          ...raw,
-          resolvedDept: inferDepartment(raw)
+  function setupDepartmentWorkspace() {
+    hideAllWorkspaces();
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-btn-work').classList.add('active');
+
+    const dept = currentUser.department;
+    if (currentUser.isSuper || dept === "Sales & Partner Acquisition") {
+      document.getElementById('tab-btn-work').innerText = currentUser.isSuper ? "All Leads & Pipeline" : "Sales & Partner Workspace";
+      document.getElementById('work-sales').classList.remove('hidden');
+    } else if (dept === "Operations & Credit") {
+      document.getElementById('tab-btn-work').innerText = "Operations & Credit Queue";
+      document.getElementById('work-ops').classList.remove('hidden');
+    } else if (dept === "Tech & Product") {
+      document.getElementById('tab-btn-work').innerText = "Tech & Product Desk";
+      document.getElementById('work-tech').classList.remove('hidden');
+    } else if (dept === "Finance & Accounts") {
+      document.getElementById('tab-btn-work').innerText = "Finance & Accounts Desk";
+      document.getElementById('work-finance').classList.remove('hidden');
+    } else if (dept === "Admin & HR") {
+      document.getElementById('tab-btn-work').innerText = "Admin & HR Desk";
+      document.getElementById('work-hr').classList.remove('hidden');
+    }
+  }
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (tab === 'work') {
+      setupDepartmentWorkspace();
+    } else {
+      hideAllWorkspaces();
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+    }
+  }
+
+  function loadDepartmentData(isSuper, dept) {
+    const canSeeLeads = isSuper || ["Sales & Partner Acquisition", "Operations & Credit", "Finance & Accounts"].includes(dept);
+
+    if (canSeeLeads) {
+      db.collection("leads").orderBy("createdAt", "desc").onSnapshot((snap) => {
+        allLeads = [];
+        snap.forEach(doc => {
+          const raw = doc.data();
+          allLeads.push({ id: doc.id, ...raw, resolvedDept: inferDepartment(raw) });
         });
+        renderSalesLeads();
+        renderOpsQueue();
+        renderFinanceQueue();
       });
-      renderLeads();
-      if (currentLeadObj) {
-        const refreshed = allLeads.find(x => x.id === currentLeadObj.id);
-        if (refreshed) currentLeadObj = refreshed;
-      }
-    });
+    } else {
+      allLeads = [];
+    }
+
+    if (isSuper || dept === "Tech & Product") {
+      db.collection("tech_tickets").orderBy("createdAt", "desc").onSnapshot((snap) => {
+        techTickets = [];
+        snap.forEach(doc => techTickets.push({ id: doc.id, ...doc.data() }));
+        renderTechTickets();
+      }, () => renderTechTickets());
+    }
+
+    if (isSuper || dept === "Admin & HR") {
+      db.collection("hr_records").onSnapshot((snap) => {
+        hrRecords = [];
+        snap.forEach(doc => hrRecords.push({ id: doc.id, ...doc.data() }));
+        renderHrRecords();
+      }, () => renderHrRecords());
+    }
 
     if (!isSuper) return;
 
@@ -621,7 +776,7 @@
             </td>
           </tr>`;
       });
-      document.getElementById('stat-team').innerText = activeCount;
+      document.getElementById('stat-team-val').innerText = activeCount;
     });
 
     db.collection("consent_logs").orderBy("acceptedAt", "desc").onSnapshot((snap) => {
@@ -642,40 +797,40 @@
     });
   }
 
-  function renderLeads() {
-    if (!currentUserProfile) return;
-    const isSuper = currentUserProfile.isSuper;
-    const lockedDept = currentUserProfile.department;
-    const selectedDept = isSuper ? document.getElementById('dept-filter').value : lockedDept;
-    const prod = document.getElementById('product-filter').value;
+  function renderSalesLeads() {
+    if (!currentUser) return;
+    const isSuper = currentUser.isSuper;
+    const deptFilter = isSuper ? document.getElementById('super-dept-filter').value : "Sales & Partner Acquisition";
     const q = document.getElementById('lead-search').value.toLowerCase();
 
-    visibleLeads = allLeads.filter(l => {
-      const deptMatch = isSuper ? (selectedDept === "ALL" || l.resolvedDept === selectedDept) : (l.resolvedDept === lockedDept);
-      const itemProd = l.loanProduct || 'Personal Loan';
-      const prodMatch = (prod === 'ALL') || (itemProd === prod);
+    const list = allLeads.filter(l => {
+      const deptMatch = isSuper ? (deptFilter === "ALL" || l.resolvedDept === deptFilter) : (l.resolvedDept === "Sales & Partner Acquisition");
       const searchMatch =
         (l.name || '').toLowerCase().includes(q) ||
         (l.phone || '').toLowerCase().includes(q) ||
         (l.pan || '').toLowerCase().includes(q) ||
-        (l.lspRefId || '').toLowerCase().includes(q) ||
-        (l.resolvedDept || '').toLowerCase().includes(q);
-      return deptMatch && prodMatch && searchMatch;
+        (l.lspRefId || '').toLowerCase().includes(q);
+      return deptMatch && searchMatch;
     });
 
-    let totalAmt = 0;
-    visibleLeads.forEach(l => totalAmt += Number(l.amount || 0));
-    document.getElementById('stat-leads').innerText = visibleLeads.length;
-    document.getElementById('stat-amount').innerText = "₹" + totalAmt.toLocaleString('en-IN');
+    if (isSuper || currentUser.department === "Sales & Partner Acquisition") {
+      let vol = 0;
+      list.forEach(l => vol += Number(l.amount || 0));
+      document.getElementById('stat-1-lbl').innerText = "Sales / Pipeline Leads";
+      document.getElementById('stat-1-val').innerText = list.length;
+      document.getElementById('stat-2-lbl').innerText = "Lead Volume";
+      document.getElementById('stat-2-val').innerText = "₹" + vol.toLocaleString('en-IN');
+    }
 
-    const tbody = document.getElementById('leads-tbody');
+    const tbody = document.getElementById('sales-tbody');
     tbody.innerHTML = "";
-
-    visibleLeads.forEach(l => {
+    list.forEach(l => {
       const dt = l.createdAt ? l.createdAt.toDate().toLocaleDateString('en-IN') : '-';
       const deptCell = isSuper
-        ? `<select onchange="updateLeadDepartment('${l.id}', this.value)" style="padding:5px; margin:0; width:auto; font-size:12px;">
-            ${DEPARTMENTS.map(dp => `<option value="${dp}" ${l.resolvedDept === dp ? 'selected' : ''}>${dp}</option>`).join('')}
+        ? `<select onchange="updateLeadField('${l.id}', 'department', this.value)" style="padding:5px; margin:0; width:auto; font-size:12px;">
+            ${["Sales & Partner Acquisition", "Operations & Credit", "Finance & Accounts"].map(dp =>
+              `<option value="${dp}" ${l.resolvedDept === dp ? 'selected' : ''}>${dp}</option>`
+            ).join('')}
            </select>`
         : `<span class="dept-pill">${l.resolvedDept}</span>`;
 
@@ -689,7 +844,7 @@
           <td>₹${Number(l.amount || 0).toLocaleString('en-IN')}</td>
           <td>${l.loanProduct || 'Personal Loan'}</td>
           <td>
-            <select onchange="updateLeadStatus('${l.id}', this.value)" style="padding:5px; margin:0; width:auto;">
+            <select onchange="updateLeadField('${l.id}', 'status', this.value)" style="padding:5px; margin:0; width:auto;">
               ${['New', 'In Review', 'Approved', 'Rejected', 'Disbursed'].map(s =>
                 `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s}</option>`
               ).join('')}
@@ -700,24 +855,180 @@
     });
   }
 
-  function updateLeadDepartment(id, deptName) {
-    db.collection("leads").doc(id).update({ department: deptName });
+  function renderOpsQueue() {
+    if (!currentUser || currentUser.department !== "Operations & Credit") return;
+    const list = allLeads.filter(l => l.resolvedDept === "Operations & Credit" || ['In Review', 'Approved'].includes(l.status));
+    document.getElementById('stat-1-lbl').innerText = "Credit / KYC Files";
+    document.getElementById('stat-1-val').innerText = list.length;
+    document.getElementById('stat-2-lbl').innerText = "Files Volume";
+    let vol = 0;
+    list.forEach(l => vol += Number(l.amount || 0));
+    document.getElementById('stat-2-val').innerText = "₹" + vol.toLocaleString('en-IN');
+
+    const tbody = document.getElementById('ops-tbody');
+    tbody.innerHTML = "";
+    list.forEach(l => {
+      tbody.innerHTML += `
+        <tr>
+          <td><b>${l.lspRefId || '-'}</b></td>
+          <td><b>${l.name || '-'}</b><br/><small>${l.pan || '-'}</small></td>
+          <td>Inc: ₹${Number(l.monthlyIncome || 0).toLocaleString('en-IN')}<br/><b>Loan: ₹${Number(l.amount || 0).toLocaleString('en-IN')}</b></td>
+          <td>
+            <select onchange="updateLeadField('${l.id}', 'kycVerificationStatus', this.value)" style="padding:5px; margin:0;">
+              ${["PENDING_API", "VERIFIED", "MANUAL_REVIEW"].map(k =>
+                `<option value="${k}" ${(l.kycVerificationStatus || 'PENDING_API') === k ? 'selected' : ''}>${k}</option>`
+              ).join('')}
+            </select>
+          </td>
+          <td>
+            <select onchange="updateLeadField('${l.id}', 'bureauCheckStatus', this.value)" style="padding:5px; margin:0;">
+              ${["PENDING_PULL", "COMPLETED", "MANUAL_REVIEW"].map(b =>
+                `<option value="${b}" ${(l.bureauCheckStatus || 'PENDING_PULL') === b ? 'selected' : ''}>${b}</option>`
+              ).join('')}
+            </select>
+          </td>
+          <td>
+            <select onchange="updateLeadField('${l.id}', 'status', this.value)" style="padding:5px; margin:0;">
+              ${['New', 'In Review', 'Approved', 'Rejected', 'Disbursed'].map(s =>
+                `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s}</option>`
+              ).join('')}
+            </select>
+          </td>
+          <td><button class="btn btn-navy" onclick="viewLead('${l.id}')">Docs</button></td>
+        </tr>`;
+    });
+  }
+
+  function renderTechTickets() {
+    if (!currentUser || currentUser.department !== "Tech & Product") return;
+    document.getElementById('stat-1-lbl').innerText = "Tech Tasks";
+    document.getElementById('stat-1-val').innerText = techTickets.length;
+    document.getElementById('stat-2-lbl').innerText = "Platform Scope";
+    document.getElementById('stat-2-val').innerText = "LSP / API";
+
+    const tbody = document.getElementById('tech-tbody');
+    tbody.innerHTML = "";
+    techTickets.forEach(t => {
+      tbody.innerHTML += `
+        <tr>
+          <td><b>${t.module}</b></td>
+          <td>${t.title}</td>
+          <td>${t.priority}</td>
+          <td><span class="badge ${t.status === 'Resolved' ? 'badge-active' : 'badge-inactive'}">${t.status}</span></td>
+          <td>
+            <button class="btn btn-green" onclick="db.collection('tech_tickets').doc('${t.id}').update({status: '${t.status === 'Resolved' ? 'Open' : 'Resolved'}'})">
+              ${t.status === 'Resolved' ? 'Reopen' : 'Resolve'}
+            </button>
+          </td>
+        </tr>`;
+    });
+  }
+
+  function addTechTicket() {
+    const moduleName = document.getElementById('tech-module').value;
+    const title = document.getElementById('tech-title').value.trim();
+    const priority = document.getElementById('tech-priority').value;
+    if (!title) return;
+    db.collection("tech_tickets").add({
+      module: moduleName,
+      title: title,
+      priority: priority,
+      status: "Open",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(() => {
+      document.getElementById('tech-title').value = "";
+    });
+  }
+
+  function renderFinanceQueue() {
+    if (!currentUser || currentUser.department !== "Finance & Accounts") return;
+    const list = allLeads.filter(l => l.resolvedDept === "Finance & Accounts" || ['Approved', 'Disbursed'].includes(l.status));
+    let vol = 0;
+    list.forEach(l => vol += Number(l.amount || 0));
+    document.getElementById('stat-1-lbl').innerText = "Finance Cases";
+    document.getElementById('stat-1-val').innerText = list.length;
+    document.getElementById('stat-2-lbl').innerText = "Settlement Volume";
+    document.getElementById('stat-2-val').innerText = "₹" + vol.toLocaleString('en-IN');
+
+    const tbody = document.getElementById('finance-tbody');
+    tbody.innerHTML = "";
+    list.forEach(l => {
+      const amt = Number(l.amount || 0);
+      const pf = Math.round(amt * 0.02 * 1.18);
+      tbody.innerHTML += `
+        <tr>
+          <td><b>${l.lspRefId || '-'}</b></td>
+          <td><b>${l.name || '-'}</b></td>
+          <td>${l.bankName || '-'} • ${l.ifsc || '-'}<br/><small>A/C: ${l.accountNo || '-'}</small></td>
+          <td><b>₹${amt.toLocaleString('en-IN')}</b></td>
+          <td>₹${pf.toLocaleString('en-IN')}</td>
+          <td>
+            <select onchange="updateLeadField('${l.id}', 'status', this.value)" style="padding:5px; margin:0;">
+              ${['Approved', 'Disbursed'].map(s =>
+                `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s}</option>`
+              ).join('')}
+            </select>
+          </td>
+        </tr>`;
+    });
+  }
+
+  function renderHrRecords() {
+    if (!currentUser || currentUser.department !== "Admin & HR") return;
+    let totalSal = 0;
+    hrRecords.forEach(r => totalSal += Number(r.salary || 0));
+    document.getElementById('stat-1-lbl').innerText = "Staff Count";
+    document.getElementById('stat-1-val').innerText = hrRecords.length;
+    document.getElementById('stat-2-lbl').innerText = "Monthly Payroll";
+    document.getElementById('stat-2-val').innerText = "₹" + totalSal.toLocaleString('en-IN');
+
+    const tbody = document.getElementById('hr-tbody');
+    tbody.innerHTML = "";
+    hrRecords.forEach(r => {
+      tbody.innerHTML += `
+        <tr>
+          <td><b>${r.name}</b></td>
+          <td><span class="dept-pill">${r.department}</span></td>
+          <td><b>${r.post}</b></td>
+          <td>₹${Number(r.salary || 0).toLocaleString('en-IN')}</td>
+          <td><span class="badge badge-active">${r.attendance || 'Present'}</span></td>
+          <td>
+            <button class="btn btn-navy" onclick="db.collection('hr_records').doc('${r.id}').update({attendance: '${r.attendance === 'Leave' ? 'Present' : 'Leave'}'})">
+              Toggle Attendance
+            </button>
+          </td>
+        </tr>`;
+    });
+  }
+
+  function addHrRecord() {
+    const name = document.getElementById('hr-emp-name').value.trim();
+    const department = document.getElementById('hr-emp-dept').value;
+    const post = document.getElementById('hr-emp-post').value;
+    const salary = Number(document.getElementById('hr-emp-salary').value) || 0;
+    if (!name) return;
+    db.collection("hr_records").add({
+      name, department, post, salary, attendance: "Present"
+    }).then(() => {
+      document.getElementById('hr-emp-name').value = "";
+      document.getElementById('hr-emp-salary').value = "";
+    });
+  }
+
+  function updateLeadField(id, field, val) {
+    const obj = {};
+    obj[field] = val;
+    db.collection("leads").doc(id).update(obj);
   }
 
   function exportLeadsCSV() {
-    if (!visibleLeads.length) return alert("Export karne ke liye koi lead nahi hai.");
-    const headers = ["Date", "LSP Ref ID", "Department", "Loan Product", "Partner RE", "KYC API Status", "Bureau Status", "Name", "Phone", "PAN", "Loan Amount", "Tenure (Months)", "Status"];
+    if (!allLeads.length) return alert("Export karne ke liye koi lead nahi hai.");
+    const headers = ["Date", "LSP Ref ID", "Department", "Loan Product", "Name", "Phone", "PAN", "Loan Amount", "Status"];
     const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-
-    const rows = visibleLeads.map(l => {
+    const rows = allLeads.map(l => {
       const dt = l.createdAt ? l.createdAt.toDate().toLocaleDateString('en-IN') : '';
-      return [
-        dt, l.lspRefId || '', l.resolvedDept, l.loanProduct || 'Personal Loan',
-        l.partnerReName || 'Unassigned Partner RE', l.kycVerificationStatus || 'PENDING_API',
-        l.bureauCheckStatus || 'PENDING_PULL', l.name, l.phone, l.pan, l.amount, l.tenure, l.status
-      ].map(esc).join(",");
+      return [dt, l.lspRefId || '', l.resolvedDept, l.loanProduct || 'Personal Loan', l.name, l.phone, l.pan, l.amount, l.status].map(esc).join(",");
     });
-
     const csv = [headers.join(","), ...rows].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -728,121 +1039,29 @@
     URL.revokeObjectURL(url);
   }
 
-  function updatePartnerRe(id, reName) {
-    const codeMap = {
-      "Unassigned Partner RE": "PENDING_LSP_ROUTING",
-      "Partner NBFC - Direct LSP": "RE_NBFC_LSP",
-      "Partner Bank - Direct LSP": "RE_BANK_LSP"
-    };
-    db.collection("leads").doc(id).update({
-      partnerReName: reName,
-      partnerReCode: codeMap[reName] || "CUSTOM_RE"
-    });
-  }
-
-  function updateApiReadiness(id, field, val) {
-    const updateObj = {};
-    updateObj[field] = val;
-    db.collection("leads").doc(id).update(updateObj);
-  }
-
   function viewLead(id) {
     const l = allLeads.find(x => x.id === id);
     if (!l) return;
     currentLeadObj = l;
-    const currentRe = l.partnerReName || "Unassigned Partner RE";
-    const currentKyc = l.kycVerificationStatus || "PENDING_API";
-    const currentBureau = l.bureauCheckStatus || "PENDING_PULL";
-
     document.getElementById('m-title').innerText = `${l.name || 'Customer'} (${l.lspRefId || 'LSP'})`;
     document.getElementById('m-body').innerHTML = `
       <div class="detail-section">
-        <h4>Department & LSP Routing</h4>
+        <h4>Department & Application Summary</h4>
         <div class="detail-grid">
-          <div class="detail-item"><span>Assigned Department</span><b>${l.resolvedDept}</b></div>
-          <div class="detail-item"><span>LSP Reference ID</span><b>${l.lspRefId || '-'}</b></div>
-          <div class="detail-item">
-            <span>Partner Regulated Entity (RE)</span>
-            <select onchange="updatePartnerRe('${l.id}', this.value)" style="padding:6px; margin-top:4px;">
-              ${["Unassigned Partner RE", "Partner NBFC - Direct LSP", "Partner Bank - Direct LSP"].map(r =>
-                `<option value="${r}" ${currentRe === r ? 'selected' : ''}>${r}</option>`
-              ).join('')}
-            </select>
-          </div>
-          <div class="detail-item">
-            <span>KYC Verification (Setu / Decentro)</span>
-            <select onchange="updateApiReadiness('${l.id}', 'kycVerificationStatus', this.value)" style="padding:6px; margin-top:4px;">
-              ${["PENDING_API", "VERIFIED", "MANUAL_REVIEW"].map(k =>
-                `<option value="${k}" ${currentKyc === k ? 'selected' : ''}>${k}</option>`
-              ).join('')}
-            </select>
-          </div>
-          <div class="detail-item">
-            <span>Bureau Check Status</span>
-            <select onchange="updateApiReadiness('${l.id}', 'bureauCheckStatus', this.value)" style="padding:6px; margin-top:4px;">
-              ${["PENDING_PULL", "COMPLETED", "MANUAL_REVIEW"].map(b =>
-                `<option value="${b}" ${currentBureau === b ? 'selected' : ''}>${b}</option>`
-              ).join('')}
-            </select>
-          </div>
-          <div class="detail-item"><span>Current Status</span><b>${l.status || 'New'}</b></div>
-        </div>
-      </div>
-
-      <div class="detail-section">
-        <h4>Applicant & KYC Details</h4>
-        <div class="detail-grid">
+          <div class="detail-item"><span>Department</span><b>${l.resolvedDept}</b></div>
+          <div class="detail-item"><span>LSP Ref</span><b>${l.lspRefId || '-'}</b></div>
           <div class="detail-item"><span>Full Name</span><b>${l.name || '-'}</b></div>
           <div class="detail-item"><span>Mobile</span><b>${l.phone || '-'}</b></div>
-          <div class="detail-item"><span>Loan Product</span><b>${l.loanProduct || 'Personal Loan'}</b></div>
-          <div class="detail-item"><span>PAN Number</span><b>${l.pan || '-'}</b></div>
-          <div class="detail-item"><span>Aadhaar (Last 4)</span><b>XXXX-XXXX-${l.aadhaarLast4 || '----'}</b></div>
-          <div class="detail-item"><span>DOB / Gender</span><b>${l.dob || '-'} / ${l.gender || '-'}</b></div>
-        </div>
-      </div>
-
-      <div class="detail-section">
-        <h4>Loan & Income Details</h4>
-        <div class="detail-grid">
+          <div class="detail-item"><span>PAN</span><b>${l.pan || '-'}</b></div>
           <div class="detail-item"><span>Loan Amount</span><b>₹${Number(l.amount || 0).toLocaleString('en-IN')}</b></div>
-          <div class="detail-item"><span>Tenure</span><b>${l.tenure || '-'} Months</b></div>
-          <div class="detail-item"><span>Employment Type</span><b>${l.empType || '-'}</b></div>
-          <div class="detail-item"><span>Monthly Income</span><b>₹${Number(l.monthlyIncome || 0).toLocaleString('en-IN')}</b></div>
         </div>
       </div>
-
-      <div class="detail-section">
-        <h4>Current Address</h4>
-        <div class="detail-item">
-          <b>${l.address || '-'}, ${l.city || '-'}, ${l.state || '-'} (${l.pincode || '-'})</b>
-        </div>
-      </div>
-
-      <div class="detail-section">
-        <h4>Bank Account Details</h4>
-        <div class="detail-grid">
-          <div class="detail-item"><span>Bank Name</span><b>${l.bankName || '-'}</b></div>
-          <div class="detail-item"><span>Account Number</span><b>${l.accountNo || '-'}</b></div>
-          <div class="detail-item"><span>IFSC Code</span><b>${l.ifsc || '-'}</b></div>
-          <div class="detail-item"><span>Status</span><b>${l.status || 'New'}</b></div>
-        </div>
-      </div>
-
       <div class="detail-section">
         <h4>Uploaded Documents (Click to Zoom)</h4>
         <div class="doc-grid">
-          <div>
-            <span style="font-size:11px; color:#64748b;">Selfie</span><br/>
-            ${l.docSelfie ? `<img src="${l.docSelfie}" onclick="openDoc('${l.docSelfie}')" class="doc-thumb"/>` : '<i>Not uploaded</i>'}
-          </div>
-          <div>
-            <span style="font-size:11px; color:#64748b;">PAN Card</span><br/>
-            ${l.docPan ? `<img src="${l.docPan}" onclick="openDoc('${l.docPan}')" class="doc-thumb"/>` : '<i>Not uploaded</i>'}
-          </div>
-          <div>
-            <span style="font-size:11px; color:#64748b;">Bank Proof</span><br/>
-            ${l.docBank ? `<img src="${l.docBank}" onclick="openDoc('${l.docBank}')" class="doc-thumb"/>` : '<i>Not uploaded</i>'}
-          </div>
+          <div><small>Selfie</small><br/>${l.docSelfie ? `<img src="${l.docSelfie}" onclick="openDoc('${l.docSelfie}')" class="doc-thumb"/>` : '<i>Not uploaded</i>'}</div>
+          <div><small>PAN Card</small><br/>${l.docPan ? `<img src="${l.docPan}" onclick="openDoc('${l.docPan}')" class="doc-thumb"/>` : '<i>Not uploaded</i>'}</div>
+          <div><small>Bank Proof</small><br/>${l.docBank ? `<img src="${l.docBank}" onclick="openDoc('${l.docBank}')" class="doc-thumb"/>` : '<i>Not uploaded</i>'}</div>
         </div>
       </div>
     `;
@@ -852,87 +1071,15 @@
   function printCurrentLead() {
     if (!currentLeadObj) return;
     const l = currentLeadObj;
-    const dt = l.createdAt ? l.createdAt.toDate().toLocaleString('en-IN') : '-';
     const w = window.open("", "_blank");
-    w.document.write(`
-      <html>
-      <head>
-        <title>Kanha Kredit LSP - ${l.name || 'Application'}</title>
-        <style>
-          body { font-family: Arial, sans-serif; padding: 24px; color: #0f172a; }
-          .hdr { border-bottom: 3px solid #0b192c; padding-bottom: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
-          .hdr h2 { margin: 0; color: #0b192c; }
-          .box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; margin-bottom: 14px; }
-          .box h4 { margin: 0 0 8px; color: #0b192c; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
-          table { width: 100%; border-collapse: collapse; font-size: 13px; }
-          td { padding: 5px 8px; width: 50%; }
-          .docs { display: flex; gap: 12px; margin-top: 8px; }
-          .docs img { max-width: 180px; max-height: 140px; border: 1px solid #94a3b8; border-radius: 4px; }
-        </style>
-      </head>
-      <body>
-        <div class="hdr">
-          <div>
-            <h2>KANHA KREDIT</h2>
-            <small>Kanha Yujalash Pvt. Ltd. (LSP) • Loan Application Summary</small>
-          </div>
-          <div style="text-align:right; font-size:12px;">
-            <b>Ref:</b> ${l.lspRefId || '-'}<br/>
-            <b>Dept:</b> ${l.resolvedDept}<br/>
-            <b>Date:</b> ${dt}<br/>
-            <b>Status:</b> ${l.status || 'New'}
-          </div>
-        </div>
-        <div class="box">
-          <h4>Applicant & LSP Details</h4>
-          <table>
-            <tr><td><b>Name:</b> ${l.name || '-'}</td><td><b>Phone:</b> ${l.phone || '-'}</td></tr>
-            <tr><td><b>Product:</b> ${l.loanProduct || 'Personal Loan'}</td><td><b>Partner RE:</b> ${l.partnerReName || 'Unassigned Partner RE'}</td></tr>
-            <tr><td><b>KYC Status:</b> ${l.kycVerificationStatus || 'PENDING_API'}</td><td><b>Bureau Status:</b> ${l.bureauCheckStatus || 'PENDING_PULL'}</td></tr>
-            <tr><td><b>PAN:</b> ${l.pan || '-'}</td><td><b>Aadhaar (Last 4):</b> XXXX-XXXX-${l.aadhaarLast4 || '----'}</td></tr>
-          </table>
-        </div>
-        <div class="box">
-          <h4>Loan, Income & Address</h4>
-          <table>
-            <tr><td><b>Loan Amount:</b> ₹${Number(l.amount || 0).toLocaleString('en-IN')}</td><td><b>Tenure:</b> ${l.tenure || '-'} Months</td></tr>
-            <tr><td><b>Employment:</b> ${l.empType || '-'}</td><td><b>Monthly Income:</b> ₹${Number(l.monthlyIncome || 0).toLocaleString('en-IN')}</td></tr>
-            <tr><td colspan="2"><b>Address:</b> ${l.address || '-'}, ${l.city || '-'}, ${l.state || '-'} (${l.pincode || '-'})</td></tr>
-          </table>
-        </div>
-        <div class="box">
-          <h4>Bank Account Details</h4>
-          <table>
-            <tr><td><b>Bank Name:</b> ${l.bankName || '-'}</td><td><b>Account No:</b> ${l.accountNo || '-'}</td></tr>
-            <tr><td><b>IFSC Code:</b> ${l.ifsc || '-'}</td><td><b>RBI / LSP Consent:</b> Accepted ✓</td></tr>
-          </table>
-        </div>
-        <div class="box">
-          <h4>Attached KYC Documents</h4>
-          <div class="docs">
-            ${l.docSelfie ? `<div><small>Selfie</small><br/><img src="${l.docSelfie}"/></div>` : ''}
-            ${l.docPan ? `<div><small>PAN Card</small><br/><img src="${l.docPan}"/></div>` : ''}
-            ${l.docBank ? `<div><small>Bank Proof</small><br/><img src="${l.docBank}"/></div>` : ''}
-          </div>
-        </div>
-        <script>window.onload = function(){ window.print(); }<\/script>
-      </body>
-      </html>
-    `);
+    w.document.write(`<html><body><h2>${l.name || '-'} (${l.lspRefId || '-'})</h2><p>Dept: ${l.resolvedDept} | Loan: ₹${Number(l.amount || 0).toLocaleString('en-IN')} | Status: ${l.status || 'New'}</p><script>window.onload = function(){ window.print(); }<\/script></body></html>`);
     w.document.close();
   }
 
-  function closeModal() {
-    document.getElementById('lead-modal').classList.add('hidden');
-  }
-
+  function closeModal() { document.getElementById('lead-modal').classList.add('hidden'); }
   function openDoc(src) {
     const w = window.open("");
     w.document.write(`<img src="${src}" style="max-width:100%; display:block; margin:auto;"/>`);
-  }
-
-  function updateLeadStatus(id, newStatus) {
-    db.collection("leads").doc(id).update({ status: newStatus });
   }
 
   function addTeamMember() {
@@ -949,13 +1096,10 @@
     }
 
     db.collection("users_team").doc(uid).set({
-      name: name,
-      role: role,
-      department: dept,
-      status: "active",
+      name, role, department: dept, status: "active",
       addedAt: firebase.firestore.FieldValue.serverTimestamp()
     }).then(() => {
-      msg.innerText = `${name} (${formatPostLabel(role)} • ${dept}) save ho gaye!`;
+      msg.innerText = `${name} (${formatPostLabel(role)} • ${dept}) add ho gaye!`;
       msg.className = "msg";
       document.getElementById('team-uid').value = "";
       document.getElementById('team-name').value = "";
