@@ -3,68 +3,268 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanha Kredit - LSP Admin & Team Portal</title>
+  <title>Kanha Kredit - LSP Command Center</title>
   <link rel="icon" type="image/png" href="/logo.png" />
   <style>
+    :root {
+      --navy: #071324;
+      --navy-2: #0f2342;
+      --gold: #eab308;
+      --gold-soft: #fef9c3;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+    }
+
     * { box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; color: #0f172a; }
-    header { background: #0b192c; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4af37; }
-    header h1 { margin: 0; font-size: 20px; color: #d4af37; display: flex; align-items: center; gap: 10px; }
-    .header-logo { width: 30px; height: 30px; border-radius: 6px; object-fit: contain; background: #fff; padding: 2px; }
-    header .user-info { font-size: 13px; display: flex; align-items: center; gap: 12px; }
-    .btn { padding: 7px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; }
-    .btn-gold { background: #d4af37; color: #0b192c; }
-    .btn-navy { background: #0b192c; color: #fff; }
-    .btn-red { background: #dc2626; color: #fff; }
-    .btn-green { background: #16a34a; color: #fff; }
-    .btn-google { width: 100%; padding: 12px; margin-top: 14px; background: #fff; color: #0f172a; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
-    .btn-google:hover { background: #f8fafc; border-color: #0b192c; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      color: var(--text);
+    }
+
+    /* Top Command Bar */
+    header {
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 18px rgba(7, 19, 36, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .header-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #fff;
+      padding: 2px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    header h1 { margin: 0; font-size: 19px; color: var(--gold); letter-spacing: 0.4px; }
+    .brand-sub { display: block; font-size: 11px; color: #cbd5e1; font-weight: 500; }
+
+    header .user-info { font-size: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .role-chip {
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(234, 179, 8, 0.55);
+      color: #fde047;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .btn {
+      padding: 8px 13px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+
+    .btn-google {
+      width: 100%;
+      padding: 13px;
+      margin-top: 14px;
+      background: #fff;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-google:hover { background: #f8fafc; border-color: var(--navy); }
+
     .hidden { display: none !important; }
 
     /* Login Box */
-    .login-box { max-width: 420px; margin: 60px auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); border-top: 4px solid #0b192c; text-align: center; }
-    .login-box h2 { margin-top: 0; color: #0b192c; }
-    label { display: block; margin-top: 12px; font-size: 13px; font-weight: bold; text-align: left; }
-    input, select { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
-    .msg { margin-top: 14px; font-size: 13px; font-weight: bold; color: #16a34a; word-break: break-all; }
-    .err { color: #dc2626; }
+    .login-box {
+      max-width: 430px;
+      margin: 65px auto;
+      background: var(--card);
+      padding: 30px 26px;
+      border-radius: 16px;
+      box-shadow: 0 14px 34px rgba(7, 19, 36, 0.12);
+      border-top: 5px solid var(--gold);
+      text-align: center;
+    }
+    .login-box h2 { margin: 0 0 6px; color: var(--navy); font-size: 22px; }
+    label { display: block; margin-top: 10px; font-size: 12px; font-weight: 700; color: #334155; text-align: left; }
+    input, select {
+      width: 100%;
+      padding: 10px 11px;
+      margin-top: 5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(15, 35, 66, 0.12); }
 
-    /* Dashboard Layout */
-    .container { max-width: 1180px; margin: 20px auto; padding: 0 16px; }
+    .msg { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--green); word-break: break-all; }
+    .err { color: var(--red); }
+
+    /* Dashboard Container */
+    .container { max-width: 1240px; margin: 22px auto; padding: 0 16px; }
+
+    /* KPI Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(7, 19, 36, 0.12);
+    }
+    .stat-card span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #cbd5e1; font-weight: 600; }
+    .stat-card h3 { margin: 8px 0 0; font-size: 25px; color: var(--gold); }
+
+    /* Navigation Tabs */
     .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tab-btn { padding: 10px 18px; background: #e2e8f0; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; color: #334155; }
-    .tab-btn.active { background: #0b192c; color: #d4af37; }
+    .tab-btn {
+      padding: 10px 18px;
+      background: #dce3ee;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      color: #334155;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--gold);
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(7, 19, 36, 0.18);
+    }
 
-    .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; overflow-x: auto; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .stat-card { background: #0b192c; color: #fff; padding: 16px; border-radius: 10px; border-left: 4px solid #d4af37; }
-    .stat-card span { font-size: 12px; color: #cbd5e1; }
-    .stat-card h3 { margin: 6px 0 0; font-size: 24px; color: #d4af37; }
-
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-    th { background: #f8fafc; color: #0b192c; font-weight: bold; }
-    .badge { padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; }
-    .badge-active { background: #dcfce7; color: #166534; }
-    .badge-inactive { background: #fee2e2; color: #991b1b; }
-
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
-    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    /* Main Card & Table */
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
     .toolbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-    /* Lead Details Modal */
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
-    .modal-box { background: #fff; width: 100%; max-width: 620px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }
-    .modal-header { background: #0b192c; color: #d4af37; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .modal-header h3 { margin: 0; font-size: 17px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
+    th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    tbody tr:hover { background: #f8fafc; }
+
+    .dept-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #075985;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .badge { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-active { background: var(--green-bg); color: var(--green); }
+    .badge-inactive { background: var(--red-bg); color: var(--red); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      align-items: end;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 19, 36, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 650px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      background: var(--navy);
+      color: var(--gold);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h3 { margin: 0; font-size: 16px; }
     .modal-actions { display: flex; align-items: center; gap: 10px; }
     .modal-close { background: transparent; border: none; color: #fff; font-size: 22px; cursor: pointer; }
     .modal-body { padding: 18px 20px; font-size: 13px; }
-    .detail-section { margin-bottom: 14px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #f8fafc; }
-    .detail-section h4 { margin: 0 0 8px; color: #0b192c; font-size: 13px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
-    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .detail-item span { display: block; font-size: 11px; color: #64748b; }
-    .detail-item b { color: #0f172a; }
+    .detail-section { margin-bottom: 14px; border: 1px solid #e2e8f0; border-radius: 9px; padding: 12px; background: #f8fafc; }
+    .detail-section h4 { margin: 0 0 8px; color: var(--navy); font-size: 13px; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .detail-item span { display: block; font-size: 11px; color: var(--muted); }
+    .detail-item b { color: var(--text); }
     .doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
     .doc-thumb { width: 100%; height: 85px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 1px solid #cbd5e1; margin-top: 4px; }
   </style>
@@ -72,17 +272,24 @@
 <body>
 
 <header>
-  <h1><img src="/logo.png" alt="Kanha Kredit" class="header-logo" />Kanha Kredit Admin</h1>
+  <div class="brand-wrap">
+    <img src="/logo.png" alt="Kanha Kredit" class="header-logo" />
+    <div>
+      <h1>Kanha Kredit Admin</h1>
+      <span class="brand-sub">Kanha Yujalash Pvt. Ltd. • LSP Hierarchy & Operations</span>
+    </div>
+  </div>
   <div id="header-user" class="user-info hidden">
     <span id="admin-name-display">Team Member</span>
+    <span id="admin-scope-chip" class="role-chip">SCOPE</span>
     <button class="btn btn-gold" onclick="logout()">Logout</button>
   </div>
 </header>
 
 <!-- Login Section -->
 <div id="login-view" class="login-box">
-  <h2>LSP Admin & Team Portal</h2>
-  <p style="font-size: 13px; color: #64748b;">Sirf authorized Kanha Yujalash Pvt. Ltd. team ke liye</p>
+  <h2>LSP Command Login</h2>
+  <p style="font-size: 13px; color: var(--muted);">Super Admin, Department Manager, TL & Staff Portal</p>
   <button class="btn-google" onclick="loginWithGoogle()">
     <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" height="20" alt="G" />
     Sign in with Google
@@ -93,31 +300,44 @@
 <!-- Dashboard Section -->
 <div id="dashboard-view" class="container hidden">
   <div class="stats">
-    <div class="stat-card"><span>Total LSP Leads</span><h3 id="stat-leads">0</h3></div>
-    <div class="stat-card"><span>Total Loan Volume (₹)</span><h3 id="stat-amount">0</h3></div>
+    <div class="stat-card"><span>Visible Department Leads</span><h3 id="stat-leads">0</h3></div>
+    <div class="stat-card"><span>Visible Loan Volume (₹)</span><h3 id="stat-amount">0</h3></div>
+    <div class="stat-card" id="stat-dept-card"><span>Active Department</span><h3 id="stat-dept" style="font-size:17px; padding-top:4px;">ALL</h3></div>
     <div class="stat-card" id="stat-team-card"><span>Active Team Members</span><h3 id="stat-team">0</h3></div>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('leads', this)">LSP Loan Leads</button>
-    <button class="tab-btn hidden" id="tab-btn-team" onclick="switchTab('team', this)">Team (500-User RBAC)</button>
+    <button class="tab-btn active" onclick="switchTab('leads', this)">LSP Department Leads</button>
+    <button class="tab-btn hidden" id="tab-btn-team" onclick="switchTab('team', this)">Hierarchy & Team RBAC</button>
     <button class="tab-btn hidden" id="tab-btn-consents" onclick="switchTab('consents', this)">RBI Consent Logs</button>
   </div>
 
   <!-- Tab 1: Leads -->
   <div id="tab-leads" class="card">
     <div class="toolbar">
-      <h3 style="margin:0;">LSP Customer Applications</h3>
+      <div>
+        <h3 style="margin:0;">Department Lead Queue</h3>
+        <small id="leads-scope-note" style="color:var(--muted);">Loading department scope...</small>
+      </div>
       <div class="toolbar-actions">
+        <select id="dept-filter" style="width:190px; margin:0; padding:8px;" onchange="renderLeads()">
+          <option value="ALL">All Departments (Super Admin)</option>
+          <option value="Sales & Partner Acquisition">Sales & Partner Acquisition</option>
+          <option value="Operations & Credit">Operations & Credit</option>
+          <option value="Tech & Product">Tech & Product</option>
+          <option value="Finance & Accounts">Finance & Accounts</option>
+          <option value="Admin & HR">Admin & HR</option>
+        </select>
         <select id="product-filter" style="width:150px; margin:0; padding:8px;" onchange="renderLeads()">
           <option value="ALL">All Products</option>
           <option value="Personal Loan">Personal Loan</option>
           <option value="Business Loan">Business Loan</option>
         </select>
-        <input type="text" id="lead-search" placeholder="Search Ref, Name, Phone or PAN..." style="width:230px; margin:0; padding:8px;" oninput="renderLeads()" />
-        <button id="export-csv-btn" class="btn btn-green hidden" style="padding:9px 14px;" onclick="exportLeadsCSV()">⬇ Export Excel (CSV)</button>
+        <input type="text" id="lead-search" placeholder="Search Ref, Name, Phone or PAN..." style="width:225px; margin:0; padding:8px;" oninput="renderLeads()" />
+        <button id="export-csv-btn" class="btn btn-green hidden" style="padding:9px 14px;" onclick="exportLeadsCSV()">⬇ Export CSV</button>
       </div>
     </div>
+
     <table>
       <thead>
         <tr>
@@ -125,7 +345,7 @@
           <th>LSP Ref</th>
           <th>Customer Name</th>
           <th>Phone</th>
-          <th>PAN</th>
+          <th>Department</th>
           <th>Amount (₹)</th>
           <th>Product</th>
           <th>Status</th>
@@ -136,9 +356,9 @@
     </table>
   </div>
 
-  <!-- Tab 2: Team Management (Super Admin Only) -->
+  <!-- Tab 2: Hierarchy & Team Management (Super Admin Only) -->
   <div id="tab-team" class="card hidden">
-    <h3 style="margin-top:0;">Add New Team Member</h3>
+    <h3 style="margin-top:0;">Assign Department & Post (Super Admin → Manager → TL → Staff)</h3>
     <div class="form-grid">
       <div>
         <label>User UID (Google Login se milega)</label>
@@ -146,30 +366,42 @@
       </div>
       <div>
         <label>Full Name</label>
-        <input type="text" id="team-name" placeholder="e.g. Laxminarayan Sahu" />
+        <input type="text" id="team-name" placeholder="e.g. Jagmohan Dewangan" />
       </div>
       <div>
-        <label>Role</label>
-        <select id="team-role">
-          <option value="dsa_agent">DSA Agent</option>
-          <option value="telecaller">Telecaller</option>
-          <option value="manager">Manager</option>
-          <option value="super_admin">Super Admin</option>
+        <label>Department</label>
+        <select id="team-dept">
+          <option value="All Departments">All Departments (Super Admin)</option>
+          <option value="Sales & Partner Acquisition">Sales & Partner Acquisition</option>
+          <option value="Operations & Credit">Operations & Credit</option>
+          <option value="Tech & Product">Tech & Product</option>
+          <option value="Finance & Accounts">Finance & Accounts</option>
+          <option value="Admin & HR">Admin & HR</option>
         </select>
       </div>
       <div>
-        <button class="btn btn-navy" style="width:100%; padding:11px;" onclick="addTeamMember()">+ Add Member</button>
+        <label>Post / Hierarchy Level</label>
+        <select id="team-role">
+          <option value="super_admin">Super Admin (All Access)</option>
+          <option value="manager">Department Manager</option>
+          <option value="tl">Team Lead (TL)</option>
+          <option value="staff">Department Staff</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn btn-navy" style="width:100%; padding:11px;" onclick="addTeamMember()">+ Save Member</button>
       </div>
     </div>
     <div id="team-msg" class="msg"></div>
 
-    <h3 style="margin-top:24px;">Team Roster</h3>
+    <h3 style="margin-top:24px;">Active Hierarchy Roster</h3>
     <table>
       <thead>
         <tr>
           <th>Name</th>
           <th>UID</th>
-          <th>Role</th>
+          <th>Department</th>
+          <th>Post</th>
           <th>Status</th>
           <th>Action</th>
         </tr>
@@ -229,9 +461,19 @@
   firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
   const db = firebase.firestore();
+
+  const DEPARTMENTS = [
+    "Sales & Partner Acquisition",
+    "Operations & Credit",
+    "Tech & Product",
+    "Finance & Accounts",
+    "Admin & HR"
+  ];
+
   let allLeads = [];
+  let visibleLeads = [];
   let currentLeadObj = null;
-  let currentUserRole = "";
+  let currentUserProfile = null;
 
   auth.onAuthStateChanged((user) => {
     if (user) {
@@ -252,32 +494,70 @@
   function loginWithGoogle() {
     const provider = new firebase.auth.GoogleAuthProvider();
     auth.signInWithPopup(provider)
-      .then(() => showLoginMsg("Verifying team access..."))
+      .then(() => showLoginMsg("Verifying hierarchy access..."))
       .catch((err) => showLoginMsg("Login Error: " + err.message, true));
+  }
+
+  function formatPostLabel(role) {
+    const map = {
+      super_admin: "SUPER ADMIN",
+      manager: "MANAGER",
+      tl: "TEAM LEAD (TL)",
+      staff: "STAFF"
+    };
+    return map[role] || (role || "STAFF").toUpperCase();
+  }
+
+  function inferDepartment(lead) {
+    if (lead.department && DEPARTMENTS.includes(lead.department)) {
+      return lead.department;
+    }
+    const st = (lead.status || "New").toLowerCase();
+    if (st === "new") return "Sales & Partner Acquisition";
+    if (st === "in review" || st === "approved") return "Operations & Credit";
+    if (st === "disbursed") return "Finance & Accounts";
+    return "Sales & Partner Acquisition";
   }
 
   function checkTeamAccess(user) {
     db.collection("users_team").doc(user.uid).get().then((doc) => {
       if (doc.exists && doc.data().status === "active") {
         const d = doc.data();
-        currentUserRole = d.role;
-        const roleLabel = d.role.replace('_', ' ').toUpperCase();
-        document.getElementById('admin-name-display').innerText = `${d.name} (${roleLabel})`;
+        const role = d.role || "staff";
+        const isSuper = (role === "super_admin");
+        const dept = isSuper ? "All Departments" : (d.department || "Sales & Partner Acquisition");
+
+        currentUserProfile = { uid: user.uid, ...d, role, department: dept, isSuper };
+
+        document.getElementById('admin-name-display').innerText = `${d.name} • ${formatPostLabel(role)}`;
+        document.getElementById('admin-scope-chip').innerText = isSuper ? "ALL DEPARTMENTS" : dept;
+        document.getElementById('stat-dept').innerText = isSuper ? "ALL DEPTS" : dept;
+
         document.getElementById('login-view').classList.add('hidden');
         document.getElementById('dashboard-view').classList.remove('hidden');
         document.getElementById('header-user').classList.remove('hidden');
 
-        const isSuper = (d.role === "super_admin");
         document.getElementById('tab-btn-team').classList.toggle('hidden', !isSuper);
         document.getElementById('tab-btn-consents').classList.toggle('hidden', !isSuper);
         document.getElementById('export-csv-btn').classList.toggle('hidden', !isSuper);
         document.getElementById('stat-team-card').classList.toggle('hidden', !isSuper);
 
+        const deptSelect = document.getElementById('dept-filter');
+        if (isSuper) {
+          deptSelect.disabled = false;
+          deptSelect.value = "ALL";
+          document.getElementById('leads-scope-note').innerText = "Super Admin Access: Sabhi departments ka complete data dikh raha hai.";
+        } else {
+          deptSelect.value = dept;
+          deptSelect.disabled = true;
+          document.getElementById('leads-scope-note').innerText = `Restricted Department View (${formatPostLabel(role)}): Sirf "${dept}" ka data dikh raha hai.`;
+        }
+
         loadAllData(isSuper);
       } else {
         showLoginMsg(
           `Access Denied: Aapka account active team mein nahi hai.<br/><br/>` +
-          `<span style="color:#0b192c; font-size:12px;">Apna UID Super Admin ko bhejein:</span><br/>` +
+          `<span style="color:var(--navy); font-size:12px;">Apna UID Super Admin ko bhejein:</span><br/>` +
           `<code style="background:#e2e8f0; padding:4px 8px; border-radius:4px; color:#0f172a; display:inline-block; margin-top:4px;">${user.uid}</code>`,
           true
         );
@@ -301,14 +581,14 @@
   function loadAllData(isSuper) {
     db.collection("leads").orderBy("createdAt", "desc").onSnapshot((snap) => {
       allLeads = [];
-      let totalAmt = 0;
       snap.forEach(doc => {
-        const d = doc.data();
-        totalAmt += Number(d.amount || 0);
-        allLeads.push({ id: doc.id, ...d });
+        const raw = doc.data();
+        allLeads.push({
+          id: doc.id,
+          ...raw,
+          resolvedDept: inferDepartment(raw)
+        });
       });
-      document.getElementById('stat-leads').innerText = allLeads.length;
-      document.getElementById('stat-amount').innerText = "₹" + totalAmt.toLocaleString('en-IN');
       renderLeads();
       if (currentLeadObj) {
         const refreshed = allLeads.find(x => x.id === currentLeadObj.id);
@@ -326,11 +606,13 @@
         const d = doc.data();
         if (d.status === 'active') activeCount++;
         const nextStatus = d.status === 'active' ? 'inactive' : 'active';
+        const deptText = d.role === 'super_admin' ? 'All Departments' : (d.department || 'Sales & Partner Acquisition');
         tbody.innerHTML += `
           <tr>
             <td><b>${d.name || '-'}</b></td>
             <td style="font-size:11px; color:#64748b;">${doc.id}</td>
-            <td>${d.role}</td>
+            <td><span class="dept-pill">${deptText}</span></td>
+            <td><b>${formatPostLabel(d.role)}</b></td>
             <td><span class="badge ${d.status === 'active' ? 'badge-active' : 'badge-inactive'}">${d.status}</span></td>
             <td>
               <button class="btn ${d.status === 'active' ? 'btn-red' : 'btn-green'}" onclick="toggleMemberStatus('${doc.id}', '${nextStatus}')">
@@ -361,28 +643,49 @@
   }
 
   function renderLeads() {
-    const q = document.getElementById('lead-search').value.toLowerCase();
+    if (!currentUserProfile) return;
+    const isSuper = currentUserProfile.isSuper;
+    const lockedDept = currentUserProfile.department;
+    const selectedDept = isSuper ? document.getElementById('dept-filter').value : lockedDept;
     const prod = document.getElementById('product-filter').value;
-    const tbody = document.getElementById('leads-tbody');
-    tbody.innerHTML = "";
-    allLeads.filter(l => {
+    const q = document.getElementById('lead-search').value.toLowerCase();
+
+    visibleLeads = allLeads.filter(l => {
+      const deptMatch = isSuper ? (selectedDept === "ALL" || l.resolvedDept === selectedDept) : (l.resolvedDept === lockedDept);
       const itemProd = l.loanProduct || 'Personal Loan';
-      const matchProd = (prod === 'ALL') || (itemProd === prod);
-      const matchSearch =
+      const prodMatch = (prod === 'ALL') || (itemProd === prod);
+      const searchMatch =
         (l.name || '').toLowerCase().includes(q) ||
         (l.phone || '').toLowerCase().includes(q) ||
         (l.pan || '').toLowerCase().includes(q) ||
-        (l.lspRefId || '').toLowerCase().includes(q);
-      return matchProd && matchSearch;
-    }).forEach(l => {
+        (l.lspRefId || '').toLowerCase().includes(q) ||
+        (l.resolvedDept || '').toLowerCase().includes(q);
+      return deptMatch && prodMatch && searchMatch;
+    });
+
+    let totalAmt = 0;
+    visibleLeads.forEach(l => totalAmt += Number(l.amount || 0));
+    document.getElementById('stat-leads').innerText = visibleLeads.length;
+    document.getElementById('stat-amount').innerText = "₹" + totalAmt.toLocaleString('en-IN');
+
+    const tbody = document.getElementById('leads-tbody');
+    tbody.innerHTML = "";
+
+    visibleLeads.forEach(l => {
       const dt = l.createdAt ? l.createdAt.toDate().toLocaleDateString('en-IN') : '-';
+      const deptCell = isSuper
+        ? `<select onchange="updateLeadDepartment('${l.id}', this.value)" style="padding:5px; margin:0; width:auto; font-size:12px;">
+            ${DEPARTMENTS.map(dp => `<option value="${dp}" ${l.resolvedDept === dp ? 'selected' : ''}>${dp}</option>`).join('')}
+           </select>`
+        : `<span class="dept-pill">${l.resolvedDept}</span>`;
+
       tbody.innerHTML += `
         <tr>
           <td>${dt}</td>
           <td><b>${l.lspRefId || '-'}</b></td>
           <td><b>${l.name || '-'}</b></td>
           <td>${l.phone || '-'}</td>
-          <td>${l.pan || '-'}</td>
+          <td>${deptCell}</td>
           <td>₹${Number(l.amount || 0).toLocaleString('en-IN')}</td>
           <td>${l.loanProduct || 'Personal Loan'}</td>
           <td>
@@ -397,18 +700,21 @@
     });
   }
 
+  function updateLeadDepartment(id, deptName) {
+    db.collection("leads").doc(id).update({ department: deptName });
+  }
+
   function exportLeadsCSV() {
-    if (!allLeads.length) return alert("Export karne ke liye koi lead nahi hai.");
-    const headers = ["Date", "LSP Ref ID", "Loan Product", "Partner RE", "KYC API Status", "Bureau Status", "Name", "Phone", "DOB", "Gender", "PAN", "Aadhaar Last 4", "Pin Code", "Employment", "Monthly Income", "Loan Amount", "Tenure (Months)", "Address", "City", "State", "Bank Name", "Account No", "IFSC", "Status"];
+    if (!visibleLeads.length) return alert("Export karne ke liye koi lead nahi hai.");
+    const headers = ["Date", "LSP Ref ID", "Department", "Loan Product", "Partner RE", "KYC API Status", "Bureau Status", "Name", "Phone", "PAN", "Loan Amount", "Tenure (Months)", "Status"];
     const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
 
-    const rows = allLeads.map(l => {
+    const rows = visibleLeads.map(l => {
       const dt = l.createdAt ? l.createdAt.toDate().toLocaleDateString('en-IN') : '';
       return [
-        dt, l.lspRefId || '', l.loanProduct || 'Personal Loan', l.partnerReName || 'Unassigned Partner RE',
-        l.kycVerificationStatus || 'PENDING_API', l.bureauCheckStatus || 'PENDING_PULL',
-        l.name, l.phone, l.dob, l.gender, l.pan, l.aadhaarLast4, l.pincode, l.empType,
-        l.monthlyIncome, l.amount, l.tenure, l.address, l.city, l.state, l.bankName, l.accountNo, l.ifsc, l.status
+        dt, l.lspRefId || '', l.resolvedDept, l.loanProduct || 'Personal Loan',
+        l.partnerReName || 'Unassigned Partner RE', l.kycVerificationStatus || 'PENDING_API',
+        l.bureauCheckStatus || 'PENDING_PULL', l.name, l.phone, l.pan, l.amount, l.tenure, l.status
       ].map(esc).join(",");
     });
 
@@ -451,8 +757,10 @@
     document.getElementById('m-title').innerText = `${l.name || 'Customer'} (${l.lspRefId || 'LSP'})`;
     document.getElementById('m-body').innerHTML = `
       <div class="detail-section">
-        <h4>LSP Partner RE & Setu / Decentro Readiness</h4>
+        <h4>Department & LSP Routing</h4>
         <div class="detail-grid">
+          <div class="detail-item"><span>Assigned Department</span><b>${l.resolvedDept}</b></div>
+          <div class="detail-item"><span>LSP Reference ID</span><b>${l.lspRefId || '-'}</b></div>
           <div class="detail-item">
             <span>Partner Regulated Entity (RE)</span>
             <select onchange="updatePartnerRe('${l.id}', this.value)" style="padding:6px; margin-top:4px;">
@@ -477,10 +785,7 @@
               ).join('')}
             </select>
           </div>
-          <div class="detail-item">
-            <span>LSP Reference ID</span>
-            <b style="margin-top:8px;">${l.lspRefId || '-'}</b>
-          </div>
+          <div class="detail-item"><span>Current Status</span><b>${l.status || 'New'}</b></div>
         </div>
       </div>
 
@@ -573,6 +878,7 @@
           </div>
           <div style="text-align:right; font-size:12px;">
             <b>Ref:</b> ${l.lspRefId || '-'}<br/>
+            <b>Dept:</b> ${l.resolvedDept}<br/>
             <b>Date:</b> ${dt}<br/>
             <b>Status:</b> ${l.status || 'New'}
           </div>
@@ -633,6 +939,7 @@
     const uid = document.getElementById('team-uid').value.trim();
     const name = document.getElementById('team-name').value.trim();
     const role = document.getElementById('team-role').value;
+    const dept = role === 'super_admin' ? 'All Departments' : document.getElementById('team-dept').value;
     const msg = document.getElementById('team-msg');
 
     if (!uid || !name) {
@@ -644,10 +951,11 @@
     db.collection("users_team").doc(uid).set({
       name: name,
       role: role,
+      department: dept,
       status: "active",
       addedAt: firebase.firestore.FieldValue.serverTimestamp()
     }).then(() => {
-      msg.innerText = name + " team mein add ho gaye!";
+      msg.innerText = `${name} (${formatPostLabel(role)} • ${dept}) save ho gaye!`;
       msg.className = "msg";
       document.getElementById('team-uid').value = "";
       document.getElementById('team-name').value = "";
