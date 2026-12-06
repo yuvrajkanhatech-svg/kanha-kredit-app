@@ -310,6 +310,10 @@
       document.getElementById('stat-leads').innerText = allLeads.length;
       document.getElementById('stat-amount').innerText = "₹" + totalAmt.toLocaleString('en-IN');
       renderLeads();
+      if (currentLeadObj) {
+        const refreshed = allLeads.find(x => x.id === currentLeadObj.id);
+        if (refreshed) currentLeadObj = refreshed;
+      }
     });
 
     if (!isSuper) return;
@@ -395,15 +399,16 @@
 
   function exportLeadsCSV() {
     if (!allLeads.length) return alert("Export karne ke liye koi lead nahi hai.");
-    const headers = ["Date", "LSP Ref ID", "Loan Product", "Name", "Phone", "DOB", "Gender", "PAN", "Aadhaar Last 4", "Pin Code", "Employment", "Monthly Income", "Loan Amount", "Tenure (Months)", "Address", "City", "State", "Bank Name", "Account No", "IFSC", "Status"];
+    const headers = ["Date", "LSP Ref ID", "Loan Product", "Partner RE", "KYC API Status", "Bureau Status", "Name", "Phone", "DOB", "Gender", "PAN", "Aadhaar Last 4", "Pin Code", "Employment", "Monthly Income", "Loan Amount", "Tenure (Months)", "Address", "City", "State", "Bank Name", "Account No", "IFSC", "Status"];
     const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
 
     const rows = allLeads.map(l => {
       const dt = l.createdAt ? l.createdAt.toDate().toLocaleDateString('en-IN') : '';
       return [
-        dt, l.lspRefId || '', l.loanProduct || 'Personal Loan', l.name, l.phone, l.dob, l.gender,
-        l.pan, l.aadhaarLast4, l.pincode, l.empType, l.monthlyIncome, l.amount, l.tenure,
-        l.address, l.city, l.state, l.bankName, l.accountNo, l.ifsc, l.status
+        dt, l.lspRefId || '', l.loanProduct || 'Personal Loan', l.partnerReName || 'Unassigned Partner RE',
+        l.kycVerificationStatus || 'PENDING_API', l.bureauCheckStatus || 'PENDING_PULL',
+        l.name, l.phone, l.dob, l.gender, l.pan, l.aadhaarLast4, l.pincode, l.empType,
+        l.monthlyIncome, l.amount, l.tenure, l.address, l.city, l.state, l.bankName, l.accountNo, l.ifsc, l.status
       ].map(esc).join(",");
     });
 
@@ -417,23 +422,77 @@
     URL.revokeObjectURL(url);
   }
 
+  function updatePartnerRe(id, reName) {
+    const codeMap = {
+      "Unassigned Partner RE": "PENDING_LSP_ROUTING",
+      "Partner NBFC - Direct LSP": "RE_NBFC_LSP",
+      "Partner Bank - Direct LSP": "RE_BANK_LSP"
+    };
+    db.collection("leads").doc(id).update({
+      partnerReName: reName,
+      partnerReCode: codeMap[reName] || "CUSTOM_RE"
+    });
+  }
+
+  function updateApiReadiness(id, field, val) {
+    const updateObj = {};
+    updateObj[field] = val;
+    db.collection("leads").doc(id).update(updateObj);
+  }
+
   function viewLead(id) {
     const l = allLeads.find(x => x.id === id);
     if (!l) return;
     currentLeadObj = l;
+    const currentRe = l.partnerReName || "Unassigned Partner RE";
+    const currentKyc = l.kycVerificationStatus || "PENDING_API";
+    const currentBureau = l.bureauCheckStatus || "PENDING_PULL";
+
     document.getElementById('m-title').innerText = `${l.name || 'Customer'} (${l.lspRefId || 'LSP'})`;
     document.getElementById('m-body').innerHTML = `
       <div class="detail-section">
-        <h4>LSP & Applicant Details</h4>
+        <h4>LSP Partner RE & Setu / Decentro Readiness</h4>
         <div class="detail-grid">
-          <div class="detail-item"><span>LSP Reference ID</span><b>${l.lspRefId || '-'}</b></div>
-          <div class="detail-item"><span>Loan Product</span><b>${l.loanProduct || 'Personal Loan'}</b></div>
+          <div class="detail-item">
+            <span>Partner Regulated Entity (RE)</span>
+            <select onchange="updatePartnerRe('${l.id}', this.value)" style="padding:6px; margin-top:4px;">
+              ${["Unassigned Partner RE", "Partner NBFC - Direct LSP", "Partner Bank - Direct LSP"].map(r =>
+                `<option value="${r}" ${currentRe === r ? 'selected' : ''}>${r}</option>`
+              ).join('')}
+            </select>
+          </div>
+          <div class="detail-item">
+            <span>KYC Verification (Setu / Decentro)</span>
+            <select onchange="updateApiReadiness('${l.id}', 'kycVerificationStatus', this.value)" style="padding:6px; margin-top:4px;">
+              ${["PENDING_API", "VERIFIED", "MANUAL_REVIEW"].map(k =>
+                `<option value="${k}" ${currentKyc === k ? 'selected' : ''}>${k}</option>`
+              ).join('')}
+            </select>
+          </div>
+          <div class="detail-item">
+            <span>Bureau Check Status</span>
+            <select onchange="updateApiReadiness('${l.id}', 'bureauCheckStatus', this.value)" style="padding:6px; margin-top:4px;">
+              ${["PENDING_PULL", "COMPLETED", "MANUAL_REVIEW"].map(b =>
+                `<option value="${b}" ${currentBureau === b ? 'selected' : ''}>${b}</option>`
+              ).join('')}
+            </select>
+          </div>
+          <div class="detail-item">
+            <span>LSP Reference ID</span>
+            <b style="margin-top:8px;">${l.lspRefId || '-'}</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Applicant & KYC Details</h4>
+        <div class="detail-grid">
           <div class="detail-item"><span>Full Name</span><b>${l.name || '-'}</b></div>
           <div class="detail-item"><span>Mobile</span><b>${l.phone || '-'}</b></div>
-          <div class="detail-item"><span>DOB / Gender</span><b>${l.dob || '-'} / ${l.gender || '-'}</b></div>
+          <div class="detail-item"><span>Loan Product</span><b>${l.loanProduct || 'Personal Loan'}</b></div>
           <div class="detail-item"><span>PAN Number</span><b>${l.pan || '-'}</b></div>
           <div class="detail-item"><span>Aadhaar (Last 4)</span><b>XXXX-XXXX-${l.aadhaarLast4 || '----'}</b></div>
-          <div class="detail-item"><span>Pin Code</span><b>${l.pincode || '-'}</b></div>
+          <div class="detail-item"><span>DOB / Gender</span><b>${l.dob || '-'} / ${l.gender || '-'}</b></div>
         </div>
       </div>
 
@@ -522,8 +581,9 @@
           <h4>Applicant & LSP Details</h4>
           <table>
             <tr><td><b>Name:</b> ${l.name || '-'}</td><td><b>Phone:</b> ${l.phone || '-'}</td></tr>
-            <tr><td><b>Product:</b> ${l.loanProduct || 'Personal Loan'}</td><td><b>PAN:</b> ${l.pan || '-'}</td></tr>
-            <tr><td><b>DOB / Gender:</b> ${l.dob || '-'} / ${l.gender || '-'}</td><td><b>Aadhaar (Last 4):</b> XXXX-XXXX-${l.aadhaarLast4 || '----'}</td></tr>
+            <tr><td><b>Product:</b> ${l.loanProduct || 'Personal Loan'}</td><td><b>Partner RE:</b> ${l.partnerReName || 'Unassigned Partner RE'}</td></tr>
+            <tr><td><b>KYC Status:</b> ${l.kycVerificationStatus || 'PENDING_API'}</td><td><b>Bureau Status:</b> ${l.bureauCheckStatus || 'PENDING_PULL'}</td></tr>
+            <tr><td><b>PAN:</b> ${l.pan || '-'}</td><td><b>Aadhaar (Last 4):</b> XXXX-XXXX-${l.aadhaarLast4 || '----'}</td></tr>
           </table>
         </div>
         <div class="box">
