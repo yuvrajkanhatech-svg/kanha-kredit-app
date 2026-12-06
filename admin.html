@@ -59,7 +59,10 @@
     .modal-header { background: var(--navy); color: var(--gold); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
     .modal-body { padding: 18px 20px; font-size: 13px; }
     .detail-section { margin-bottom: 14px; border: 1px solid #e2e8f0; border-radius: 9px; padding: 12px; background: #f8fafc; }
+    .detail-section h4 { margin: 0 0 8px; color: var(--navy); font-size: 13px; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
     .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .detail-item span { display: block; font-size: 11px; color: var(--muted); }
+    .detail-item b { color: var(--text); }
     .doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
     .doc-thumb { width: 100%; height: 85px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 1px solid #cbd5e1; margin-top: 4px; }
   </style>
@@ -100,20 +103,19 @@
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" id="tab-btn-leads" onclick="switchTab('leads', this)">All Reports & Leads</button>
-    <button class="tab-btn hidden" id="tab-btn-ops" onclick="switchTab('ops', this)">Operations & Credit</button>
-    <button class="tab-btn hidden" id="tab-btn-tech" onclick="switchTab('tech', this)">Tech & Product</button>
-    <button class="tab-btn hidden" id="tab-btn-finance" onclick="switchTab('finance', this)">Finance & Accounts</button>
-    <button class="tab-btn hidden" id="tab-btn-hr" onclick="switchTab('hr', this)">Admin & HR</button>
-    <button class="tab-btn hidden" id="tab-btn-team" onclick="switchTab('team', this)">Hierarchy & Team</button>
+    <button class="tab-btn active" id="tab-btn-leads" onclick="switchTab('leads', this)">All Reports &amp; Leads</button>
+    <button class="tab-btn hidden" id="tab-btn-ops" onclick="switchTab('ops', this)">Operations &amp; Credit</button>
+    <button class="tab-btn hidden" id="tab-btn-tech" onclick="switchTab('tech', this)">Tech &amp; Product</button>
+    <button class="tab-btn hidden" id="tab-btn-finance" onclick="switchTab('finance', this)">Finance &amp; Accounts</button>
+    <button class="tab-btn hidden" id="tab-btn-hr" onclick="switchTab('hr', this)">Admin &amp; HR</button>
+    <button class="tab-btn hidden" id="tab-btn-team" onclick="switchTab('team', this)">Hierarchy &amp; Team</button>
     <button class="tab-btn hidden" id="tab-btn-consents" onclick="switchTab('consents', this)">RBI Consents</button>
   </div>
 
-  <!-- ALL REPORTS & LEADS -->
   <div id="sec-leads" class="card">
     <div class="toolbar">
       <div>
-        <h3 style="margin:0;">All Reports — LSP Leads & Pipeline</h3>
+        <h3 style="margin:0;">All Reports — LSP Leads &amp; Pipeline</h3>
         <small style="color:var(--muted);">Super Admin sab reports dekhta hai; Department chooser se kisi ek department ka data filter karein</small>
       </div>
       <div class="toolbar-actions">
@@ -139,11 +141,10 @@
     </table>
   </div>
 
-  <!-- OPERATIONS & CREDIT -->
   <div id="sec-ops" class="card hidden">
     <div class="toolbar">
       <div>
-        <h3 style="margin:0;">Operations & Credit — KYC, Docs & Credit Approval</h3>
+        <h3 style="margin:0;">Operations &amp; Credit — KYC, Docs &amp; Credit Approval</h3>
         <small style="color:var(--muted);">Staff → TL → Manager → Operation Head → Super Admin</small>
       </div>
     </div>
@@ -155,11 +156,10 @@
     </table>
   </div>
 
-  <!-- TECH & PRODUCT -->
   <div id="sec-tech" class="card hidden">
     <div class="toolbar">
       <div>
-        <h3 style="margin:0;">Tech & Product — App, APIs & Technical Tasks</h3>
+        <h3 style="margin:0;">Tech &amp; Product — App, APIs &amp; Technical Tasks</h3>
         <small style="color:var(--muted);">Staff → TL → Manager → Tech Head → Super Admin</small>
       </div>
     </div>
@@ -175,11 +175,10 @@
     </table>
   </div>
 
-  <!-- FINANCE & ACCOUNTS -->
   <div id="sec-finance" class="card hidden">
     <div class="toolbar">
       <div>
-        <h3 style="margin:0;">Finance & Accounts — Loan Disbursal, PF & Payouts</h3>
+        <h3 style="margin:0;">Finance &amp; Accounts — Loan Disbursal, PF &amp; Payouts</h3>
         <small style="color:var(--muted);">Yahan loan disbursal amount, 2%+GST processing fee, beneficiary bank/IFSC aur payout approval hota hai</small>
       </div>
     </div>
@@ -191,11 +190,10 @@
     </table>
   </div>
 
-  <!-- ADMIN & HR -->
   <div id="sec-hr" class="card hidden">
     <div class="toolbar">
       <div>
-        <h3 style="margin:0;">Admin & HR — Staff Directory, Attendance & Monthly Salary</h3>
+        <h3 style="margin:0;">Admin &amp; HR — Staff Directory, Attendance &amp; Monthly Salary</h3>
         <small style="color:var(--muted);">Yahan employees ka department, post, attendance aur monthly salary/payroll manage hota hai</small>
       </div>
     </div>
@@ -212,7 +210,6 @@
     </table>
   </div>
 
-  <!-- HIERARCHY & TEAM -->
   <div id="sec-team" class="card hidden">
     <h3 style="margin-top:0;">Team Hierarchy Setup (Super Admin → Head → Manager → TL → Staff)</h3>
     <div class="form-grid">
@@ -246,14 +243,13 @@
       <div><button class="btn btn-navy" style="width:100%; padding:10px;" onclick="addTeamMember()">+ Save Member</button></div>
     </div>
     <div id="team-msg" class="msg"></div>
-    <h3 style="margin-top:22px;">Team & Hierarchy Roster</h3>
+    <h3 style="margin-top:22px;">Team &amp; Hierarchy Roster</h3>
     <table>
       <thead><tr><th>Name</th><th>UID</th><th>Department</th><th>Post</th><th>Status</th><th>Action</th></tr></thead>
       <tbody id="team-tbody"></tbody>
     </table>
   </div>
 
-  <!-- RBI CONSENT LOGS -->
   <div id="sec-consents" class="card hidden">
     <h3 style="margin-top:0;">RBI Digital Lending Consent Logs</h3>
     <table>
@@ -263,7 +259,6 @@
   </div>
 </div>
 
-<!-- Lead Modal -->
 <div id="lead-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeModal()">
   <div class="modal-box">
     <div class="modal-header">
@@ -315,7 +310,7 @@
   const APPROVAL_CHAIN = ["Staff", "TL", "Manager", "Department Head", "Super Admin Approved"];
 
   let allLeads = [], techTickets = [], hrRecords = [], teamRoster = [];
-  let currentLeadObj = null, currentUser = null;
+  let currentLeadObj = null, currentUser = null, activeTabKey = "leads";
 
   auth.onAuthStateChanged((user) => {
     if (user) checkTeamAccess(user);
@@ -337,7 +332,7 @@
   }
   function logout() { auth.signOut(); }
 
-  function normalizeDept(rawDept, role) {
+  function resolveDeptDisplay(rawDept, role) {
     if (role === "super_admin") return "Head Office";
     if (HEAD_ROLE_TO_DEPT[role]) return HEAD_ROLE_TO_DEPT[role];
     const map = {
@@ -351,7 +346,7 @@
   }
 
   function inferLeadDept(lead) {
-    if (lead.department) return normalizeDept(lead.department, "");
+    if (lead.department) return resolveDeptDisplay(lead.department, "");
     const st = (lead.status || "New").toLowerCase();
     if (st === "in review" || st === "approved") return "Operations";
     if (st === "disbursed") return "Accounts";
@@ -388,7 +383,7 @@
         const d = doc.data();
         const role = d.role || "staff";
         const isSuper = (role === "super_admin");
-        const dept = normalizeDept(d.department, role);
+        const dept = resolveDeptDisplay(d.department, role);
         const postLabel = POST_LABELS[role] || role.toUpperCase();
 
         currentUser = { uid: user.uid, ...d, role, department: dept, postLabel, isSuper };
@@ -428,6 +423,7 @@
       deptChooser.classList.remove('hidden');
       deptChooser.value = "ALL";
       exportBtn.classList.remove('hidden');
+      activeTabKey = "leads";
       document.getElementById('tab-btn-leads').classList.add('active');
       document.getElementById('sec-leads').classList.remove('hidden');
     } else {
@@ -435,18 +431,56 @@
       exportBtn.classList.add('hidden');
       const mapTab = { Sales: "tab-btn-leads", Operations: "tab-btn-ops", Tech: "tab-btn-tech", Accounts: "tab-btn-finance", Admin: "tab-btn-hr" };
       const mapSec = { Sales: "sec-leads", Operations: "sec-ops", Tech: "sec-tech", Accounts: "sec-finance", Admin: "sec-hr" };
+      const mapKey = { Sales: "leads", Operations: "ops", Tech: "tech", Accounts: "finance", Admin: "hr" };
+      activeTabKey = mapKey[dept] || "leads";
       const tBtn = document.getElementById(mapTab[dept] || "tab-btn-leads");
       tBtn.classList.remove('hidden');
       tBtn.classList.add('active');
       document.getElementById(mapSec[dept] || "sec-leads").classList.remove('hidden');
     }
+    refreshStatsForActiveTab();
   }
 
   function switchTab(tabKey, btn) {
+    activeTabKey = tabKey;
     hideAllSections();
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('sec-' + tabKey).classList.remove('hidden');
+    refreshStatsForActiveTab();
+  }
+
+  function refreshStatsForActiveTab() {
+    if (!currentUser) return;
+    if (activeTabKey === "tech") {
+      const list = techTickets.filter(t => canUserSeeRecord(t));
+      document.getElementById('stat-1-lbl').innerText = "Tech Tasks";
+      document.getElementById('stat-1-val').innerText = list.length;
+      document.getElementById('stat-2-lbl').innerText = "Open Tasks";
+      document.getElementById('stat-2-val').innerText = String(list.filter(t => t.status !== 'Resolved').length);
+      return;
+    }
+    if (activeTabKey === "hr") {
+      const list = hrRecords.filter(r => canUserSeeRecord(r));
+      let sal = 0; list.forEach(r => sal += Number(r.salary || 0));
+      document.getElementById('stat-1-lbl').innerText = "Staff Count";
+      document.getElementById('stat-1-val').innerText = list.length;
+      document.getElementById('stat-2-lbl').innerText = "Monthly Salary";
+      document.getElementById('stat-2-val').innerText = "₹" + sal.toLocaleString('en-IN');
+      return;
+    }
+    const list = allLeads.filter(l => {
+      if (!canUserSeeRecord(l)) return false;
+      if (activeTabKey === "ops") return currentUser.isSuper || l.department === "Operations";
+      if (activeTabKey === "finance") return currentUser.isSuper || l.department === "Accounts" || ['Approved', 'Disbursed'].includes(l.status);
+      const chosenDept = currentUser.isSuper ? document.getElementById('dept-chooser').value : "Sales";
+      return currentUser.isSuper ? (chosenDept === "ALL" || l.department === chosenDept) : (l.department === "Sales");
+    });
+    let vol = 0; list.forEach(l => vol += Number(l.amount || 0));
+    document.getElementById('stat-1-lbl').innerText = "Visible Records";
+    document.getElementById('stat-1-val').innerText = list.length;
+    document.getElementById('stat-2-lbl').innerText = "Loan Volume";
+    document.getElementById('stat-2-val').innerText = "₹" + vol.toLocaleString('en-IN');
   }
 
   function loadData(isSuper, dept) {
@@ -460,7 +494,7 @@
         teamRoster.push({ uid: doc.id, ...d });
         if (d.status === 'active') activeCount++;
         const nextSt = d.status === 'active' ? 'inactive' : 'active';
-        const dDept = normalizeDept(d.department, d.role);
+        const dDept = resolveDeptDisplay(d.department, d.role);
         tbody.innerHTML += `
           <tr>
             <td><b>${d.name || '-'}</b></td>
@@ -481,9 +515,14 @@
           const raw = doc.data();
           allLeads.push({ id: doc.id, ...raw, department: inferLeadDept(raw) });
         });
+        if (currentLeadObj) {
+          const updated = allLeads.find(x => x.id === currentLeadObj.id);
+          if (updated) currentLeadObj = updated;
+        }
         renderLeads();
         renderOps();
         renderFinance();
+        refreshStatsForActiveTab();
       });
     }
     if (isSuper || dept === "Tech") {
@@ -491,6 +530,7 @@
         techTickets = [];
         snap.forEach(doc => techTickets.push({ id: doc.id, department: "Tech", ...doc.data() }));
         renderTech();
+        refreshStatsForActiveTab();
       }, () => renderTech());
     }
     if (isSuper || dept === "Admin") {
@@ -498,6 +538,7 @@
         hrRecords = [];
         snap.forEach(doc => hrRecords.push({ id: doc.id, department: "Admin", ...doc.data() }));
         renderHr();
+        refreshStatsForActiveTab();
       }, () => renderHr());
     }
     if (isSuper) {
@@ -526,14 +567,6 @@
       return deptMatch && searchMatch;
     });
 
-    if (isSuper || currentUser.department === "Sales") {
-      let vol = 0; list.forEach(l => vol += Number(l.amount || 0));
-      document.getElementById('stat-1-lbl').innerText = "Visible Records";
-      document.getElementById('stat-1-val').innerText = list.length;
-      document.getElementById('stat-2-lbl').innerText = "Loan Volume";
-      document.getElementById('stat-2-val').innerText = "₹" + vol.toLocaleString('en-IN');
-    }
-
     const tbody = document.getElementById('leads-tbody');
     tbody.innerHTML = "";
     list.forEach(l => {
@@ -554,6 +587,7 @@
           </td>
         </tr>`;
     });
+    if (activeTabKey === "leads") refreshStatsForActiveTab();
   }
 
   function renderOps() {
@@ -633,11 +667,28 @@
     db.collection("leads").doc(id).update(obj);
   }
 
+  function updatePartnerRe(id, reName) {
+    const codeMap = {
+      "Unassigned Partner RE": "PENDING_LSP_ROUTING",
+      "Partner NBFC - Direct LSP": "RE_NBFC_LSP",
+      "Partner Bank - Direct LSP": "RE_BANK_LSP"
+    };
+    db.collection("leads").doc(id).update({
+      partnerReName: reName,
+      partnerReCode: codeMap[reName] || "CUSTOM_RE"
+    });
+  }
+
   function exportLeadsCSV() {
     if (!allLeads.length) return alert("Export karne ke liye koi lead nahi hai.");
-    const headers = ["Date","LSP Ref ID","Department","Name","Phone","PAN","Loan Amount","Approval Chain","Status"];
+    const headers = ["Date","LSP Ref ID","Department","Partner RE","KYC Status","Bureau Status","Name","Phone","PAN","Loan Amount","Approval Chain","Status"];
     const esc = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
-    const rows = allLeads.map(l => [l.createdAt ? l.createdAt.toDate().toLocaleDateString('en-IN') : '', l.lspRefId || '', l.department, l.name, l.phone, l.pan, l.amount, l.approvalStage || 'Staff', l.status].map(esc).join(","));
+    const rows = allLeads.map(l => [
+      l.createdAt ? l.createdAt.toDate().toLocaleDateString('en-IN') : '',
+      l.lspRefId || '', l.department, l.partnerReName || 'Unassigned Partner RE',
+      l.kycVerificationStatus || 'PENDING_API', l.bureauCheckStatus || 'PENDING_PULL',
+      l.name, l.phone, l.pan, l.amount, l.approvalStage || 'Staff', l.status
+    ].map(esc).join(","));
     const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -649,19 +700,49 @@
     const l = allLeads.find(x => x.id === id);
     if (!l) return;
     currentLeadObj = l;
+    const currentRe = l.partnerReName || "Unassigned Partner RE";
+    const currentKyc = l.kycVerificationStatus || "PENDING_API";
+    const currentBureau = l.bureauCheckStatus || "PENDING_PULL";
+
     document.getElementById('m-title').innerText = `${l.name || 'Customer'} (${l.lspRefId || 'LSP'})`;
     document.getElementById('m-body').innerHTML = `
       <div class="detail-section">
+        <h4>Department, Partner RE &amp; Verification Readiness</h4>
         <div class="detail-grid">
-          <div><small style="color:var(--muted);">Department</small><br/><b>${l.department}</b></div>
-          <div><small style="color:var(--muted);">Approval Chain</small><br/><b>${l.approvalStage || 'Staff'}</b></div>
-          <div><small style="color:var(--muted);">Name</small><br/><b>${l.name || '-'}</b></div>
-          <div><small style="color:var(--muted);">Phone</small><br/><b>${l.phone || '-'}</b></div>
-          <div><small style="color:var(--muted);">PAN</small><br/><b>${l.pan || '-'}</b></div>
-          <div><small style="color:var(--muted);">Loan Amount</small><br/><b>₹${Number(l.amount || 0).toLocaleString('en-IN')}</b></div>
+          <div class="detail-item"><span>Department</span><b>${l.department}</b></div>
+          <div class="detail-item"><span>Approval Stage</span><b>${l.approvalStage || 'Staff'}</b></div>
+          <div class="detail-item">
+            <span>Partner RE</span>
+            <select onchange="updatePartnerRe('${l.id}',this.value)" style="padding:5px;margin-top:4px;">
+              ${["Unassigned Partner RE","Partner NBFC - Direct LSP","Partner Bank - Direct LSP"].map(r => `<option value="${r}" ${currentRe===r?'selected':''}>${r}</option>`).join('')}
+            </select>
+          </div>
+          <div class="detail-item">
+            <span>KYC API Status</span>
+            <select onchange="updateLeadField('${l.id}','kycVerificationStatus',this.value)" style="padding:5px;margin-top:4px;">
+              ${["PENDING_API","VERIFIED","MANUAL_REVIEW"].map(k => `<option value="${k}" ${currentKyc===k?'selected':''}>${k}</option>`).join('')}
+            </select>
+          </div>
+          <div class="detail-item">
+            <span>Bureau Status</span>
+            <select onchange="updateLeadField('${l.id}','bureauCheckStatus',this.value)" style="padding:5px;margin-top:4px;">
+              ${["PENDING_PULL","COMPLETED","MANUAL_REVIEW"].map(b => `<option value="${b}" ${currentBureau===b?'selected':''}>${b}</option>`).join('')}
+            </select>
+          </div>
+          <div class="detail-item"><span>Loan Amount</span><b>₹${Number(l.amount || 0).toLocaleString('en-IN')}</b></div>
         </div>
       </div>
       <div class="detail-section">
+        <h4>Applicant &amp; Bank Details</h4>
+        <div class="detail-grid">
+          <div class="detail-item"><span>Full Name</span><b>${l.name || '-'}</b></div>
+          <div class="detail-item"><span>Mobile</span><b>${l.phone || '-'}</b></div>
+          <div class="detail-item"><span>PAN</span><b>${l.pan || '-'}</b></div>
+          <div class="detail-item"><span>Bank / IFSC</span><b>${l.bankName || '-'} • ${l.ifsc || '-'}</b></div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Uploaded Documents</h4>
         <div class="doc-grid">
           <div><small>Selfie</small><br/>${l.docSelfie ? `<img src="${l.docSelfie}" onclick="openDoc('${l.docSelfie}')" class="doc-thumb"/>` : '<i>None</i>'}</div>
           <div><small>PAN</small><br/>${l.docPan ? `<img src="${l.docPan}" onclick="openDoc('${l.docPan}')" class="doc-thumb"/>` : '<i>None</i>'}</div>
@@ -686,7 +767,7 @@
     const uid = document.getElementById('team-uid').value.trim();
     const name = document.getElementById('team-name').value.trim();
     const role = document.getElementById('team-role').value;
-    const dept = normalizeDept(document.getElementById('team-dept').value, role);
+    const dept = resolveDeptDisplay(document.getElementById('team-dept').value, role);
     const parentUid = document.getElementById('team-parent').value.trim();
     const msg = document.getElementById('team-msg');
     if (!uid || !name) { msg.innerText = "UID aur Name zaroori hai."; msg.className = "msg err"; return; }
