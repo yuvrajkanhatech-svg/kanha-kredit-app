@@ -11,7 +11,6 @@
     :root {
       --emerald-dark: #064e3b;
       --emerald: #047857;
-      --emerald-mid: #059669;
       --bg: #f3f6f4;
       --card: #ffffff;
       --text: #0f172a;
@@ -37,6 +36,39 @@
       box-shadow: 0 0 36px rgba(15, 23, 42, 0.14);
       position: relative;
     }
+
+    /* 1-Second Splash Logo Screen */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      margin: 0 auto;
+      max-width: 450px;
+      background: linear-gradient(145deg, #064e3b 0%, #047857 60%, #10b981 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.25s ease;
+    }
+    .splash-logo-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 24px;
+      background: #fff;
+      padding: 10px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .splash-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .splash-title { font-size: 24px; font-weight: 900; letter-spacing: 0.5px; margin: 0; }
+    .splash-sub { font-size: 12px; color: #d1fae5; margin-top: 6px; font-weight: 600; }
 
     /* Top Brand Bar */
     .top-brand-bar {
@@ -105,7 +137,6 @@
     .content { padding: 14px 16px; }
     .hidden { display: none !important; }
 
-    /* Hero Offer Card (No Fake Score on Login) */
     .hero-card {
       background: linear-gradient(135deg, #064e3b 0%, #047857 58%, #10b981 100%);
       color: #fff;
@@ -136,17 +167,13 @@
       padding: 10px 12px;
       text-align: center;
       min-width: 98px;
+      cursor: pointer;
     }
     .score-meter-card small { font-size: 10px; color: #d1fae5; display: block; font-weight: 700; }
     .score-dash { font-size: 22px; font-weight: 900; color: #fff; margin: 3px 0; }
     .score-status { font-size: 9.5px; font-weight: 800; color: #fef08a; }
 
-    .hero-cta-row {
-      margin-top: 16px;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
+    .hero-cta-row { margin-top: 16px; display: flex; gap: 10px; align-items: center; }
     .btn-withdraw {
       flex: 1;
       background: #fff;
@@ -170,7 +197,6 @@
       white-space: nowrap;
     }
 
-    /* Slider Section */
     .slider-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -193,7 +219,6 @@
     input[type="range"] { width: 100%; accent-color: var(--emerald); cursor: pointer; margin: 4px 0; }
     .range-ends { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-weight: 600; }
 
-    /* Loans & Credit Grid (Only Available Loans + Tools) */
     .section-title { font-size: 15.5px; font-weight: 800; color: var(--text); margin: 0 0 11px 2px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
     .feature-card {
@@ -238,7 +263,6 @@
       cursor: pointer;
     }
 
-    /* Form / Wizard / Score / Profile Panels */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -334,7 +358,6 @@
     .msg { margin-top: 12px; font-size: 12.5px; font-weight: 700; color: #15803d; text-align: center; }
     .err { color: #dc2626; }
 
-    /* Bottom 4-Tab Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -367,6 +390,15 @@
 </head>
 <body>
 <div class="app-shell">
+  <!-- 1 SECOND SPLASH LOGO SCREEN -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-logo-box">
+      <img src="/logo.png" alt="Kanha Kredit" />
+    </div>
+    <h1 class="splash-title">KANHA KREDIT</h1>
+    <div class="splash-sub">Kanha Yujalash Pvt. Ltd.</div>
+  </div>
+
   <!-- TOP BRAND BAR -->
   <div class="top-brand-bar">
     <div class="brand-box" onclick="goHome()">
@@ -390,7 +422,7 @@
 
   <div class="content">
     <!-- LOGIN + MOBILE OTP -->
-    <div id="login-view" class="panel">
+    <div id="login-view" class="panel hidden">
       <div class="hero-card" style="margin-bottom:14px;">
         <span class="hero-badge">KANHA YUJALASH PVT. LTD.</span>
         <div class="hero-amount" style="font-size:24px;">Get Loans up to ₹5,00,000</div>
@@ -418,7 +450,7 @@
       </button>
     </div>
 
-    <!-- HOME SCREEN -->
+    <!-- HOME SCREEN (SHOWN AFTER LOGIN) -->
     <div id="home-view" class="hidden">
       <div class="hero-card">
         <div class="hero-top">
@@ -439,7 +471,6 @@
         </div>
       </div>
 
-      <!-- LIVE LOAN AMOUNT & EMI CALCULATOR CARD -->
       <div class="slider-card">
         <div class="slider-top">
           <span class="slider-title">Choose Your Loan Amount</span>
@@ -450,7 +481,6 @@
         <div class="range-ends"><span>₹10,000</span><span>12 Months • 18% p.a.</span><span>₹5,00,000</span></div>
       </div>
 
-      <!-- ONLY AVAILABLE LOANS & TOOLS -->
       <div class="section-title" id="sec-loans-title">Loans & Credit</div>
       <div class="grid-2">
         <div class="feature-card" onclick="startLoanFlow('Instant Personal Loan')">
@@ -494,12 +524,12 @@
         <div class="feature-card" onclick="startLoanFlow('Business Booster Loan')">
           <div class="icon-sq sq-amber">🏢</div>
           <h4>Business Booster Loan</h4>
-          <p>Shop, व्यापार aur working capital ke liye loan up to ₹5,00,000</p>
+          <p>Shop, vyapar aur working capital ke liye loan up to ₹5,00,000</p>
         </div>
       </div>
     </div>
 
-    <!-- CREDIT SCORE TAB VIEW (NO FAKE SCORE BEFORE CHECK) -->
+    <!-- CREDIT SCORE TAB VIEW -->
     <div id="credit-tab-view" class="hidden">
       <div class="panel" style="text-align:center;">
         <div style="font-size:12px; font-weight:700; color:var(--muted);">CREDIT SCORE</div>
@@ -635,8 +665,8 @@
     <div id="status-msg" class="msg"></div>
   </div>
 
-  <!-- BOTTOM 4-TAB BAR -->
-  <nav class="bottom-nav">
+  <!-- BOTTOM 4-TAB BAR (HIDDEN UNTIL LOGGED IN) -->
+  <nav class="bottom-nav hidden" id="bottom-nav">
     <button class="nav-btn active" id="nav-home" onclick="goHome()"><span>🏠</span><span id="nl-home">Home</span></button>
     <button class="nav-btn" id="nav-loans" onclick="openLoansTab()"><span>💰</span><span id="nl-loans">Loans</span></button>
     <button class="nav-btn" id="nav-credit" onclick="openCreditTab()"><span>📈</span><span id="nl-credit">Credit Score</span></button>
@@ -667,9 +697,27 @@
   let currentTrackedLead = null;
   let otpConfirmation = null;
   let recaptchaWidget = null;
+  let splashDone = false;
+  let latestAuthUser = null;
 
-  auth.onAuthStateChanged((user) => {
+  function triggerSplashThenRoute(user) {
+    const splash = document.getElementById('splash-screen');
+    splash.classList.remove('hidden');
+    splash.style.opacity = '1';
+    setTimeout(() => {
+      splash.style.opacity = '0';
+      setTimeout(() => {
+        splash.classList.add('hidden');
+        splashDone = true;
+        applyAuthRoute(user);
+      }, 220);
+    }, 1000);
+  }
+
+  function applyAuthRoute(user) {
+    const nav = document.getElementById('bottom-nav');
     if (user) {
+      nav.classList.remove('hidden');
       document.getElementById('logout-btn').classList.remove('hidden');
       const name = user.displayName || "Customer";
       document.getElementById('greeting-title').innerText = `Namaste, ${name.split(" ")[0]} 👋`;
@@ -684,10 +732,20 @@
       listenUserLeads(user.uid);
       goHome();
     } else {
+      nav.classList.add('hidden');
       document.getElementById('logout-btn').classList.add('hidden');
       document.getElementById('greeting-title').innerText = "Namaste! 👋";
       setCreditScoreDisplay(null);
       showLogin();
+    }
+  }
+
+  auth.onAuthStateChanged((user) => {
+    latestAuthUser = user;
+    if (!splashDone) {
+      triggerSplashThenRoute(user);
+    } else {
+      applyAuthRoute(user);
     }
   });
 
@@ -770,10 +828,15 @@
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   }
 
-  function showLogin() { hideAllScreens(); document.getElementById('login-view').classList.remove('hidden'); }
+  function showLogin() {
+    document.getElementById('bottom-nav').classList.add('hidden');
+    hideAllScreens();
+    document.getElementById('login-view').classList.remove('hidden');
+  }
 
   function goHome() {
     if (!auth.currentUser) return showLogin();
+    document.getElementById('bottom-nav').classList.remove('hidden');
     hideAllScreens();
     document.getElementById('home-view').classList.remove('hidden');
     document.getElementById('nav-home').classList.add('active');
