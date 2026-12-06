@@ -4,13 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kanha Kredit - Instant Personal Loan</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0b192c" />
   <style>
     * { box-sizing: border-box; }
     body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f5f9; margin: 0; color: #0f172a; }
     .topbar { background: #0b192c; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4af37; }
-    .topbar h1 { margin: 0; font-size: 18px; color: #d4af37; letter-spacing: 0.5px; }
+    .topbar h1 { margin: 0; font-size: 18px; color: #d4af37; letter-spacing: 0.5px; display: flex; align-items: center; gap: 10px; }
+    .topbar-logo { width: 28px; height: 28px; border-radius: 6px; object-fit: contain; background: #fff; padding: 2px; }
     .topbar button { background: transparent; border: 1px solid #d4af37; color: #d4af37; padding: 5px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: bold; }
 
     .container { max-width: 460px; margin: 20px auto; background: #fff; padding: 24px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
@@ -67,7 +69,7 @@
 <body>
 
 <div class="topbar">
-  <h1>Kanha Kredit</h1>
+  <h1><img src="/logo.png" alt="Kanha Kredit" class="topbar-logo" />Kanha Kredit</h1>
   <button id="logout-btn" class="hidden" onclick="logout()">Logout</button>
 </div>
 
