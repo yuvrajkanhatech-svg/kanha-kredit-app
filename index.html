@@ -3,31 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanha Kredit - Instant Personal Loan</title>
+  <title>Kanha Kredit - LSP Finance & Loan Hub</title>
   <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0b192c" />
   <style>
     * { box-sizing: border-box; }
     body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f5f9; margin: 0; color: #0f172a; }
-    .topbar { background: #0b192c; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4af37; }
+    .topbar { background: #0b192c; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4af37; position: sticky; top: 0; z-index: 20; }
     .topbar h1 { margin: 0; font-size: 18px; color: #d4af37; letter-spacing: 0.5px; display: flex; align-items: center; gap: 10px; }
     .topbar-logo { width: 28px; height: 28px; border-radius: 6px; object-fit: contain; background: #fff; padding: 2px; }
     .topbar button { background: transparent; border: 1px solid #d4af37; color: #d4af37; padding: 5px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: bold; }
 
-    .container { max-width: 460px; margin: 20px auto; background: #fff; padding: 24px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
-    .progress-wrap { display: flex; justify-content: space-between; margin-bottom: 20px; position: relative; }
-    .step-dot { width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0; color: #64748b; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; z-index: 2; }
+    .container { max-width: 480px; margin: 18px auto; background: #fff; padding: 22px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+    .progress-wrap { display: flex; justify-content: space-between; margin-bottom: 18px; }
+    .step-dot { width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0; color: #64748b; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; }
     .step-dot.active { background: #0b192c; color: #d4af37; }
     .step-dot.done { background: #16a34a; color: #fff; }
 
     h2 { margin: 0 0 6px; font-size: 20px; color: #0b192c; }
-    .sub { font-size: 13px; color: #64748b; margin-bottom: 16px; }
+    .sub { font-size: 13px; color: #64748b; margin-bottom: 14px; }
     label { display: block; margin-top: 12px; font-size: 13px; font-weight: 600; color: #334155; }
     input, select { width: 100%; padding: 11px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .btn-primary { width: 100%; padding: 13px; margin-top: 18px; background: #0b192c; color: #d4af37; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .btn-primary { width: 100%; padding: 13px; margin-top: 16px; background: #0b192c; color: #d4af37; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
     .btn-primary:hover { background: #162a47; }
     .btn-google { width: 100%; padding: 13px; margin-top: 14px; background: #fff; color: #0f172a; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
     .btn-google:hover { background: #f8fafc; border-color: #0b192c; }
@@ -37,6 +37,19 @@
     .hidden { display: none !important; }
     .msg { margin-top: 12px; font-size: 13px; font-weight: bold; color: #16a34a; text-align: center; }
     .err { color: #dc2626; }
+
+    /* Hub Cards */
+    .hub-hero { background: linear-gradient(135deg, #0b192c, #1e3a5f); color: #fff; padding: 16px; border-radius: 12px; border: 1px solid #d4af37; margin-bottom: 16px; }
+    .hub-hero small { color: #d4af37; font-weight: bold; font-size: 11px; letter-spacing: 0.4px; }
+    .hub-hero h3 { margin: 4px 0 6px; font-size: 20px; }
+    .hub-hero p { margin: 0; font-size: 12px; color: #cbd5e1; }
+
+    .module-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .module-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; cursor: pointer; transition: 0.15s; text-align: left; }
+    .module-card:hover { border-color: #0b192c; background: #f1f5f9; }
+    .module-badge { display: inline-block; background: #0b192c; color: #d4af37; font-size: 10px; font-weight: bold; padding: 3px 7px; border-radius: 6px; margin-bottom: 8px; }
+    .module-card h4 { margin: 0 0 4px; font-size: 15px; color: #0b192c; }
+    .module-card p { margin: 0; font-size: 12px; color: #64748b; line-height: 1.35; }
 
     /* Offer & Slider Box */
     .offer-banner { background: linear-gradient(135deg, #0b192c, #1e3a5f); color: #fff; padding: 18px; border-radius: 12px; text-align: center; border: 1px solid #d4af37; margin-bottom: 16px; }
@@ -69,7 +82,7 @@
 <body>
 
 <div class="topbar">
-  <h1><img src="/logo.png" alt="Kanha Kredit" class="topbar-logo" />Kanha Kredit</h1>
+  <h1 onclick="goHome()" style="cursor:pointer;"><img src="/logo.png" alt="Kanha Kredit" class="topbar-logo" />Kanha Kredit</h1>
   <button id="logout-btn" class="hidden" onclick="logout()">Logout</button>
 </div>
 
@@ -84,19 +97,85 @@
 
   <!-- STEP 1: FREE GOOGLE LOGIN -->
   <div id="step-1" style="text-align:center; padding: 10px 0;">
-    <h2>Instant Personal Loan</h2>
-    <p class="sub">100% Paperless • RBI-Compliant Digital Lending<br/>Loan up to ₹5,00,000 in Minutes</p>
+    <h2>Kanha Kredit LSP Hub</h2>
+    <p class="sub">Personal Loan, Business Loan & Credit Tools<br/>Partnered Regulated Entity Lending • RBI Compliant</p>
     <button class="btn-google" onclick="loginWithGoogle()">
       <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" height="20" alt="G" />
       Continue with Google
     </button>
-    <p style="font-size:11px; color:#64748b; margin-top:14px;">Safe & Secure Login by Kanha Yujalash Pvt. Ltd.</p>
+    <p style="font-size:11px; color:#64748b; margin-top:14px;">Kanha Yujalash Pvt. Ltd. • Lending Service Provider (LSP)</p>
+  </div>
+
+  <!-- MULTIFUNCTIONAL HOME HUB -->
+  <div id="hub-view" class="hidden">
+    <div class="hub-hero">
+      <small>KANHA KREDIT • LSP PLATFORM</small>
+      <h3 id="hub-greeting">Namaste!</h3>
+      <p>Apni zaroorat ke hisaab se loan ya finance module chunein. Underwriting aur disbursal partner Bank/NBFC rules ke mutabik honge.</p>
+    </div>
+
+    <div class="module-grid">
+      <div class="module-card" onclick="startLoanFlow('Personal Loan')">
+        <span class="module-badge">LSP LOAN</span>
+        <h4>Personal Loan</h4>
+        <p>Salaried & self-employed ke liye instant eligibility aur EMI/KFS.</p>
+      </div>
+      <div class="module-card" onclick="startLoanFlow('Business Loan')">
+        <span class="module-badge">BUSINESS</span>
+        <h4>Business Loan</h4>
+        <p>Dukaan, vyapar aur working capital ke liye tailored loan request.</p>
+      </div>
+      <div class="module-card" onclick="openCalculator()">
+        <span class="module-badge">PLANNER</span>
+        <h4>EMI & Eligibility</h4>
+        <p>Loan amount, tenure aur estimated monthly EMI turant calculate karein.</p>
+      </div>
+      <div class="module-card" onclick="openTrackerTab()">
+        <span class="module-badge">LIVE STATUS</span>
+        <h4>My Applications</h4>
+        <p>Apni submitted loan application ka live status aur KFS dekhein.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STANDALONE EMI & ELIGIBILITY CALCULATOR -->
+  <div id="calc-view" class="hidden">
+    <h2>EMI & Eligibility Estimator</h2>
+    <p class="sub">Loan amount, tenure aur monthly income ke hisaab se EMI check karein</p>
+
+    <label>Estimated Monthly Income (₹)</label>
+    <input type="number" id="calc-income" value="25000" oninput="updateCalc()" />
+
+    <div class="slider-box">
+      <div class="slider-header">
+        <span>Loan Amount</span>
+        <span id="calc-amt-label">₹50,000</span>
+      </div>
+      <input type="range" id="calc-amt" min="10000" max="500000" step="5000" value="50000" oninput="updateCalc()" />
+    </div>
+
+    <div class="slider-box">
+      <div class="slider-header">
+        <span>Tenure (Months)</span>
+        <span id="calc-tenure-label">12 Months</span>
+      </div>
+      <input type="range" id="calc-tenure" min="3" max="36" step="3" value="12" oninput="updateCalc()" />
+    </div>
+
+    <div class="kfs-box">
+      <div class="kfs-row"><span>Est. Max Eligibility</span><b id="calc-max-elig">₹2,00,000</b></div>
+      <div class="kfs-row"><span>Estimated Monthly EMI (18% p.a.)</span><b id="calc-emi">₹4,632</b></div>
+      <div class="kfs-row"><span>Est. Processing Fee (2% + GST)</span><span id="calc-pf">₹1,180</span></div>
+    </div>
+
+    <button class="btn-primary" onclick="startLoanFlow('Personal Loan')">Apply for Loan Now →</button>
+    <button class="btn-secondary" onclick="goHome()">← Back to Home Hub</button>
   </div>
 
   <!-- STEP 2: BASIC ELIGIBILITY -->
   <div id="step-2" class="hidden">
-    <h2>Check Your Eligibility</h2>
-    <p class="sub">2 minute mein apna instant loan offer dekhein</p>
+    <h2 id="loan-flow-title">Check Your Eligibility</h2>
+    <p class="sub" id="loan-flow-sub">2 minute mein apna instant loan offer dekhein</p>
     <label>Full Name (As per PAN)</label>
     <input type="text" id="fullName" placeholder="e.g. Rahul Sharma" />
 
@@ -145,16 +224,17 @@
 
     <div class="consent">
       <input type="checkbox" id="rbiConsent" />
-      <span>Main Kanha Yujalash Pvt. Ltd. (Kanha Kredit) ki <b>Privacy Policy</b> aur <b>T&C</b> se sehmat hoon, aur apna credit score check karne ki anumati deta hoon.</span>
+      <span>Main Kanha Yujalash Pvt. Ltd. (Kanha Kredit LSP) ki <b>Privacy Policy</b>, <b>KFS Disclosures</b> aur <b>T&C</b> se sehmat hoon, aur partner Bank/NBFC ke saath application sharing ki anumati deta hoon.</span>
     </div>
 
     <button class="btn-primary" onclick="goToOffer()">Check Instant Offer →</button>
+    <button class="btn-secondary" onclick="goHome()">← Back to Home Hub</button>
   </div>
 
   <!-- STEP 3: INSTANT OFFER & EMI SLIDER -->
   <div id="step-3" class="hidden">
     <div class="offer-banner">
-      <span>Congratulations! You are eligible up to</span>
+      <span>Indicative LSP Eligibility up to</span>
       <h3 id="max-eligible-display">₹1,00,000</h3>
     </div>
 
@@ -227,7 +307,7 @@
   <!-- STEP 5: BANK DETAILS & PROOF -->
   <div id="step-5" class="hidden">
     <h2>Bank Account Details</h2>
-    <p class="sub">Loan amount isi bank account mein transfer hoga</p>
+    <p class="sub">Approved loan amount isi bank account mein transfer hoga</p>
 
     <label>Account Holder Name</label>
     <input type="text" id="accName" placeholder="As per Bank Passbook" />
@@ -271,13 +351,13 @@
       </div>
 
       <div class="track-step completed"><div class="track-dot"></div><div><b>1. Application Submitted</b><br/><span style="font-size:12px; color:#64748b;">Details, Docs & RBI Consent received</span></div></div>
-      <div class="track-step" id="ts-review"><div class="track-dot"></div><div><b>2. Under Verification (In Review)</b><br/><span style="font-size:12px; color:#64748b;">KYC & Lender Eligibility Check</span></div></div>
+      <div class="track-step" id="ts-review"><div class="track-dot"></div><div><b>2. Under Verification (In Review)</b><br/><span style="font-size:12px; color:#64748b;">LSP Screening & Lender Eligibility Check</span></div></div>
       <div class="track-step" id="ts-approved"><div class="track-dot"></div><div><b>3. Loan Approved</b><br/><span style="font-size:12px; color:#64748b;">Sanction letter & KFS ready</span></div></div>
-      <div class="track-step" id="ts-disbursed"><div class="track-dot"></div><div><b>4. Amount Disbursed</b><br/><span style="font-size:12px; color:#64748b;">Transferred to your bank account</span></div></div>
+      <div class="track-step" id="ts-disbursed"><div class="track-dot"></div><div><b>4. Amount Disbursed</b><br/><span style="font-size:12px; color:#64748b;">Transferred by Partner RE to bank</span></div></div>
     </div>
 
     <button id="sanction-btn" class="btn-gold hidden" onclick="downloadSanctionLetter()">📄 Download Sanction Letter & KFS (PDF)</button>
-    <button class="btn-secondary" onclick="startNewApplication()">+ Apply for Another Loan</button>
+    <button class="btn-secondary" onclick="goHome()">← Back to Home Hub</button>
   </div>
 
   <div id="status-msg" class="msg"></div>
@@ -302,20 +382,25 @@
   firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
   const db = firebase.firestore();
-  let currentStep = 1;
+
+  let selectedLoanProduct = "Personal Loan";
   let uploadedDocs = { selfie: "", pan: "", bank: "" };
   let currentTrackedLead = null;
 
   auth.onAuthStateChanged((user) => {
     if (user) {
       document.getElementById('logout-btn').classList.remove('hidden');
+      const firstName = (user.displayName || "User").split(" ")[0];
+      document.getElementById('hub-greeting').innerText = `Namaste, ${firstName}!`;
       if (user.displayName && !document.getElementById('fullName').value) {
         document.getElementById('fullName').value = user.displayName;
       }
-      checkExistingLead(user.uid);
+      listenLatestLead(user.uid);
+      goHome();
     } else {
       document.getElementById('logout-btn').classList.add('hidden');
-      showStep(1);
+      hideAllViews();
+      document.getElementById('step-1').classList.remove('hidden');
     }
   });
 
@@ -334,23 +419,79 @@
     el.className = isErr ? 'msg err' : 'msg';
   }
 
-  function showStep(n) {
-    currentStep = n;
+  function hideAllViews() {
     showMsg("");
-    for (let i = 1; i <= 6; i++) document.getElementById('step-' + i).classList.add('hidden');
-    document.getElementById('step-' + n).classList.remove('hidden');
+    document.getElementById('progress-bar').classList.add('hidden');
+    ['step-1', 'hub-view', 'calc-view', 'step-2', 'step-3', 'step-4', 'step-5', 'step-6'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+  }
 
-    const pb = document.getElementById('progress-bar');
-    if (n === 1) {
-      pb.classList.add('hidden');
+  function goHome() {
+    if (!auth.currentUser) return;
+    hideAllViews();
+    document.getElementById('hub-view').classList.remove('hidden');
+  }
+
+  function openCalculator() {
+    hideAllViews();
+    document.getElementById('calc-view').classList.remove('hidden');
+    updateCalc();
+  }
+
+  function updateCalc() {
+    const income = Number(document.getElementById('calc-income').value) || 0;
+    let maxElig = Math.min(Math.max(income * 8, 25000), 500000);
+    maxElig = Math.floor(maxElig / 5000) * 5000;
+
+    const amtInput = document.getElementById('calc-amt');
+    if (Number(amtInput.value) > maxElig) amtInput.value = maxElig;
+
+    const P = Number(amtInput.value);
+    const N = Number(document.getElementById('calc-tenure').value);
+    const r = 18 / 12 / 100;
+    const emi = Math.round((P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1));
+    const pf = Math.round(P * 0.02 * 1.18);
+
+    document.getElementById('calc-max-elig').innerText = "₹" + maxElig.toLocaleString('en-IN');
+    document.getElementById('calc-amt-label').innerText = "₹" + P.toLocaleString('en-IN');
+    document.getElementById('calc-tenure-label').innerText = N + " Months";
+    document.getElementById('calc-emi').innerText = "₹" + emi.toLocaleString('en-IN');
+    document.getElementById('calc-pf').innerText = "₹" + pf.toLocaleString('en-IN');
+  }
+
+  function startLoanFlow(productType) {
+    selectedLoanProduct = productType;
+    if (productType === "Business Loan") {
+      document.getElementById('loan-flow-title').innerText = "Business Loan Eligibility";
+      document.getElementById('loan-flow-sub').innerText = "Vyapar aur working capital ke liye details bharein";
+      document.getElementById('empType').value = "Self-Employed";
     } else {
-      pb.classList.remove('hidden');
-      for (let i = 2; i <= 6; i++) {
-        const dot = document.getElementById('dot-' + i);
-        dot.classList.remove('active', 'done');
-        if (i < n) dot.classList.add('done');
-        else if (i === n) dot.classList.add('active');
-      }
+      document.getElementById('loan-flow-title').innerText = "Personal Loan Eligibility";
+      document.getElementById('loan-flow-sub').innerText = "2 minute mein apna instant loan offer dekhein";
+      document.getElementById('empType').value = "Salaried";
+    }
+    showStep(2);
+  }
+
+  function openTrackerTab() {
+    hideAllViews();
+    document.getElementById('step-6').classList.remove('hidden');
+    if (!currentTrackedLead) {
+      renderTracker({ name: "No Active Application", amount: 0, tenure: 0, status: "No Lead" });
+    }
+  }
+
+  function showStep(n) {
+    hideAllViews();
+    document.getElementById('step-' + n).classList.remove('hidden');
+    const pb = document.getElementById('progress-bar');
+    pb.classList.remove('hidden');
+    for (let i = 2; i <= 6; i++) {
+      const dot = document.getElementById('dot-' + i);
+      dot.classList.remove('active', 'done');
+      if (i < n) dot.classList.add('done');
+      else if (i === n) dot.classList.add('active');
     }
   }
 
@@ -379,20 +520,16 @@
     reader.readAsDataURL(file);
   }
 
-  function checkExistingLead(uid) {
+  function listenLatestLead(uid) {
     db.collection("leads").where("uid", "==", uid).orderBy("createdAt", "desc").limit(1)
       .onSnapshot((snap) => {
-        if (!snap.empty && currentStep === 1) {
-          renderTracker(snap.docs[0].data());
-          showStep(6);
-        } else if (snap.empty && currentStep === 1) {
-          showStep(2);
-        } else if (!snap.empty && currentStep === 6) {
-          renderTracker(snap.docs[0].data());
+        if (!snap.empty) {
+          currentTrackedLead = snap.docs[0].data();
+          if (!document.getElementById('step-6').classList.contains('hidden')) {
+            renderTracker(currentTrackedLead);
+          }
         }
-      }, () => {
-        if (currentStep === 1) showStep(2);
-      });
+      }, () => {});
   }
 
   function goToOffer() {
@@ -403,7 +540,7 @@
     const consent = document.getElementById('rbiConsent').checked;
 
     if (!name || phone.length !== 10 || !pan || !income) return showMsg("Name, 10-digit Mobile, PAN aur Monthly Income bharna zaroori hai.", true);
-    if (!consent) return showMsg("Aage badhne ke liye RBI Consent tick karein.", true);
+    if (!consent) return showMsg("Aage badhne ke liye LSP Consent tick karein.", true);
 
     let maxEligible = Math.min(Math.max(income * 8, 25000), 500000);
     maxEligible = Math.floor(maxEligible / 5000) * 5000;
@@ -457,8 +594,12 @@
     const amount = Number(document.getElementById('loan-slider').value);
     const tenure = Number(document.getElementById('tenure-slider').value);
     const timestamp = firebase.firestore.FieldValue.serverTimestamp();
+    const lspRefId = "KKLSP-" + Date.now().toString().slice(-6);
 
     const leadData = {
+      lspRefId: lspRefId,
+      channel: "LSP",
+      loanProduct: selectedLoanProduct,
       uid: user.uid,
       email: user.email || '',
       phone: phoneVal,
@@ -482,6 +623,7 @@
       docPan: uploadedDocs.pan,
       docBank: uploadedDocs.bank,
       consentGiven: true,
+      kfsAccepted: true,
       status: "New",
       createdAt: timestamp
     };
@@ -491,15 +633,18 @@
       db.collection("consent_logs").add({
         uid: user.uid,
         phone: phoneVal,
-        consentText: "Accepted Kanha Kredit Privacy Policy, T&C, KFS & Credit Check Consent",
+        lspRefId: lspRefId,
+        loanProduct: selectedLoanProduct,
+        consentText: "Accepted Kanha Kredit LSP Privacy Policy, KFS, T&C & Partner RE Sharing Consent",
         acceptedAt: timestamp
       })
     ]).then(() => {
       btn.disabled = false;
       btn.innerText = "Submit Loan Application ✓";
+      currentTrackedLead = leadData;
       renderTracker(leadData);
       showStep(6);
-      showMsg("Application & Documents successfully submitted!");
+      showMsg("LSP Application (" + lspRefId + ") submit ho gayi!");
     }).catch((err) => {
       btn.disabled = false;
       btn.innerText = "Submit Loan Application ✓";
@@ -509,8 +654,9 @@
 
   function renderTracker(d) {
     currentTrackedLead = d;
+    const prodLabel = d.loanProduct ? `${d.loanProduct} • ` : "";
     document.getElementById('tr-name').innerText = d.name || '-';
-    document.getElementById('tr-amt').innerText = `₹${Number(d.amount || 0).toLocaleString('en-IN')} • ${d.tenure || 12} Months`;
+    document.getElementById('tr-amt').innerText = `${prodLabel}₹${Number(d.amount || 0).toLocaleString('en-IN')} • ${d.tenure || 12} Months`;
     document.getElementById('tr-badge').innerText = d.status || 'New';
 
     const s = d.status || 'New';
@@ -558,19 +704,21 @@
         <div class="hdr">
           <div>
             <h1>KANHA KREDIT</h1>
-            <small><b>Kanha Yujalash Pvt. Ltd.</b> • UDYAM-CG-15-0041488 • kanhayujalash@gmail.com</small>
+            <small><b>Kanha Yujalash Pvt. Ltd.</b> (LSP) • UDYAM-CG-15-0041488 • kanhayujalash@gmail.com</small>
           </div>
           <div style="text-align:right; font-size:12px;">
             <span class="badge">${l.status || 'Approved'}</span><br/>
+            <b>Ref:</b> ${l.lspRefId || '-'}<br/>
             <b>Date:</b> ${today}
           </div>
         </div>
 
-        <h3 style="text-align:center; color:#0b192c; margin-bottom:6px;">LOAN SANCTION LETTER & KEY FACT STATEMENT (KFS)</h3>
-        <p style="font-size:13px;">Dear <b>${l.name || 'Customer'}</b>, we are pleased to inform you that your personal loan application has been approved subject to the following terms:</p>
+        <h3 style="text-align:center; color:#0b192c; margin-bottom:6px;">INDICATIVE SANCTION & KEY FACT STATEMENT (KFS)</h3>
+        <p style="font-size:13px;">Dear <b>${l.name || 'Customer'}</b>, your ${l.loanProduct || 'Personal Loan'} request has been marked approved in the LSP workflow subject to final Regulated Entity terms:</p>
 
         <table>
           <tr><th>Applicant Name</th><td>${l.name || '-'}</td></tr>
+          <tr><th>Loan Product</th><td>${l.loanProduct || 'Personal Loan'}</td></tr>
           <tr><th>Mobile / PAN</th><td>${l.phone || '-'} / ${l.pan || '-'}</td></tr>
           <tr><th>Address</th><td>${l.address || '-'}, ${l.city || '-'}, ${l.state || '-'} (${l.pincode || '-'})</td></tr>
           <tr><th>Sanctioned Loan Amount</th><td><b>₹${P.toLocaleString('en-IN')}</b></td></tr>
@@ -585,20 +733,15 @@
 
         <div class="terms">
           <b>Important Terms (RBI Digital Lending Guidelines):</b><br/>
-          1. This Sanction Letter & KFS is generated digitally by Kanha Yujalash Pvt. Ltd. (LSP) on behalf of its partnered Regulated Entity (Bank/NBFC).<br/>
-          2. A cooling-off / look-up period of 3 days applies from the date of loan disbursal.<br/>
-          3. This is a computer-generated document and does not require a physical signature.
+          1. Kanha Yujalash Pvt. Ltd. operates as a Lending Service Provider (LSP); credit underwriting and disbursal belong to the Regulated Entity (Bank/NBFC).<br/>
+          2. A cooling-off / look-up period applies as per RBI Digital Lending Guidelines and partner lender policy.<br/>
+          3. Digitally generated statement for borrower reference.
         </div>
         <script>window.onload = function(){ window.print(); }<\/script>
       </body>
       </html>
     `);
     w.document.close();
-  }
-
-  function startNewApplication() {
-    uploadedDocs = { selfie: "", pan: "", bank: "" };
-    showStep(2);
   }
 
   if ('serviceWorker' in navigator) {
