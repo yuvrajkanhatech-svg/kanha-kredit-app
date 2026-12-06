@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanha Kredit - Super Admin Dashboard</title>
+  <title>Kanha Kredit - Admin & Team Portal</title>
   <style>
     * { box-sizing: border-box; }
     body { font-family: Arial, sans-serif; background: #f1f5f9; margin: 0; color: #0f172a; }
@@ -15,14 +15,16 @@
     .btn-navy { background: #0b192c; color: #fff; }
     .btn-red { background: #dc2626; color: #fff; }
     .btn-green { background: #16a34a; color: #fff; }
+    .btn-google { width: 100%; padding: 12px; margin-top: 14px; background: #fff; color: #0f172a; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .btn-google:hover { background: #f8fafc; border-color: #0b192c; }
     .hidden { display: none !important; }
 
     /* Login Box */
-    .login-box { max-width: 400px; margin: 60px auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); border-top: 4px solid #0b192c; }
+    .login-box { max-width: 420px; margin: 60px auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); border-top: 4px solid #0b192c; text-align: center; }
     .login-box h2 { margin-top: 0; color: #0b192c; }
-    label { display: block; margin-top: 12px; font-size: 13px; font-weight: bold; }
+    label { display: block; margin-top: 12px; font-size: 13px; font-weight: bold; text-align: left; }
     input, select { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
-    .msg { margin-top: 12px; font-size: 13px; font-weight: bold; color: #16a34a; }
+    .msg { margin-top: 14px; font-size: 13px; font-weight: bold; color: #16a34a; word-break: break-all; }
     .err { color: #dc2626; }
 
     /* Dashboard Layout */
@@ -70,25 +72,19 @@
 <header>
   <h1>Kanha Kredit Admin</h1>
   <div id="header-user" class="user-info hidden">
-    <span id="admin-name-display">Super Admin</span>
+    <span id="admin-name-display">Team Member</span>
     <button class="btn btn-gold" onclick="logout()">Logout</button>
   </div>
 </header>
 
 <!-- Login Section -->
 <div id="login-view" class="login-box">
-  <h2>Admin Portal Login</h2>
-  <p style="font-size: 13px; color: #64748b;">Sirf authorized Kanha Yujalash team ke liye</p>
-  <label>Mobile Number (+91 ke saath)</label>
-  <input type="tel" id="phone" placeholder="+918815756026" />
-  <div id="recaptcha-container" style="margin-top: 12px;"></div>
-  <button class="btn btn-navy" style="width:100%; margin-top:14px; padding:12px;" onclick="sendOTP()">Send OTP</button>
-
-  <div id="otp-box" class="hidden">
-    <label>Enter 6-Digit OTP</label>
-    <input type="number" id="otp" placeholder="123456" />
-    <button class="btn btn-gold" style="width:100%; margin-top:12px; padding:12px;" onclick="verifyOTP()">Verify & Open Dashboard</button>
-  </div>
+  <h2>Admin & Team Portal</h2>
+  <p style="font-size: 13px; color: #64748b;">Sirf authorized Kanha Yujalash Pvt. Ltd. team ke liye</p>
+  <button class="btn-google" onclick="loginWithGoogle()">
+    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" height="20" alt="G" />
+    Sign in with Google
+  </button>
   <div id="login-msg" class="msg"></div>
 </div>
 
@@ -97,13 +93,13 @@
   <div class="stats">
     <div class="stat-card"><span>Total Leads</span><h3 id="stat-leads">0</h3></div>
     <div class="stat-card"><span>Total Loan Volume (₹)</span><h3 id="stat-amount">0</h3></div>
-    <div class="stat-card"><span>Active Team Members</span><h3 id="stat-team">0</h3></div>
+    <div class="stat-card" id="stat-team-card"><span>Active Team Members</span><h3 id="stat-team">0</h3></div>
   </div>
 
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('leads', this)">Loan Leads</button>
-    <button class="tab-btn" onclick="switchTab('team', this)">Team (500-User RBAC)</button>
-    <button class="tab-btn" onclick="switchTab('consents', this)">RBI Consent Logs</button>
+    <button class="tab-btn hidden" id="tab-btn-team" onclick="switchTab('team', this)">Team (500-User RBAC)</button>
+    <button class="tab-btn hidden" id="tab-btn-consents" onclick="switchTab('consents', this)">RBI Consent Logs</button>
   </div>
 
   <!-- Tab 1: Leads -->
@@ -112,7 +108,7 @@
       <h3 style="margin:0;">Customer Loan Applications</h3>
       <div class="toolbar-actions">
         <input type="text" id="lead-search" placeholder="Search Name, Phone or PAN..." style="width:230px; margin:0; padding:8px;" oninput="renderLeads()" />
-        <button class="btn btn-green" style="padding:9px 14px;" onclick="exportLeadsCSV()">⬇ Export Excel (CSV)</button>
+        <button id="export-csv-btn" class="btn btn-green hidden" style="padding:9px 14px;" onclick="exportLeadsCSV()">⬇ Export Excel (CSV)</button>
       </div>
     </div>
     <table>
@@ -132,12 +128,12 @@
     </table>
   </div>
 
-  <!-- Tab 2: Team Management -->
+  <!-- Tab 2: Team Management (Super Admin Only) -->
   <div id="tab-team" class="card hidden">
     <h3 style="margin-top:0;">Add New Team Member</h3>
     <div class="form-grid">
       <div>
-        <label>User UID (Auth se copy karein)</label>
+        <label>User UID (Google Login se milega)</label>
         <input type="text" id="team-uid" placeholder="Firebase User UID" />
       </div>
       <div>
@@ -174,7 +170,7 @@
     </table>
   </div>
 
-  <!-- Tab 3: Consent Logs -->
+  <!-- Tab 3: Consent Logs (Super Admin Only) -->
   <div id="tab-consents" class="card hidden">
     <h3 style="margin-top:0;">RBI Digital Lending Consent Logs</h3>
     <table>
@@ -224,17 +220,13 @@
   firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
   const db = firebase.firestore();
-  let confirmationResult;
   let allLeads = [];
   let currentLeadObj = null;
-
-  window.onload = function() {
-    window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { 'size': 'normal' });
-  };
+  let currentUserRole = "";
 
   auth.onAuthStateChanged((user) => {
     if (user) {
-      checkAdminAccess(user);
+      checkTeamAccess(user);
     } else {
       document.getElementById('login-view').classList.remove('hidden');
       document.getElementById('dashboard-view').classList.add('hidden');
@@ -242,40 +234,45 @@
     }
   });
 
-  function showLoginMsg(text, isErr = false) {
+  function showLoginMsg(htmlText, isErr = false) {
     const el = document.getElementById('login-msg');
-    el.innerText = text;
+    el.innerHTML = htmlText;
     el.className = isErr ? 'msg err' : 'msg';
   }
 
-  function sendOTP() {
-    const phone = document.getElementById('phone').value.trim();
-    if (!phone.startsWith('+')) return showLoginMsg("Kripya +91 ke saath number dalein.", true);
-    auth.signInWithPhoneNumber(phone, window.recaptchaVerifier)
-      .then((res) => {
-        confirmationResult = res;
-        document.getElementById('otp-box').classList.remove('hidden');
-        showLoginMsg("OTP bhej diya gaya hai!");
-      }).catch((err) => showLoginMsg("Error: " + err.message, true));
+  function loginWithGoogle() {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider)
+      .then(() => showLoginMsg("Verifying team access..."))
+      .catch((err) => showLoginMsg("Login Error: " + err.message, true));
   }
 
-  function verifyOTP() {
-    const code = document.getElementById('otp').value.trim();
-    confirmationResult.confirm(code)
-      .then(() => showLoginMsg("Verifying admin access..."))
-      .catch((err) => showLoginMsg("Galat OTP: " + err.message, true));
-  }
-
-  function checkAdminAccess(user) {
+  function checkTeamAccess(user) {
     db.collection("users_team").doc(user.uid).get().then((doc) => {
-      if (doc.exists && doc.data().role === "super_admin" && doc.data().status === "active") {
-        document.getElementById('admin-name-display').innerText = doc.data().name + " (Super Admin)";
+      if (doc.exists && doc.data().status === "active") {
+        const d = doc.data();
+        currentUserRole = d.role;
+        const roleLabel = d.role.replace('_', ' ').toUpperCase();
+        document.getElementById('admin-name-display').innerText = `${d.name} (${roleLabel})`;
         document.getElementById('login-view').classList.add('hidden');
         document.getElementById('dashboard-view').classList.remove('hidden');
         document.getElementById('header-user').classList.remove('hidden');
-        loadAllData();
+
+        // Role-Based Visibility
+        const isSuper = (d.role === "super_admin");
+        document.getElementById('tab-btn-team').classList.toggle('hidden', !isSuper);
+        document.getElementById('tab-btn-consents').classList.toggle('hidden', !isSuper);
+        document.getElementById('export-csv-btn').classList.toggle('hidden', !isSuper);
+        document.getElementById('stat-team-card').classList.toggle('hidden', !isSuper);
+
+        loadAllData(isSuper);
       } else {
-        showLoginMsg("Access Denied: Aapke paas Super Admin permission nahi hai.", true);
+        showLoginMsg(
+          `Access Denied: Aapka account active team mein nahi hai.<br/><br/>` +
+          `<span style="color:#0b192c; font-size:12px;">Apna UID Super Admin ko bhejein:</span><br/>` +
+          `<code style="background:#e2e8f0; padding:4px 8px; border-radius:4px; color:#0f172a; display:inline-block; margin-top:4px;">${user.uid}</code>`,
+          true
+        );
         auth.signOut();
       }
     }).catch((err) => {
@@ -293,7 +290,7 @@
     btn.classList.add('active');
   }
 
-  function loadAllData() {
+  function loadAllData(isSuper) {
     db.collection("leads").orderBy("createdAt", "desc").onSnapshot((snap) => {
       allLeads = [];
       let totalAmt = 0;
@@ -306,6 +303,8 @@
       document.getElementById('stat-amount').innerText = "₹" + totalAmt.toLocaleString('en-IN');
       renderLeads();
     });
+
+    if (!isSuper) return;
 
     db.collection("users_team").onSnapshot((snap) => {
       const tbody = document.getElementById('team-tbody');
