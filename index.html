@@ -293,6 +293,11 @@
     .ov-item small { display: block; font-size: 11px; color: var(--muted); }
     .ov-item b { font-size: 15px; color: var(--text); }
 
+    .faq-item { border-bottom: 1px solid #f1f5f9; padding: 11px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-size: 13px; font-weight: 800; color: var(--emerald-dark); margin-bottom: 4px; }
+    .faq-a { font-size: 12px; color: #475569; line-height: 1.5; margin: 0; }
+
     .progress-wrap { display: flex; justify-content: space-between; margin-bottom: 14px; }
     .step-dot { width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0; color: #64748b; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
     .step-dot.active { background: var(--emerald); color: #fff; }
@@ -353,7 +358,7 @@
       <div class="drawer-item" onclick="toggleDrawer(false); openOverviewTab()"><span>📄 Loan Overview &amp; EMI</span><span>›</span></div>
       <div class="drawer-item" onclick="toggleDrawer(false); openHelpTab()"><span>❓ Help &amp; Support / FAQs</span><span>›</span></div>
       <div class="drawer-item" onclick="toggleDrawer(false); openAboutTab()"><span>ℹ️ About Kanha Kredit</span><span>›</span></div>
-      <div class="drawer-item" onclick="toggleLang(); toggleDrawer(false);"><span>🌐 Choose Language (EN / हिं)</span><span>›</span></div>
+      <div class="drawer-item" onclick="toggleLang(); toggleDrawer(false);"><span>🌐 Language (EN / HI)</span><span>›</span></div>
       <div class="drawer-item" style="color:#b91c1c;" onclick="toggleDrawer(false); logout()"><span>🚪 Logout</span><span>›</span></div>
     </div>
   </div>
@@ -370,12 +375,12 @@
       </div>
     </div>
     <div class="top-actions">
-      <button class="lang-toggle" onclick="toggleLang()" id="lang-btn">EN / हिं</button>
+      <button class="lang-toggle" onclick="toggleLang()" id="lang-btn">EN / HI</button>
     </div>
   </div>
 
   <div class="greeting-strip">
-    <div class="greeting-text" id="greeting-title">Namaste! 👋</div>
+    <div class="greeting-text" id="greeting-title">Welcome! 👋</div>
     <div class="verified-pill" id="verified-badge">● Secure</div>
   </div>
 
@@ -433,7 +438,7 @@
       <div class="slider-card">
         <div class="slider-top">
           <span class="slider-title">Choose Your Loan Amount</span>
-          <span class="emi-pill" id="home-emi-pill">EMI: ₹4,632/mo</span>
+          <span class="emi-pill" id="home-emi-pill">EMI: ₹4,584/mo</span>
         </div>
         <div class="big-val" id="home-slider-amt">₹50,000</div>
         <input type="range" id="home-amt-slider" min="10000" max="500000" step="5000" value="50000" oninput="updateHomeSlider()" />
@@ -470,6 +475,7 @@
       </div>
     </div>
 
+    <!-- LOAN OVERVIEW (NO FAKE LOAN UNTIL APPROVED / DISBURSED) -->
     <div id="overview-tab-view" class="hidden">
       <div class="panel">
         <h3 style="margin:0 0 12px;">Loan Overview</h3>
@@ -477,23 +483,24 @@
           <div class="ov-item"><small>Loan Taken</small><b id="ov-amount">--</b></div>
           <div class="ov-item"><small>Monthly EMI</small><b id="ov-emi">--</b></div>
           <div class="ov-item"><small>Loan ID</small><b id="ov-id">--</b></div>
-          <div class="ov-item"><small>EMI Date</small><b id="ov-date">5th of every month</b></div>
-          <div class="ov-item"><small>Auto Debit</small><b id="ov-autodebit" style="color:var(--emerald);">UPI / Bank Ready</b></div>
+          <div class="ov-item"><small>EMI Date</small><b id="ov-date">--</b></div>
+          <div class="ov-item"><small>Auto Debit</small><b id="ov-autodebit">--</b></div>
           <div class="ov-item"><small>Status</small><b id="ov-status">--</b></div>
         </div>
       </div>
 
-      <button class="list-row-btn" onclick="openTracker()"><span>📋 View EMI &amp; Application Details</span><span>›</span></button>
+      <button class="list-row-btn" onclick="openTracker()"><span>📋 View Application &amp; EMI Tracker</span><span>›</span></button>
       <button class="list-row-btn" onclick="downloadSanctionLetter()"><span>📥 Download Loan Statement</span><span>↓</span></button>
       <button class="list-row-btn" onclick="payEmiUpiInfo()"><span>💳 Pay EMI via UPI (GPay / PhonePe)</span><span>›</span></button>
       <button class="btn-secondary" onclick="goHome()">← Back to Home</button>
     </div>
 
+    <!-- REFER & EARN -->
     <div id="referral-tab-view" class="hidden">
       <div class="panel" style="text-align:center;">
         <div class="icon-sq sq-purple" style="margin:0 auto 10px;">🎁</div>
         <h3 style="margin:0 0 6px;">Refer &amp; Earn Rewards</h3>
-        <p style="font-size:12.5px; color:var(--muted); margin:0 0 14px;">Apne doston ko Kanha Kredit par refer karein aur har successful loan par reward paayein.</p>
+        <p style="font-size:12.5px; color:var(--muted); margin:0 0 14px;">Share your referral code with friends and earn rewards on successful loan disbursals.</p>
         <div style="background:#f8fafc; border:1px dashed #94a3b8; border-radius:12px; padding:12px; margin-bottom:12px;">
           <small style="color:var(--muted); font-weight:700;">YOUR REFERRAL CODE</small>
           <div style="font-size:20px; font-weight:900; color:var(--emerald-dark); margin-top:4px;" id="ref-code-display">KK-0000</div>
@@ -503,14 +510,53 @@
       </div>
     </div>
 
+    <!-- COMPREHENSIVE HELP & FAQS -->
     <div id="help-tab-view" class="hidden">
       <div class="panel">
-        <h3 style="margin:0 0 10px;">Help &amp; Support (FAQs)</h3>
-        <p style="font-size:13px; line-height:1.6;">
-          <b>1. Loan kitne samay mein milta hai?</b><br/>KYC aur verification ke baad bank account mein transfer hota hai.<br/><br/>
-          <b>2. EMI kaise pay karein?</b><br/>Aap Loan Overview mein jakar UPI ya Auto-Debit se EMI pay kar sakte hain.<br/><br/>
-          <b>3. Support Email:</b> kanhayujalash@gmail.com
-        </p>
+        <h3 style="margin:0 0 6px;">Help &amp; Support — Frequently Asked Questions</h3>
+        <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">Everything you need to know about loans, EMI, UPI, KYC, and statements.</p>
+
+        <div class="faq-item">
+          <div class="faq-q">1. What loan products are available on Kanha Kredit?</div>
+          <p class="faq-a">Currently, Instant Personal Loan and Business Booster Loan up to ₹5,00,000 are available for eligible applicants.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">2. How long does loan verification and approval take?</div>
+          <p class="faq-a">Once your application, KYC details, and bank details are submitted, our verification team reviews them promptly and updates your live status in the Loan Tracker.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">3. What documents are required to apply?</div>
+          <p class="faq-a">You need your PAN details, Aadhaar last 4 digits, current address, a live selfie, PAN card photo, and bank passbook or cancelled cheque proof.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">4. How is my Monthly EMI and Processing Fee calculated?</div>
+          <p class="faq-a">Monthly EMI is calculated on a reducing balance basis at 18% p.a. over your chosen tenure, with an indicative processing fee of 2% plus applicable GST.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">5. Can I pay my EMI via UPI (GPay, PhonePe, Paytm)?</div>
+          <p class="faq-a">Yes, UPI EMI payment and Auto-Debit options are supported for active loans once your loan is approved and disbursed.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">6. Why does Loan Overview show "--" before approval?</div>
+          <p class="faq-a">Active loan details such as Loan ID, EMI date, and active repayment schedule are shown only once a loan is approved or disbursed.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">7. Why does my Credit Score show "--"?</div>
+          <p class="faq-a">Your credit score is displayed only after a verified credit bureau check is completed on your profile.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">8. Can I submit multiple applications with the same mobile number?</div>
+          <p class="faq-a">No. Each mobile number can only be linked to one active or non-rejected loan application at a time.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">9. How does the Refer &amp; Earn program work?</div>
+          <p class="faq-a">Copy or share your unique referral code from the Refer &amp; Earn section. Your friend can enter the code during application.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">10. How can I contact customer support?</div>
+          <p class="faq-a">You can reach Kanha Yujalash Pvt. Ltd. support at kanhayujalash@gmail.com with your application reference ID.</p>
+        </div>
+
         <button class="btn-secondary" onclick="goHome()">← Back to Home</button>
       </div>
     </div>
@@ -520,8 +566,8 @@
         <h3 style="margin:0 0 10px;">About Kanha Kredit</h3>
         <p style="font-size:13px; line-height:1.6;">
           <b>Company:</b> Kanha Yujalash Pvt. Ltd.<br/>
-          <b>Udyam Reg:</b> UDYAM-CG-15-0041488<br/>
-          <b>Privacy Policy &amp; Terms:</b> Sabhi loan applications RBI-compliant digital lending norms ke mutabik process hoti hain.
+          <b>Udyam Registration:</b> UDYAM-CG-15-0041488<br/>
+          <b>Privacy Policy &amp; Terms:</b> All loan applications are processed in accordance with applicable digital lending guidelines and customer consent.
         </p>
         <button class="btn-secondary" onclick="goHome()">← Back to Home</button>
       </div>
@@ -597,7 +643,7 @@
         <input type="text" id="appliedRefCode" placeholder="e.g. KK-1234" style="text-transform:uppercase;" />
         <div class="consent">
           <input type="checkbox" id="rbiConsent" />
-          <span>Main Kanha Yujalash Pvt. Ltd. (Kanha Kredit) ki <b>Privacy Policy</b>, <b>Key Fact Statement</b> aur <b>Terms &amp; Conditions</b> se sehmat hoon.</span>
+          <span>I agree to Kanha Kredit's <b>Privacy Policy</b>, <b>Key Fact Statement</b>, and <b>Terms &amp; Conditions</b>.</span>
         </div>
         <button class="btn-primary" onclick="goToOffer()">Check Loan Offer →</button>
         <button class="btn-secondary" onclick="goHome()">← Back to Home</button>
@@ -618,7 +664,7 @@
         </div>
         <div class="kfs-box">
           <b>Loan Summary</b>
-          <div class="kfs-row"><span>Monthly EMI</span><b id="kfs-emi">₹4,632</b></div>
+          <div class="kfs-row"><span>Monthly EMI</span><b id="kfs-emi">₹4,584</b></div>
           <div class="kfs-row"><span>Interest Rate (p.a.)</span><span>18% Reducing</span></div>
           <div class="kfs-row"><span>Processing Fee (2% + GST)</span><span id="kfs-pf">₹1,180</span></div>
           <div class="kfs-row"><span>Net Bank Transfer</span><b id="kfs-net" style="color:#15803d;">₹48,820</b></div>
@@ -741,8 +787,9 @@
       menuBtn.classList.add('hidden');
       document.getElementById('google-login-wrap').classList.remove('hidden');
       document.getElementById('otp-label').innerText = "Mobile Number (10 Digits)";
-      document.getElementById('greeting-title').innerText = "Namaste! 👋";
+      document.getElementById('greeting-title').innerText = "Welcome! 👋";
       setCreditScoreDisplay(null);
+      resetOverviewDisplay();
       showLogin();
       return;
     }
@@ -754,7 +801,7 @@
       showLogin();
       document.getElementById('google-login-wrap').classList.add('hidden');
       document.getElementById('otp-label').innerText = "Verify Your Mobile Number via OTP to Continue";
-      showMsg("Google login ho gaya! Ab apna 10-digit mobile number OTP se verify karein.");
+      showMsg("Google sign-in complete. Please verify your 10-digit mobile number with OTP.");
       return;
     }
 
@@ -764,7 +811,7 @@
     const phoneText = user.phoneNumber || sessionStorage.getItem('kk_otp_phone_' + user.uid) || "--";
     const refCode = "KK-" + user.uid.slice(0, 5).toUpperCase();
 
-    document.getElementById('greeting-title').innerText = `Namaste, ${name.split(" ")[0]} 👋`;
+    document.getElementById('greeting-title').innerText = `Welcome, ${name.split(" ")[0]} 👋`;
     document.getElementById('dr-name').innerText = name;
     document.getElementById('dr-phone').innerText = phoneText;
     document.getElementById('dr-email').innerText = user.email || "--";
@@ -793,11 +840,21 @@
     document.getElementById('drawer-overlay').classList.toggle('hidden', !show);
   }
 
+  function resetOverviewDisplay() {
+    document.getElementById('ov-amount').innerText = "--";
+    document.getElementById('ov-emi').innerText = "--";
+    document.getElementById('ov-id').innerText = "--";
+    document.getElementById('ov-date').innerText = "--";
+    document.getElementById('ov-autodebit').innerText = "--";
+    document.getElementById('ov-status').innerText = "--";
+  }
+
   function setCreditScoreDisplay(score) {
     const hasScore = typeof score === "number" && score >= 300 && score <= 900;
     const textVal = hasScore ? String(score) : "--";
+    const subVal = hasScore ? "Verified" : "Not checked";
     document.getElementById('hero-score-val').innerText = textVal;
-    document.getElementById('hero-score-sub').innerText = hasScore ? "Verified" : "Not checked";
+    document.getElementById('hero-score-sub').innerText = subVal;
     document.getElementById('card-score-desc').innerText = textVal;
     document.getElementById('tab-score-val').innerText = textVal;
     document.getElementById('tab-score-msg').innerText = hasScore ? "Credit report updated" : "--";
@@ -822,7 +879,7 @@
 
   function sendCustomerOTP() {
     const ph = document.getElementById('login-phone').value.trim();
-    if (ph.length !== 10) return showMsg("10-digit mobile number dalein.", true);
+    if (ph.length !== 10) return showMsg("Please enter a valid 10-digit mobile number.", true);
     const btn = document.getElementById('send-otp-btn');
     btn.disabled = true;
     try {
@@ -839,7 +896,7 @@
         btn.disabled = false;
         otpConfirmation = res;
         document.getElementById('otp-verify-box').classList.remove('hidden');
-        showMsg("OTP bhej diya gaya hai.");
+        showMsg("OTP sent successfully.");
       }).catch((err) => {
         btn.disabled = false;
         showMsg("OTP Error: " + err.message, true);
@@ -853,7 +910,7 @@
   function verifyCustomerOTP() {
     const code = document.getElementById('otp-code').value.trim();
     const ph = document.getElementById('login-phone').value.trim();
-    if (!otpConfirmation || code.length < 4) return showMsg("Sahi OTP dalein.", true);
+    if (!otpConfirmation || code.length < 4) return showMsg("Please enter a valid OTP code.", true);
     const btn = document.getElementById('verify-otp-btn');
     btn.disabled = true;
     otpConfirmation.confirm(code)
@@ -874,7 +931,7 @@
 
   function loginWithGoogle() {
     auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
-      .catch((err) => showMsg("Login Error: " + err.message, true));
+      .catch((err) => showMsg("Sign-In Error: " + err.message, true));
   }
 
   function logout() { auth.signOut(); }
@@ -914,29 +971,35 @@
   function openOverviewTab() {
     hideAllScreens();
     document.getElementById('overview-tab-view').classList.remove('hidden');
+    resetOverviewDisplay();
     const l = currentTrackedLead;
-    if (l) {
+    if (l && ['Approved', 'Disbursed'].includes(l.status)) {
       const P = Number(l.amount || 0);
       const N = Number(l.tenure || 12);
       const emi = calcMonthlyEMI(P, N);
       document.getElementById('ov-amount').innerText = "₹" + P.toLocaleString('en-IN');
       document.getElementById('ov-emi').innerText = "₹" + emi.toLocaleString('en-IN');
       document.getElementById('ov-id').innerText = l.lspRefId || "--";
-      document.getElementById('ov-status').innerText = l.status || "New";
+      document.getElementById('ov-date').innerText = "5th of every month";
+      document.getElementById('ov-autodebit').innerText = l.status === 'Disbursed' ? "Active" : "Pending";
+      document.getElementById('ov-status').innerText = l.status;
     }
   }
 
   function payEmiUpiInfo() {
-    showMsg("UPI EMI payment option loan disbursement ke baad active hoga.");
+    if (!currentTrackedLead || !['Approved', 'Disbursed'].includes(currentTrackedLead.status)) {
+      return showMsg("UPI EMI payment is available once a loan is approved or disbursed.");
+    }
+    showMsg("UPI payment options will be enabled on your active loan schedule.");
   }
 
   function shareReferral() {
     const code = document.getElementById('ref-code-display').innerText;
-    const text = `Kanha Kredit par instant loan ke liye apply karein! Mera Referral Code use karein: ${code} — https://app.kanhayujalash.in`;
+    const text = `Apply for an instant loan on Kanha Kredit using my referral code: ${code} — https://app.kanhayujalash.in`;
     if (navigator.share) {
       navigator.share({ title: "Kanha Kredit", text }).catch(() => {});
     } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(() => showMsg("Referral link copy ho gaya!"));
+      navigator.clipboard.writeText(text).then(() => showMsg("Referral link copied to clipboard."));
     } else {
       showMsg("Referral Code: " + code);
     }
@@ -1001,8 +1064,11 @@
         currentTrackedLead = arr[0];
         setCreditScoreDisplay(currentTrackedLead.verifiedCreditScore ?? null);
         if (!document.getElementById('step-6').classList.contains('hidden')) renderTracker(currentTrackedLead);
+        if (!document.getElementById('overview-tab-view').classList.contains('hidden')) openOverviewTab();
       } else {
+        currentTrackedLead = null;
         setCreditScoreDisplay(null);
+        resetOverviewDisplay();
       }
     }, () => {});
   }
@@ -1014,13 +1080,13 @@
     const income = Number(document.getElementById('income').value);
     const consent = document.getElementById('rbiConsent').checked;
 
-    if (!name || phone.length !== 10 || !pan || !income) return showMsg("Name, 10-digit Mobile, PAN aur Monthly Income zaroori hai.", true);
-    if (!consent) return showMsg("Terms & Privacy box tick karein.", true);
+    if (!name || phone.length !== 10 || !pan || !income) return showMsg("Please fill Name, 10-digit Mobile, PAN, and Monthly Income.", true);
+    if (!consent) return showMsg("Please accept the Privacy Policy and Terms.", true);
 
     const fullPhone = "+91" + phone;
     db.collection("leads").where("phone", "==", fullPhone).get().then((snap) => {
       if (snap.docs.some(d => d.data().status !== "Rejected")) {
-        return showMsg("Yeh mobile number pehle se ek application mein use ho chuka hai. Same number dobara allow nahi hai.", true);
+        return showMsg("This mobile number is already associated with an existing application. Duplicate numbers are not permitted.", true);
       }
       let maxEligible = Math.min(Math.max(income * 8, 25000), 500000);
       maxEligible = Math.floor(maxEligible / 5000) * 5000;
@@ -1032,7 +1098,7 @@
       calculateEMI();
       showStep(3);
     }).catch((err) => {
-      showMsg("Check Error: " + err.message, true);
+      showMsg("Verification Error: " + err.message, true);
     });
   }
 
@@ -1051,9 +1117,9 @@
   function goToBank() {
     const aadhaar = document.getElementById('aadhaarLast4').value.trim();
     const addr = document.getElementById('address').value.trim();
-    if (aadhaar.length !== 4) return showMsg("Aadhaar ke last 4 digits bharein.", true);
-    if (!addr) return showMsg("Current Address zaroori hai.", true);
-    if (!uploadedDocs.selfie || !uploadedDocs.pan) return showMsg("Selfie aur PAN Card upload karein.", true);
+    if (aadhaar.length !== 4) return showMsg("Please enter the last 4 digits of your Aadhaar.", true);
+    if (!addr) return showMsg("Please enter your current address.", true);
+    if (!uploadedDocs.selfie || !uploadedDocs.pan) return showMsg("Please upload both Live Selfie and PAN Card photo.", true);
     document.getElementById('accName').value = document.getElementById('fullName').value.trim();
     showStep(5);
   }
@@ -1063,8 +1129,8 @@
     if (!user) return showLogin();
     const accNo = document.getElementById('accNo').value.trim();
     const ifsc = document.getElementById('ifsc').value.trim().toUpperCase();
-    if (!accNo || !ifsc) return showMsg("Bank Account Number aur IFSC Code zaroori hai.", true);
-    if (!uploadedDocs.bank) return showMsg("Bank Passbook / Cheque photo upload karein.", true);
+    if (!accNo || !ifsc) return showMsg("Please enter Bank Account Number and IFSC Code.", true);
+    if (!uploadedDocs.bank) return showMsg("Please upload your Bank Passbook or Cancelled Cheque photo.", true);
 
     const btn = document.getElementById('submit-btn');
     btn.disabled = true;
@@ -1081,7 +1147,7 @@
       if (snap.docs.some(d => d.data().status !== "Rejected")) {
         btn.disabled = false;
         btn.innerText = "Submit Application ✓";
-        return showMsg("Same mobile number dobara use nahi ho sakta.", true);
+        return showMsg("Duplicate mobile number is not allowed.", true);
       }
 
       const leadData = {
@@ -1135,11 +1201,11 @@
         currentTrackedLead = leadData;
         renderTracker(leadData);
         showStep(6);
-        showMsg("Application (" + lspRefId + ") submit ho gayi!");
+        showMsg("Application (" + lspRefId + ") submitted successfully.");
       }).catch((err) => {
         btn.disabled = false;
         btn.innerText = "Submit Application ✓";
-        showMsg("Save Error: " + err.message, true);
+        showMsg("Submission Error: " + err.message, true);
       });
     }).catch((err) => {
       btn.disabled = false;
@@ -1161,7 +1227,9 @@
   }
 
   function downloadSanctionLetter() {
-    if (!currentTrackedLead) return showMsg("Abhi koi active loan statement nahi hai.");
+    if (!currentTrackedLead || !['Approved', 'Disbursed'].includes(currentTrackedLead.status)) {
+      return showMsg("Loan statement is available once your loan is approved or disbursed.");
+    }
     const l = currentTrackedLead;
     const P = Number(l.amount || 0);
     const N = Number(l.tenure || 12);
