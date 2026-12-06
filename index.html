@@ -20,398 +20,77 @@
       --green: #16a34a;
       --green-bg: #dcfce7;
     }
-
     * { box-sizing: border-box; }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
-      background: #dfe4ee;
-      margin: 0;
-      color: var(--text);
-      padding-bottom: 78px;
-    }
-
-    .app-shell {
-      max-width: 460px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: var(--bg);
-      box-shadow: 0 0 35px rgba(15, 23, 42, 0.14);
-      position: relative;
-    }
-
-    /* Header */
-    .app-header {
-      background: var(--primary-dark);
-      color: #fff;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 25;
-    }
+    body { font-family: 'Segoe UI', system-ui, Arial, sans-serif; background: #dfe4ee; margin: 0; color: var(--text); padding-bottom: 78px; }
+    .app-shell { max-width: 460px; margin: 0 auto; min-height: 100vh; background: var(--bg); box-shadow: 0 0 35px rgba(15,23,42,0.14); }
+    .app-header { background: var(--primary-dark); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 25; }
     .brand-left { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #f59e0b;
-      padding: 3px;
-      object-fit: contain;
-    }
+    .brand-logo { width: 36px; height: 36px; border-radius: 10px; background: #f59e0b; padding: 3px; object-fit: contain; }
     .brand-title { margin: 0; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
-    .brand-sub { font-size: 11px; color: #c7d2fe; display: block; margin-top: 1px; }
-
+    .brand-sub { font-size: 11px; color: #c7d2fe; display: block; }
     .header-right { display: flex; align-items: center; gap: 8px; }
-    .lang-pill {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.22);
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .logout-mini {
-      background: rgba(239,68,68,0.18);
-      border: 1px solid rgba(248,113,113,0.45);
-      color: #fecaca;
-      padding: 6px 9px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .lang-pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #fff; padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .logout-mini { background: rgba(239,68,68,0.18); border: 1px solid rgba(248,113,113,0.45); color: #fecaca; padding: 6px 9px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .content { padding: 16px; }
     .hidden { display: none !important; }
-
-    /* Login Card */
-    .login-card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      border: 1px solid var(--border);
-    }
-    .hero-indigo {
-      background: linear-gradient(135deg, #2e1065 0%, #3730a3 60%, #4338ca 100%);
-      color: #fff;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 24px rgba(49, 46, 129, 0.25);
-    }
-    .tag-pill {
-      display: inline-block;
-      background: rgba(255,255,255,0.16);
-      color: #e0e7ff;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .hero-indigo h2 { margin: 4px 0 6px; font-size: 22px; font-weight: 800; }
-    .hero-indigo p { margin: 0; font-size: 12px; color: #c7d2fe; }
-
-    /* Offer Banner (Dashboard) */
-    .offer-card {
-      background: linear-gradient(135deg, #312e81 0%, #3730a3 55%, #4f46e5 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 26px rgba(55, 48, 163, 0.24);
-      position: relative;
-    }
+    .login-card, .panel-card { background: var(--card); border-radius: 18px; padding: 18px; box-shadow: 0 8px 24px rgba(15,23,42,0.06); border: 1px solid var(--border); }
+    .hero-indigo, .offer-card { background: linear-gradient(135deg, #312e81 0%, #3730a3 55%, #4f46e5 100%); color: #fff; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    .tag-pill { display: inline-block; background: rgba(255,255,255,0.16); color: #e0e7ff; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
     .offer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .offer-amt { font-size: 28px; font-weight: 900; margin: 6px 0 4px; letter-spacing: -0.4px; }
-    .offer-sub { font-size: 11.5px; color: #c7d2fe; }
-    .score-box {
-      background: rgba(15, 23, 42, 0.35);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: center;
-      min-width: 96px;
-    }
-    .score-box small { font-size: 10px; color: #cbd5e1; display: block; }
-    .score-num { font-size: 21px; font-weight: 900; color: #4ade80; line-height: 1.15; margin-top: 2px; }
-    .score-tag { font-size: 9px; font-weight: 800; color: #86efac; letter-spacing: 0.5px; }
-
-    .offer-bottom {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255,255,255,0.16);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .track-pill-btn {
-      background: #fff;
-      color: var(--primary-dark);
-      border: none;
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* Available Loan Categories Only */
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 4px 2px 12px;
-    }
-    .section-head h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--text); }
-    .section-head span { font-size: 12px; font-weight: 700; color: var(--accent); cursor: pointer; }
-
+    .offer-amt { font-size: 26px; font-weight: 900; margin: 4px 0; }
+    .score-box { background: rgba(15,23,42,0.35); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 10px 12px; text-align: center; }
+    .score-num { font-size: 20px; font-weight: 900; color: #4ade80; }
+    .offer-bottom { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.16); display: flex; justify-content: space-between; align-items: center; }
+    .track-pill-btn { background: #fff; color: var(--primary-dark); border: none; border-radius: 999px; padding: 7px 13px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 6px 2px 12px; }
+    .section-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
     .loan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .loan-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .loan-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .loan-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-    .loan-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: #eef2ff;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .loan-badge {
-      background: #f1f5f9;
-      color: #475569;
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 4px 7px;
-      border-radius: 6px;
-      text-transform: uppercase;
-    }
-    .loan-card h4 { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--text); }
-    .loan-limit { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .loan-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px; cursor: pointer; }
+    .loan-icon { width: 36px; height: 36px; border-radius: 10px; background: #eef2ff; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 10px; }
+    .loan-card h4 { margin: 0 0 4px; font-size: 15px; }
+    .loan-limit { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
     .apply-link { font-size: 12.5px; font-weight: 800; color: var(--accent); }
-
-    /* Form & Step Cards */
-    .panel-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-    }
+    label { display: block; margin-top: 10px; font-size: 12.5px; font-weight: 700; color: #334155; }
+    input, select { width: 100%; padding: 11px 12px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #fff; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-primary { width: 100%; padding: 13px; margin-top: 12px; background: var(--primary); color: #fff; border: none; border-radius: 11px; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .btn-google { width: 100%; padding: 12px; margin-top: 10px; background: #fff; color: var(--text); border: 1.5px solid #cbd5e1; border-radius: 11px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .btn-secondary { width: 100%; padding: 10px; margin-top: 8px; background: #eef2f7; color: #334155; border: none; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-gold { width: 100%; padding: 12px; margin-top: 12px; background: #f59e0b; color: #0f172a; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .divider { text-align: center; font-size: 11px; font-weight: 700; color: #94a3b8; margin: 14px 0 6px; }
     .progress-wrap { display: flex; justify-content: space-between; margin-bottom: 16px; }
-    .step-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      color: #64748b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-    }
+    .step-dot { width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0; color: #64748b; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
     .step-dot.active { background: var(--primary); color: #fff; }
     .step-dot.done { background: var(--green); color: #fff; }
-
-    label { display: block; margin-top: 11px; font-size: 12.5px; font-weight: 700; color: #334155; }
-    input, select {
-      width: 100%;
-      padding: 11px 12px;
-      margin-top: 5px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 14px;
-      background: #fff;
-    }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    .btn-primary {
-      width: 100%;
-      padding: 13px;
-      margin-top: 14px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 11px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-google {
-      width: 100%;
-      padding: 12px;
-      margin-top: 10px;
-      background: #fff;
-      color: var(--text);
-      border: 1.5px solid #cbd5e1;
-      border-radius: 11px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-    .btn-secondary {
-      width: 100%;
-      padding: 10px;
-      margin-top: 9px;
-      background: #eef2f7;
-      color: #334155;
-      border: none;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-gold {
-      width: 100%;
-      padding: 12px;
-      margin-top: 12px;
-      background: #f59e0b;
-      color: #0f172a;
-      border: none;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .divider {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #94a3b8;
-      margin: 14px 0 6px;
-      letter-spacing: 0.6px;
-    }
-
-    .slider-box {
-      background: #f8fafc;
-      padding: 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-top: 11px;
-    }
-    .slider-header { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 800; }
-    input[type="range"] { padding: 0; margin-top: 8px; accent-color: var(--primary); }
-
-    .kfs-box {
-      background: #f8fafc;
-      border: 1px dashed #94a3b8;
-      padding: 12px;
-      border-radius: 12px;
-      margin-top: 12px;
-      font-size: 12.5px;
-    }
-    .kfs-row { display: flex; justify-content: space-between; margin: 5px 0; }
-
-    .upload-box {
-      background: #f8fafc;
-      border: 1px dashed #94a3b8;
-      border-radius: 11px;
-      padding: 10px;
-      margin-top: 9px;
-    }
-    .upload-box input[type="file"] { border: none; padding: 3px 0; font-size: 12px; }
-    .preview-img { width: 100%; max-height: 115px; object-fit: contain; margin-top: 8px; border-radius: 8px; display: none; }
-
+    .slider-box, .kfs-box, .upload-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .upload-box { border-style: dashed; }
+    .slider-header, .kfs-row { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin: 4px 0; }
+    input[type="range"] { padding: 0; accent-color: var(--primary); }
+    .preview-img { width: 100%; max-height: 110px; object-fit: contain; margin-top: 8px; border-radius: 8px; display: none; }
     .consent { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-size: 11.5px; color: #475569; }
     .consent input { width: auto; margin-top: 2px; }
-
-    .tracker-card { border: 1px solid var(--border); border-radius: 14px; padding: 15px; background: #f8fafc; }
+    .tracker-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #f8fafc; }
     .track-step { display: flex; align-items: center; gap: 12px; padding: 10px 0 10px 14px; border-left: 3px solid #cbd5e1; margin-left: 7px; position: relative; }
     .track-step.completed { border-left-color: var(--green); }
     .track-dot { width: 13px; height: 13px; border-radius: 50%; background: #cbd5e1; position: absolute; left: -8px; }
     .track-step.completed .track-dot { background: var(--green); }
     .status-pill { background: var(--green-bg); color: var(--green); padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
-
     .msg { margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--green); text-align: center; }
     .err { color: #dc2626; }
-
-    /* Bottom Navigation Bar */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 460px;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 8px 10px 10px;
-      z-index: 30;
-      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
-    }
-    .nav-item {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; padding: 8px 10px 10px; z-index: 30; }
+    .nav-item { background: transparent; border: none; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .nav-item.active { color: var(--primary); }
-    .nav-center-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      font-size: 22px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(55, 48, 163, 0.35);
-      margin-top: -16px;
-    }
+    .nav-center-btn { width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: #fff; border: none; font-size: 22px; font-weight: 700; cursor: pointer; margin-top: -16px; }
   </style>
 </head>
 <body>
-
 <div class="app-shell">
   <header class="app-header">
     <div class="brand-left" onclick="goDashboard()">
       <img src="/logo.png" alt="Kanha Kredit" class="brand-logo" />
       <div>
-        <div class="brand-title"><span id="txt-brand">Kanha Kredit</span> <span class="live-dot"></span></div>
+        <div class="brand-title">Kanha Kredit <span class="live-dot"></span></div>
         <span class="brand-sub" id="hdr-user-sub">Verified LSP Platform</span>
       </div>
     </div>
@@ -422,42 +101,48 @@
   </header>
 
   <div class="content">
-    <!-- LOGIN SCREEN -->
+    <!-- LOGIN + MOBILE OTP -->
     <div id="login-view" class="login-card">
       <div class="hero-indigo">
         <span class="tag-pill">KANHA YUJALASH PVT. LTD. • LSP</span>
-        <h2 id="login-hero-title">Smart Digital LSP App</h2>
-        <p id="login-hero-sub">Available loan products • 100% Paperless • Partner RE Lending</p>
+        <h2 style="margin:4px 0;">Smart Digital LSP App</h2>
+        <p style="margin:0; font-size:12px; color:#c7d2fe;">Mobile OTP Verification • Available Loans Only</p>
       </div>
 
-      <label id="lbl-phone-login">Mobile Number (10 Digits)</label>
+      <label>Mobile Number (10 Digits)</label>
       <div style="display:flex; gap:8px; margin-top:5px;">
         <input type="text" value="+91" readonly style="width:62px; margin:0; text-align:center; background:#f8fafc; font-weight:700;" />
         <input type="tel" id="login-phone" placeholder="9876543210" maxlength="10" style="margin:0;" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
       </div>
-      <button class="btn-primary" onclick="quickPhoneProceed()">Continue with Mobile →</button>
+      <div id="recaptcha-container" style="margin-top:10px;"></div>
+      <button class="btn-primary" id="send-otp-btn" onclick="sendCustomerOTP()">Send Mobile OTP</button>
+
+      <div id="otp-verify-box" class="hidden" style="margin-top:10px;">
+        <label>Enter 6-Digit OTP</label>
+        <input type="text" id="otp-code" placeholder="123456" maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+        <button class="btn-gold" onclick="verifyCustomerOTP()">Verify OTP & Continue →</button>
+      </div>
 
       <div class="divider">OR CONTINUE WITH</div>
-
       <button class="btn-google" onclick="loginWithGoogle()">
         <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="19" height="19" alt="G" />
         Continue with Google
       </button>
     </div>
 
-    <!-- MAIN DASHBOARD (ONLY AVAILABLE LOANS) -->
+    <!-- DASHBOARD (ONLY AVAILABLE LOANS) -->
     <div id="dashboard-view" class="hidden">
       <div class="offer-card">
         <div class="offer-top">
           <div>
-            <span class="tag-pill" style="margin-bottom:6px;">LSP PRE-QUALIFIED LIMIT</span>
-            <div class="offer-amt" id="dash-offer-amt">Up to ₹5,00,000</div>
-            <div class="offer-sub">Paperless KYC • Partner Bank/NBFC Rules</div>
+            <span class="tag-pill">LSP PRE-QUALIFIED LIMIT</span>
+            <div class="offer-amt">Up to ₹5,00,000</div>
+            <div style="font-size:11.5px; color:#c7d2fe;">Paperless KYC • Partner RE Rules</div>
           </div>
           <div class="score-box">
-            <small>Credit Readiness</small>
+            <small style="font-size:10px; color:#cbd5e1; display:block;">Readiness</small>
             <div class="score-num">782</div>
-            <div class="score-tag">ELIGIBLE</div>
+            <small style="font-size:9px; color:#86efac; font-weight:800;">ELIGIBLE</small>
           </div>
         </div>
         <div class="offer-bottom">
@@ -468,38 +153,26 @@
 
       <div class="section-head">
         <h3 id="sec-avail-loans">Available Loans</h3>
-        <span onclick="startLoanFlow('Personal Loan')">Tap to Apply →</span>
+        <span style="font-size:12px; font-weight:700; color:var(--accent); cursor:pointer;" onclick="startLoanFlow('Personal Loan')">Tap to Apply →</span>
       </div>
 
-      <!-- ONLY 2 LIVE LOANS AVAILABLE RIGHT NOW -->
       <div class="loan-grid">
         <div class="loan-card" onclick="startLoanFlow('Personal Loan')">
-          <div class="loan-card-top">
-            <div class="loan-icon">₹</div>
-            <span class="loan-badge">AVAILABLE</span>
-          </div>
-          <div>
-            <h4>Personal Loan</h4>
-            <div class="loan-limit">Up to ₹5,00,000</div>
-            <div class="apply-link">Apply &gt;</div>
-          </div>
+          <div class="loan-icon">₹</div>
+          <h4>Personal Loan</h4>
+          <div class="loan-limit">Up to ₹5,00,000</div>
+          <div class="apply-link">Apply &gt;</div>
         </div>
-
         <div class="loan-card" onclick="startLoanFlow('Business Loan')">
-          <div class="loan-card-top">
-            <div class="loan-icon">🏢</div>
-            <span class="loan-badge">MSME / SHOP</span>
-          </div>
-          <div>
-            <h4>Business Loan</h4>
-            <div class="loan-limit">Up to ₹5,00,000</div>
-            <div class="apply-link">Apply &gt;</div>
-          </div>
+          <div class="loan-icon">🏢</div>
+          <h4>Business Loan</h4>
+          <div class="loan-limit">Up to ₹5,00,000</div>
+          <div class="apply-link">Apply &gt;</div>
         </div>
       </div>
     </div>
 
-    <!-- APPLICATION WIZARD PANEL -->
+    <!-- WIZARD -->
     <div id="wizard-view" class="panel-card hidden">
       <div class="progress-wrap">
         <div class="step-dot" id="dot-2">1</div>
@@ -509,173 +182,98 @@
         <div class="step-dot" id="dot-6">✓</div>
       </div>
 
-      <!-- STEP 2: ELIGIBILITY -->
       <div id="step-2">
         <h2 id="wiz-title" style="margin:0 0 4px; font-size:19px;">Personal Loan Eligibility</h2>
-        <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">Apni basic details aur LSP consent bharein</p>
-
         <label>Full Name (As per PAN)</label>
         <input type="text" id="fullName" placeholder="e.g. Rahul Sharma" />
-
-        <label>Mobile Number (10 Digits)</label>
-        <input type="tel" id="custPhone" placeholder="e.g. 9876543210" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
-
+        <label>Mobile Number (10 Digits — Unique per Application)</label>
+        <input type="tel" id="custPhone" placeholder="9876543210" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
         <div class="row">
-          <div>
-            <label>Date of Birth</label>
-            <input type="date" id="dob" />
-          </div>
-          <div>
-            <label>Gender</label>
-            <select id="gender">
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
+          <div><label>Date of Birth</label><input type="date" id="dob" /></div>
+          <div><label>Gender</label><select id="gender"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
         </div>
-
         <div class="row">
-          <div>
-            <label>PAN Number</label>
-            <input type="text" id="pan" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase;" />
-          </div>
-          <div>
-            <label>Pin Code</label>
-            <input type="text" id="pincode" placeholder="491441" maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
-          </div>
+          <div><label>PAN Number</label><input type="text" id="pan" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase;" /></div>
+          <div><label>Pin Code</label><input type="text" id="pincode" placeholder="491441" maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,'')" /></div>
         </div>
-
         <div class="row">
-          <div>
-            <label>Employment Type</label>
-            <select id="empType">
-              <option value="Salaried">Salaried</option>
-              <option value="Self-Employed">Self-Employed</option>
-            </select>
-          </div>
-          <div>
-            <label>Monthly Income (₹)</label>
-            <input type="number" id="income" placeholder="25000" />
-          </div>
+          <div><label>Employment Type</label><select id="empType"><option value="Salaried">Salaried</option><option value="Self-Employed">Self-Employed</option></select></div>
+          <div><label>Monthly Income (₹)</label><input type="number" id="income" placeholder="25000" /></div>
         </div>
-
         <div class="consent">
           <input type="checkbox" id="rbiConsent" />
-          <span>Main Kanha Yujalash Pvt. Ltd. (Kanha Kredit LSP) ki <b>Privacy Policy</b>, <b>KFS Disclosures</b> aur <b>T&C</b> se sehmat hoon.</span>
+          <span>Main Kanha Yujalash Pvt. Ltd. (Kanha Kredit LSP) ki <b>Privacy Policy</b>, <b>KFS</b> aur <b>T&C</b> se sehmat hoon.</span>
         </div>
-
         <button class="btn-primary" onclick="goToOffer()">Check Instant Offer →</button>
         <button class="btn-secondary" onclick="goDashboard()">← Back to Dashboard</button>
       </div>
 
-      <!-- STEP 3: OFFER & EMI -->
       <div id="step-3" class="hidden">
-        <div class="offer-card" style="margin-bottom:12px; padding:14px;">
+        <div class="offer-card" style="padding:14px;">
           <small style="color:#c7d2fe;">Indicative LSP Eligibility up to</small>
           <div class="offer-amt" id="max-eligible-display" style="font-size:24px;">₹1,00,000</div>
         </div>
-
         <div class="slider-box">
           <div class="slider-header"><span>Loan Amount</span><span id="slider-amt-val">₹50,000</span></div>
           <input type="range" id="loan-slider" min="10000" max="100000" step="5000" value="50000" oninput="calculateEMI()" />
         </div>
-
         <div class="slider-box">
           <div class="slider-header"><span>Tenure (Months)</span><span id="slider-tenure-val">12 Months</span></div>
           <input type="range" id="tenure-slider" min="3" max="36" step="3" value="12" oninput="calculateEMI()" />
         </div>
-
         <div class="kfs-box">
           <b>Key Fact Statement (KFS) Summary</b>
           <div class="kfs-row"><span>Monthly EMI</span><b id="kfs-emi">₹4,632</b></div>
-          <div class="kfs-row"><span>Interest Rate (p.a.)</span><span>18% Reducing</span></div>
           <div class="kfs-row"><span>Processing Fee (2% + GST)</span><span id="kfs-pf">₹1,180</span></div>
-          <div class="kfs-row"><span>Net Disbursal Amount</span><b id="kfs-net" style="color:var(--green);">₹48,820</b></div>
+          <div class="kfs-row"><span>Net Disbursal</span><b id="kfs-net" style="color:var(--green);">₹48,820</b></div>
         </div>
-
         <button class="btn-primary" onclick="showStep(4)">Confirm Offer & Proceed to KYC →</button>
         <button class="btn-secondary" onclick="showStep(2)">← Edit Details</button>
       </div>
 
-      <!-- STEP 4: KYC DOCS -->
       <div id="step-4" class="hidden">
         <h2 style="margin:0 0 4px; font-size:19px;">KYC & Document Upload</h2>
-        <p style="margin:0 0 10px; font-size:12.5px; color:var(--muted);">Aadhaar last 4 digits, Selfie aur PAN upload karein</p>
-
-        <label>Aadhaar Number (Sirf Last 4 Digits)</label>
-        <input type="text" id="aadhaarLast4" placeholder="e.g. 4829" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
-
+        <label>Aadhaar Last 4 Digits</label>
+        <input type="text" id="aadhaarLast4" placeholder="4829" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
         <label>Current Address</label>
         <input type="text" id="address" placeholder="House No, Street, Area" />
-
         <div class="row">
           <div><label>City</label><input type="text" id="city" placeholder="Rajnandgaon" /></div>
           <div><label>State</label><input type="text" id="state" placeholder="Chhattisgarh" /></div>
         </div>
-
-        <div class="upload-box">
-          <label style="margin:0;">1. Live Selfie Photo</label>
-          <input type="file" accept="image/*" capture="user" onchange="handleImageUpload(this, 'selfie')" />
-          <img id="prev-selfie" class="preview-img" />
-        </div>
-
-        <div class="upload-box">
-          <label style="margin:0;">2. PAN Card Photo</label>
-          <input type="file" accept="image/*" onchange="handleImageUpload(this, 'pan')" />
-          <img id="prev-pan" class="preview-img" />
-        </div>
-
+        <div class="upload-box"><label style="margin:0;">1. Live Selfie Photo</label><input type="file" accept="image/*" capture="user" onchange="handleImageUpload(this,'selfie')" /><img id="prev-selfie" class="preview-img" /></div>
+        <div class="upload-box"><label style="margin:0;">2. PAN Card Photo</label><input type="file" accept="image/*" onchange="handleImageUpload(this,'pan')" /><img id="prev-pan" class="preview-img" /></div>
         <button class="btn-primary" onclick="goToBank()">Save KYC & Add Bank →</button>
         <button class="btn-secondary" onclick="showStep(3)">← Back to Offer</button>
       </div>
 
-      <!-- STEP 5: BANK DETAILS -->
       <div id="step-5" class="hidden">
         <h2 style="margin:0 0 4px; font-size:19px;">Bank Account Details</h2>
-        <p style="margin:0 0 10px; font-size:12.5px; color:var(--muted);">Approved loan amount isi account mein aayega</p>
-
         <label>Account Holder Name</label>
         <input type="text" id="accName" placeholder="As per Bank Passbook" />
-
         <label>Bank Account Number</label>
         <input type="number" id="accNo" placeholder="Enter Account Number" />
-
         <div class="row">
           <div><label>IFSC Code</label><input type="text" id="ifsc" placeholder="SBIN0001234" maxlength="11" style="text-transform:uppercase;" /></div>
-          <div><label>Bank Name</label><input type="text" id="bankName" placeholder="e.g. SBI / HDFC" /></div>
+          <div><label>Bank Name</label><input type="text" id="bankName" placeholder="SBI / HDFC" /></div>
         </div>
-
-        <div class="upload-box">
-          <label style="margin:0;">3. Bank Passbook / Cancelled Cheque</label>
-          <input type="file" accept="image/*" onchange="handleImageUpload(this, 'bank')" />
-          <img id="prev-bank" class="preview-img" />
-        </div>
-
+        <div class="upload-box"><label style="margin:0;">3. Bank Passbook / Cheque</label><input type="file" accept="image/*" onchange="handleImageUpload(this,'bank')" /><img id="prev-bank" class="preview-img" /></div>
         <button class="btn-primary" id="submit-btn" onclick="submitFullApplication()">Submit Loan Application ✓</button>
         <button class="btn-secondary" onclick="showStep(4)">← Back to KYC</button>
       </div>
 
-      <!-- STEP 6: LIVE LOAN TRACKER -->
       <div id="step-6" class="hidden">
         <h2 style="margin:0 0 4px; font-size:19px;">Loan Tracker</h2>
-        <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">Aapki application ka live LSP status</p>
-
         <div class="tracker-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <div>
-              <b id="tr-name" style="font-size:15px;">No Active Application</b><br/>
-              <span id="tr-amt" style="font-size:12px; color:var(--muted);">₹0 • 0 Months</span>
-            </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div><b id="tr-name">No Active Application</b><br/><span id="tr-amt" style="font-size:12px; color:var(--muted);">₹0 • 0 Months</span></div>
             <span id="tr-badge" class="status-pill">New</span>
           </div>
-
-          <div class="track-step completed"><div class="track-dot"></div><div><b>1. Application Submitted</b><br/><small style="color:var(--muted);">Details, Docs & Consent saved</small></div></div>
-          <div class="track-step" id="ts-review"><div class="track-dot"></div><div><b>2. Under Verification</b><br/><small style="color:var(--muted);">LSP & Credit Screening</small></div></div>
-          <div class="track-step" id="ts-approved"><div class="track-dot"></div><div><b>3. Loan Approved</b><br/><small style="color:var(--muted);">Sanction & KFS ready</small></div></div>
-          <div class="track-step" id="ts-disbursed"><div class="track-dot"></div><div><b>4. Disbursed</b><br/><small style="color:var(--muted);">Transferred to bank</small></div></div>
+          <div class="track-step completed"><div class="track-dot"></div><div><b>1. Application Submitted</b></div></div>
+          <div class="track-step" id="ts-review"><div class="track-dot"></div><div><b>2. Under Verification</b></div></div>
+          <div class="track-step" id="ts-approved"><div class="track-dot"></div><div><b>3. Loan Approved</b></div></div>
+          <div class="track-step" id="ts-disbursed"><div class="track-dot"></div><div><b>4. Disbursed</b></div></div>
         </div>
-
         <button id="sanction-btn" class="btn-gold hidden" onclick="downloadSanctionLetter()">📄 Download Sanction & KFS</button>
         <button class="btn-secondary" onclick="goDashboard()">← Back to Dashboard</button>
       </div>
@@ -684,24 +282,16 @@
     <div id="status-msg" class="msg"></div>
   </div>
 
-  <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
-    <button class="nav-item active" id="nav-dash" onclick="goDashboard()">
-      <span>🏠</span>
-      <span id="nav-lbl-dash">Dashboard</span>
-    </button>
-    <button class="nav-center-btn" onclick="startLoanFlow('Personal Loan')" title="Apply Loan">+</button>
-    <button class="nav-item" id="nav-track" onclick="openTracker()">
-      <span>📈</span>
-      <span id="nav-lbl-track">Loan Tracker</span>
-    </button>
+    <button class="nav-item active" id="nav-dash" onclick="goDashboard()"><span>🏠</span><span id="nav-lbl-dash">Dashboard</span></button>
+    <button class="nav-center-btn" onclick="startLoanFlow('Personal Loan')">+</button>
+    <button class="nav-item" id="nav-track" onclick="openTracker()"><span>📈</span><span id="nav-lbl-track">Loan Tracker</span></button>
   </nav>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script>
   const firebaseConfig = {
     apiKey: "AIzaSyDOuqEgXCUQzINZuVlz-ymI-Qv524dLCEQ",
@@ -712,7 +302,6 @@
     appId: "1:1072843934824:web:56f7bb40c4bad2dcdc3fdd",
     measurementId: "G-H0GH68M4WN"
   };
-
   firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
   const db = firebase.firestore();
@@ -721,14 +310,18 @@
   let selectedLoanProduct = "Personal Loan";
   let uploadedDocs = { selfie: "", pan: "", bank: "" };
   let currentTrackedLead = null;
-  let userLeadCount = 0;
+  let otpConfirmation = null;
+  let recaptchaWidget = null;
 
   auth.onAuthStateChanged((user) => {
     if (user) {
       document.getElementById('logout-btn').classList.remove('hidden');
-      document.getElementById('hdr-user-sub').innerText = user.displayName || "Verified LSP Member";
+      document.getElementById('hdr-user-sub').innerText = user.displayName || user.phoneNumber || "Verified Customer";
       if (user.displayName && !document.getElementById('fullName').value) {
         document.getElementById('fullName').value = user.displayName;
+      }
+      if (user.phoneNumber && !document.getElementById('custPhone').value) {
+        document.getElementById('custPhone').value = user.phoneNumber.replace("+91", "").slice(-10);
       }
       listenUserLeads(user.uid);
       goDashboard();
@@ -746,14 +339,31 @@
     document.getElementById('nav-lbl-track').innerText = isHindi ? "ट्रैकर" : "Loan Tracker";
   }
 
-  function quickPhoneProceed() {
+  function sendCustomerOTP() {
     const ph = document.getElementById('login-phone').value.trim();
-    if (ph.length !== 10) return showMsg("10-digit mobile number dalein ya Google se login karein.", true);
-    if (!auth.currentUser) {
-      return showMsg("Pehle 'Continue with Google' se login karein; aapka mobile number form mein auto-fill ho jayega.", true);
+    if (ph.length !== 10) return showMsg("10-digit mobile number dalein.", true);
+    try {
+      if (!recaptchaWidget) {
+        recaptchaWidget = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'normal' });
+      }
+      auth.signInWithPhoneNumber("+91" + ph, recaptchaWidget)
+        .then((res) => {
+          otpConfirmation = res;
+          document.getElementById('otp-verify-box').classList.remove('hidden');
+          showMsg("OTP bhej diya gaya hai.");
+        })
+        .catch((err) => showMsg("OTP Error: " + err.message, true));
+    } catch (e) {
+      showMsg("OTP setup error: " + e.message, true);
     }
-    document.getElementById('custPhone').value = ph;
-    startLoanFlow('Personal Loan');
+  }
+
+  function verifyCustomerOTP() {
+    const code = document.getElementById('otp-code').value.trim();
+    if (!otpConfirmation || code.length < 4) return showMsg("Sahi OTP dalein.", true);
+    otpConfirmation.confirm(code)
+      .then(() => showMsg("Mobile OTP verify ho gaya!"))
+      .catch((err) => showMsg("Invalid OTP: " + err.message, true));
   }
 
   function loginWithGoogle() {
@@ -764,24 +374,17 @@
   }
 
   function logout() { auth.signOut(); }
-
-  function showMsg(text, isErr = false) {
+  function showMsg(t, isErr = false) {
     const el = document.getElementById('status-msg');
-    el.innerText = text;
+    el.innerText = t;
     el.className = isErr ? 'msg err' : 'msg';
   }
-
   function hideAllScreens() {
     showMsg("");
     ['login-view', 'dashboard-view', 'wizard-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
     ['step-2', 'step-3', 'step-4', 'step-5', 'step-6'].forEach(id => document.getElementById(id).classList.add('hidden'));
   }
-
-  function showLogin() {
-    hideAllScreens();
-    document.getElementById('login-view').classList.remove('hidden');
-  }
-
+  function showLogin() { hideAllScreens(); document.getElementById('login-view').classList.remove('hidden'); }
   function goDashboard() {
     if (!auth.currentUser) return showLogin();
     hideAllScreens();
@@ -789,19 +392,13 @@
     document.getElementById('nav-dash').classList.add('active');
     document.getElementById('nav-track').classList.remove('active');
   }
-
   function startLoanFlow(productType) {
     if (!auth.currentUser) return showLogin();
     selectedLoanProduct = productType;
     document.getElementById('wiz-title').innerText = productType + " Eligibility";
     document.getElementById('empType').value = (productType === "Business Loan") ? "Self-Employed" : "Salaried";
-    const typedLoginPhone = document.getElementById('login-phone').value.trim();
-    if (typedLoginPhone.length === 10 && !document.getElementById('custPhone').value) {
-      document.getElementById('custPhone').value = typedLoginPhone;
-    }
     showStep(2);
   }
-
   function openTracker() {
     if (!auth.currentUser) return showLogin();
     showStep(6);
@@ -809,7 +406,6 @@
     document.getElementById('nav-track').classList.add('active');
     if (currentTrackedLead) renderTracker(currentTrackedLead);
   }
-
   function showStep(n) {
     hideAllScreens();
     document.getElementById('wizard-view').classList.remove('hidden');
@@ -830,12 +426,10 @@
       const img = new Image();
       img.onload = function() {
         const canvas = document.createElement('canvas');
-        const maxW = 700;
-        const scale = Math.min(1, maxW / img.width);
+        const scale = Math.min(1, 700 / img.width);
         canvas.width = img.width * scale;
         canvas.height = img.height * scale;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
         const compressed = canvas.toDataURL('image/jpeg', 0.65);
         uploadedDocs[docKey] = compressed;
         const prev = document.getElementById('prev-' + docKey);
@@ -849,16 +443,13 @@
 
   function listenUserLeads(uid) {
     db.collection("leads").where("uid", "==", uid).onSnapshot((snap) => {
-      userLeadCount = snap.size;
-      document.getElementById('loan-count-badge').innerText = userLeadCount;
+      document.getElementById('loan-count-badge').innerText = snap.size;
       if (!snap.empty) {
-        const docs = [];
-        snap.forEach(d => docs.push(d.data()));
-        docs.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-        currentTrackedLead = docs[0];
-        if (!document.getElementById('step-6').classList.contains('hidden')) {
-          renderTracker(currentTrackedLead);
-        }
+        const arr = [];
+        snap.forEach(d => arr.push(d.data()));
+        arr.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        currentTrackedLead = arr[0];
+        if (!document.getElementById('step-6').classList.contains('hidden')) renderTracker(currentTrackedLead);
       }
     }, () => {});
   }
@@ -871,18 +462,25 @@
     const consent = document.getElementById('rbiConsent').checked;
 
     if (!name || phone.length !== 10 || !pan || !income) return showMsg("Name, 10-digit Mobile, PAN aur Monthly Income zaroori hai.", true);
-    if (!consent) return showMsg("Aage badhne ke liye LSP Consent tick karein.", true);
+    if (!consent) return showMsg("LSP Consent tick karein.", true);
 
-    let maxEligible = Math.min(Math.max(income * 8, 25000), 500000);
-    maxEligible = Math.floor(maxEligible / 5000) * 5000;
-
-    document.getElementById('max-eligible-display').innerText = "₹" + maxEligible.toLocaleString('en-IN');
-    const slider = document.getElementById('loan-slider');
-    slider.max = maxEligible;
-    slider.value = Math.min(50000, maxEligible);
-
-    calculateEMI();
-    showStep(3);
+    const fullPhone = "+91" + phone;
+    db.collection("leads").where("phone", "==", fullPhone).get().then((snap) => {
+      const activeDup = snap.docs.some(d => d.data().status !== "Rejected");
+      if (activeDup) {
+        return showMsg("Yeh mobile number pehle se ek active loan application mein use ho chuka hai. Same number dobara allow nahi hai.", true);
+      }
+      let maxEligible = Math.min(Math.max(income * 8, 25000), 500000);
+      maxEligible = Math.floor(maxEligible / 5000) * 5000;
+      document.getElementById('max-eligible-display').innerText = "₹" + maxEligible.toLocaleString('en-IN');
+      const slider = document.getElementById('loan-slider');
+      slider.max = maxEligible;
+      slider.value = Math.min(50000, maxEligible);
+      calculateEMI();
+      showStep(3);
+    }).catch(() => {
+      showStep(3);
+    });
   }
 
   function calculateEMI() {
@@ -891,13 +489,11 @@
     const r = 18 / 12 / 100;
     const emi = Math.round((P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1));
     const pf = Math.round(P * 0.02 * 1.18);
-    const net = P - pf;
-
     document.getElementById('slider-amt-val').innerText = "₹" + P.toLocaleString('en-IN');
     document.getElementById('slider-tenure-val').innerText = N + " Months";
     document.getElementById('kfs-emi').innerText = "₹" + emi.toLocaleString('en-IN');
     document.getElementById('kfs-pf').innerText = "₹" + pf.toLocaleString('en-IN');
-    document.getElementById('kfs-net').innerText = "₹" + net.toLocaleString('en-IN');
+    document.getElementById('kfs-net').innerText = "₹" + (P - pf).toLocaleString('en-IN');
   }
 
   function goToBank() {
@@ -905,7 +501,7 @@
     const addr = document.getElementById('address').value.trim();
     if (aadhaar.length !== 4) return showMsg("Aadhaar ke last 4 digits bharein.", true);
     if (!addr) return showMsg("Current Address zaroori hai.", true);
-    if (!uploadedDocs.selfie || !uploadedDocs.pan) return showMsg("Selfie aur PAN Card dono upload karein.", true);
+    if (!uploadedDocs.selfie || !uploadedDocs.pan) return showMsg("Selfie aur PAN Card upload karein.", true);
     document.getElementById('accName').value = document.getElementById('fullName').value.trim();
     showStep(5);
   }
@@ -915,7 +511,7 @@
     const accNo = document.getElementById('accNo').value.trim();
     const ifsc = document.getElementById('ifsc').value.trim().toUpperCase();
     if (!accNo || !ifsc) return showMsg("Bank Account Number aur IFSC Code zaroori hai.", true);
-    if (!uploadedDocs.bank) return showMsg("Bank Passbook / Cancelled Cheque photo upload karein.", true);
+    if (!uploadedDocs.bank) return showMsg("Bank Passbook / Cheque photo upload karein.", true);
 
     const btn = document.getElementById('submit-btn');
     btn.disabled = true;
@@ -927,81 +523,80 @@
     const timestamp = firebase.firestore.FieldValue.serverTimestamp();
     const lspRefId = "KKLSP-" + Date.now().toString().slice(-6);
 
-    const leadData = {
-      lspRefId: lspRefId,
-      channel: "LSP",
-      loanProduct: selectedLoanProduct,
-      department: "Sales & Partner Acquisition",
-      partnerReCode: "PENDING_LSP_ROUTING",
-      partnerReName: "Unassigned Partner RE",
-      lspStage: "CAPTURED_FOR_LSP",
-      verificationProvider: "SETU_DECENTRO_READY",
-      kycVerificationStatus: "PENDING_API",
-      bureauCheckStatus: "PENDING_PULL",
-      uid: user.uid,
-      email: user.email || '',
-      phone: phoneVal,
-      name: document.getElementById('fullName').value.trim(),
-      dob: document.getElementById('dob').value,
-      gender: document.getElementById('gender').value,
-      pan: document.getElementById('pan').value.trim().toUpperCase(),
-      pincode: document.getElementById('pincode').value.trim(),
-      empType: document.getElementById('empType').value,
-      monthlyIncome: Number(document.getElementById('income').value),
-      amount: amount,
-      tenure: tenure,
-      aadhaarLast4: document.getElementById('aadhaarLast4').value.trim(),
-      address: document.getElementById('address').value.trim(),
-      city: document.getElementById('city').value.trim(),
-      state: document.getElementById('state').value.trim(),
-      bankName: document.getElementById('bankName').value.trim(),
-      accountNo: accNo,
-      ifsc: ifsc,
-      docSelfie: uploadedDocs.selfie,
-      docPan: uploadedDocs.pan,
-      docBank: uploadedDocs.bank,
-      consentGiven: true,
-      kfsAccepted: true,
-      status: "New",
-      createdAt: timestamp
-    };
+    db.collection("leads").where("phone", "==", phoneVal).get().then((snap) => {
+      if (snap.docs.some(d => d.data().status !== "Rejected")) {
+        btn.disabled = false;
+        btn.innerText = "Submit Loan Application ✓";
+        return showMsg("Same mobile number dobara use nahi ho sakta.", true);
+      }
 
-    Promise.all([
-      db.collection("leads").add(leadData),
-      db.collection("consent_logs").add({
-        uid: user.uid,
-        phone: phoneVal,
-        lspRefId: lspRefId,
+      const leadData = {
+        lspRefId,
+        channel: "LSP",
         loanProduct: selectedLoanProduct,
-        consentText: "Accepted Kanha Kredit LSP Privacy Policy, KFS, T&C & Partner RE Sharing Consent",
-        acceptedAt: timestamp
-      })
-    ]).then(() => {
-      btn.disabled = false;
-      btn.innerText = "Submit Loan Application ✓";
-      currentTrackedLead = leadData;
-      renderTracker(leadData);
-      showStep(6);
-      showMsg("Application (" + lspRefId + ") submit ho gayi!");
-    }).catch((err) => {
-      btn.disabled = false;
-      btn.innerText = "Submit Loan Application ✓";
-      showMsg("Save Error: " + err.message, true);
+        department: "Sales",
+        approvalStage: "Staff",
+        uid: user.uid,
+        email: user.email || '',
+        phone: phoneVal,
+        name: document.getElementById('fullName').value.trim(),
+        dob: document.getElementById('dob').value,
+        gender: document.getElementById('gender').value,
+        pan: document.getElementById('pan').value.trim().toUpperCase(),
+        pincode: document.getElementById('pincode').value.trim(),
+        empType: document.getElementById('empType').value,
+        monthlyIncome: Number(document.getElementById('income').value),
+        amount,
+        tenure,
+        aadhaarLast4: document.getElementById('aadhaarLast4').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        city: document.getElementById('city').value.trim(),
+        state: document.getElementById('state').value.trim(),
+        bankName: document.getElementById('bankName').value.trim(),
+        accountNo: accNo,
+        ifsc,
+        docSelfie: uploadedDocs.selfie,
+        docPan: uploadedDocs.pan,
+        docBank: uploadedDocs.bank,
+        consentGiven: true,
+        status: "New",
+        createdAt: timestamp
+      };
+
+      Promise.all([
+        db.collection("leads").add(leadData),
+        db.collection("consent_logs").add({
+          uid: user.uid,
+          phone: phoneVal,
+          lspRefId,
+          loanProduct: selectedLoanProduct,
+          consentText: "Accepted Kanha Kredit LSP Privacy Policy, KFS & T&C",
+          acceptedAt: timestamp
+        })
+      ]).then(() => {
+        btn.disabled = false;
+        btn.innerText = "Submit Loan Application ✓";
+        currentTrackedLead = leadData;
+        renderTracker(leadData);
+        showStep(6);
+        showMsg("Application (" + lspRefId + ") submit ho gayi!");
+      }).catch((err) => {
+        btn.disabled = false;
+        btn.innerText = "Submit Loan Application ✓";
+        showMsg("Save Error: " + err.message, true);
+      });
     });
   }
 
   function renderTracker(d) {
     currentTrackedLead = d;
-    const prodLabel = d.loanProduct ? `${d.loanProduct} • ` : "";
     document.getElementById('tr-name').innerText = d.name || 'No Active Application';
-    document.getElementById('tr-amt').innerText = `${prodLabel}₹${Number(d.amount || 0).toLocaleString('en-IN')} • ${d.tenure || 0} Months`;
+    document.getElementById('tr-amt').innerText = `${d.loanProduct || 'Personal Loan'} • ₹${Number(d.amount || 0).toLocaleString('en-IN')} • ${d.tenure || 0}M`;
     document.getElementById('tr-badge').innerText = d.status || 'New';
-
     const s = d.status || 'New';
     document.getElementById('ts-review').classList.toggle('completed', ['In Review', 'Approved', 'Disbursed'].includes(s));
     document.getElementById('ts-approved').classList.toggle('completed', ['Approved', 'Disbursed'].includes(s));
     document.getElementById('ts-disbursed').classList.toggle('completed', s === 'Disbursed');
-
     document.getElementById('sanction-btn').classList.toggle('hidden', !['Approved', 'Disbursed'].includes(s));
   }
 
@@ -1013,48 +608,12 @@
     const r = 18 / 12 / 100;
     const emi = Math.round((P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1));
     const pf = Math.round(P * 0.02 * 1.18);
-    const net = P - pf;
-    const totalPayable = emi * N;
-    const today = new Date().toLocaleDateString('en-IN');
-
     const w = window.open("", "_blank");
-    w.document.write(`
-      <html>
-      <head>
-        <title>Sanction & KFS - ${l.name || 'Customer'}</title>
-        <style>
-          body { font-family: Arial, sans-serif; padding: 26px; color: #0f172a; }
-          h1 { margin: 0; color: #1e1b4b; font-size: 20px; }
-          table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-          th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
-          th { background: #f8fafc; width: 42%; }
-        </style>
-      </head>
-      <body>
-        <h1>KANHA KREDIT (LSP)</h1>
-        <small>Kanha Yujalash Pvt. Ltd. • UDYAM-CG-15-0041488 • Ref: ${l.lspRefId || '-'} • Date: ${today}</small>
-        <h3 style="margin-top:16px;">Indicative Sanction & Key Fact Statement (KFS)</h3>
-        <table>
-          <tr><th>Applicant Name</th><td>${l.name || '-'}</td></tr>
-          <tr><th>Loan Product</th><td>${l.loanProduct || 'Personal Loan'}</td></tr>
-          <tr><th>Sanctioned Amount</th><td><b>₹${P.toLocaleString('en-IN')}</b></td></tr>
-          <tr><th>Tenure</th><td>${N} Months</td></tr>
-          <tr><th>Interest Rate</th><td>18% p.a. Reducing</td></tr>
-          <tr><th>Monthly EMI</th><td><b>₹${emi.toLocaleString('en-IN')}</b></td></tr>
-          <tr><th>Processing Fee (2% + GST)</th><td>₹${pf.toLocaleString('en-IN')}</td></tr>
-          <tr><th>Net Disbursal</th><td>₹${net.toLocaleString('en-IN')}</td></tr>
-          <tr><th>Total Repayment</th><td>₹${totalPayable.toLocaleString('en-IN')}</td></tr>
-        </table>
-        <script>window.onload = function(){ window.print(); }<\/script>
-      </body>
-      </html>
-    `);
+    w.document.write(`<html><body><h2>KANHA KREDIT (LSP)</h2><p>Ref: ${l.lspRefId || '-'} | Name: ${l.name} | Amount: ₹${P.toLocaleString('en-IN')} | EMI: ₹${emi.toLocaleString('en-IN')} | PF: ₹${pf.toLocaleString('en-IN')}</p><script>window.onload = function(){ window.print(); }<\/script></body></html>`);
     w.document.close();
   }
 
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
