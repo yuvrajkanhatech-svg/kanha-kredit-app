@@ -249,7 +249,7 @@
     </table>
   </div>
 
-  <!-- FINANCE & ACCOUNTS EOD (DAILY CASH & BANK BOOK + AUTO API COST) -->
+  <!-- FINANCE & ACCOUNTS EOD -->
   <div id="sec-finance" class="card hidden">
     <div class="toolbar">
       <div>
@@ -279,103 +279,28 @@
 
       <table class="book-table">
         <thead>
-          <tr>
-            <th>Particulars</th>
-            <th>Receipts (₹)</th>
-            <th>Payments (₹)</th>
-            <th>Mode</th>
-          </tr>
+          <tr><th>Particulars</th><th>Receipts (₹)</th><th>Payments (₹)</th><th>Mode</th></tr>
         </thead>
         <tbody>
           <tr class="book-sub"><td colspan="4">1. OPENING BALANCE</td></tr>
-          <tr>
-            <td>Cash in Hand</td>
-            <td><input type="number" id="eod-cash" placeholder="0" oninput="calcEodClosing()" /></td>
-            <td>-</td>
-            <td>Opening</td>
-          </tr>
-          <tr>
-            <td>Online / Bank (Current + Nodal)</td>
-            <td><input type="number" id="eod-bank" placeholder="0" oninput="calcEodClosing()" /></td>
-            <td>-</td>
-            <td>Opening</td>
-          </tr>
-          <tr>
-            <td>Cheque in Hand</td>
-            <td><input type="number" id="eod-cheque" placeholder="0" oninput="calcEodClosing()" /></td>
-            <td>-</td>
-            <td>Opening</td>
-          </tr>
-          <tr class="book-sub">
-            <td>TOTAL OPENING BALANCE</td>
-            <td id="eod-total-opening">₹0</td>
-            <td>-</td>
-            <td>-</td>
-          </tr>
+          <tr><td>Cash in Hand</td><td><input type="number" id="eod-cash" placeholder="0" oninput="calcEodClosing()" /></td><td>-</td><td>Opening</td></tr>
+          <tr><td>Online / Bank (Current + Nodal)</td><td><input type="number" id="eod-bank" placeholder="0" oninput="calcEodClosing()" /></td><td>-</td><td>Opening</td></tr>
+          <tr><td>Cheque in Hand</td><td><input type="number" id="eod-cheque" placeholder="0" oninput="calcEodClosing()" /></td><td>-</td><td>Opening</td></tr>
+          <tr class="book-sub"><td>TOTAL OPENING BALANCE</td><td id="eod-total-opening">₹0</td><td>-</td><td>-</td></tr>
 
           <tr class="book-sub"><td colspan="4">2. DAY'S TRANSACTIONS</td></tr>
-          <tr>
-            <td>Loan Processing Fee / Payout</td>
-            <td><input type="number" id="eod-in" placeholder="0" oninput="calcEodClosing()" /></td>
-            <td><input type="number" id="eod-fee-out" placeholder="0" oninput="calcEodClosing()" /></td>
-            <td>Online</td>
-          </tr>
-          <tr>
-            <td>Office Expense</td>
-            <td>-</td>
-            <td><input type="number" id="eod-office-out" placeholder="0" oninput="calcEodClosing()" /></td>
-            <td>Cash</td>
-          </tr>
-          <tr>
-            <td>Stationery &amp; Printing</td>
-            <td>-</td>
-            <td><input type="number" id="eod-stat-out" placeholder="0" oninput="calcEodClosing()" /></td>
-            <td>Cash</td>
-          </tr>
-          <tr>
-            <td>DSA Commission</td>
-            <td>-</td>
-            <td><input type="number" id="eod-dsa-out" placeholder="0" oninput="calcEodClosing()" /></td>
-            <td>Online</td>
-          </tr>
-          <tr>
-            <td>Investor Fund Addition</td>
-            <td><input type="number" id="eod-investor-in" placeholder="0" oninput="calcEodClosing()" /></td>
-            <td>-</td>
-            <td>Online</td>
-          </tr>
-          <tr>
-            <td>API / Verification Expense (Auto Calculated)</td>
-            <td>-</td>
-            <td id="eod-api-out" style="font-weight:700; color:#b91c1c;">₹0</td>
-            <td>Online</td>
-          </tr>
+          <tr><td>Loan Processing Fee / Payout</td><td><input type="number" id="eod-in" placeholder="0" oninput="calcEodClosing()" /></td><td><input type="number" id="eod-fee-out" placeholder="0" oninput="calcEodClosing()" /></td><td>Online</td></tr>
+          <tr><td>Office Expense</td><td>-</td><td><input type="number" id="eod-office-out" placeholder="0" oninput="calcEodClosing()" /></td><td>Cash</td></tr>
+          <tr><td>Stationery &amp; Printing</td><td>-</td><td><input type="number" id="eod-stat-out" placeholder="0" oninput="calcEodClosing()" /></td><td>Cash</td></tr>
+          <tr><td>DSA Commission</td><td>-</td><td><input type="number" id="eod-dsa-out" placeholder="0" oninput="calcEodClosing()" /></td><td>Online</td></tr>
+          <tr><td>Investor Fund Addition</td><td><input type="number" id="eod-investor-in" placeholder="0" oninput="calcEodClosing()" /></td><td>-</td><td>Online</td></tr>
+          <tr><td>API / Verification Expense (Auto Calculated)</td><td>-</td><td id="eod-api-out" style="font-weight:700; color:#b91c1c;">₹0</td><td>Online</td></tr>
 
           <tr class="book-sub"><td colspan="4">3. CLOSING BALANCE</td></tr>
-          <tr>
-            <td>Closing Cash</td>
-            <td id="eod-close-cash">₹0</td>
-            <td>-</td>
-            <td>Closing</td>
-          </tr>
-          <tr>
-            <td>Closing Online / Bank</td>
-            <td id="eod-close-online">₹0</td>
-            <td>-</td>
-            <td>Closing</td>
-          </tr>
-          <tr>
-            <td>Closing Cheque</td>
-            <td id="eod-close-cheque">₹0</td>
-            <td>-</td>
-            <td>Closing</td>
-          </tr>
-          <tr class="book-sub">
-            <td>TOTAL CLOSING BALANCE</td>
-            <td id="eod-closing-cell" style="color:var(--green);">₹0</td>
-            <td>-</td>
-            <td>-</td>
-          </tr>
+          <tr><td>Closing Cash</td><td id="eod-close-cash">₹0</td><td>-</td><td>Closing</td></tr>
+          <tr><td>Closing Online / Bank</td><td id="eod-close-online">₹0</td><td>-</td><td>Closing</td></tr>
+          <tr><td>Closing Cheque</td><td id="eod-close-cheque">₹0</td><td>-</td><td>Closing</td></tr>
+          <tr class="book-sub"><td>TOTAL CLOSING BALANCE</td><td id="eod-closing-cell" style="color:var(--green);">₹0</td><td>-</td><td>-</td></tr>
         </tbody>
       </table>
 
@@ -434,7 +359,7 @@
     </table>
   </div>
 
-  <!-- TEAM HIERARCHY (APPROVE + CHANGE DESIGNATION) -->
+  <!-- TEAM HIERARCHY -->
   <div id="sec-team" class="card hidden">
     <h3 style="margin-top:0;">Team Hierarchy Roster (Super Admin → Head → Manager → TL → Staff)</h3>
     <table>
@@ -506,6 +431,7 @@
   const auth = firebase.auth();
   const db = firebase.firestore();
 
+  const SUPER_ADMIN_EMAILS = ["yuvraj.kanhatech@gmail.com"];
   const HEAD_ROLE_TO_DEPT = { sales_head: "Sales", operation_head: "Operations", tech_head: "Tech", accounts_head: "Accounts", admin_head: "Admin" };
   const POST_LABELS = { super_admin: "Super Admin", sales_head: "Sales Head", operation_head: "Operation Head", tech_head: "Tech Head", accounts_head: "Accounts Head", admin_head: "Admin Head", manager: "Manager", tl: "TL", staff: "Staff" };
   const APPROVAL_CHAIN = ["Staff", "TL", "Manager", "Department Head", "Super Admin Approved"];
@@ -530,6 +456,10 @@
   function enforceDailyAdminSession(user) {
     if (!user) return false;
     const savedDay = sessionStorage.getItem(ADMIN_DAY_KEY);
+    if (!savedDay) {
+      sessionStorage.setItem(ADMIN_DAY_KEY, todayStr());
+      return true;
+    }
     if (savedDay !== todayStr()) {
       sessionStorage.removeItem(ADMIN_DAY_KEY);
       auth.signOut();
@@ -638,53 +568,76 @@
     calcEodClosing();
   }
 
+  function activateUserWorkspace(user, rawData) {
+    const d = rawData || {};
+    const role = d.role || "staff";
+    const isSuper = (role === "super_admin");
+    const isHeadOrSuper = isSuper || role.endsWith("_head");
+    const dept = resolveDeptDisplay(d.department, role);
+    const postLabel = d.designation || POST_LABELS[role] || role.toUpperCase();
+
+    currentUser = { uid: user.uid, ...d, name: d.name || user.displayName || user.email, role, department: dept, postLabel, isSuper, isHeadOrSuper };
+    loginInProgress = false;
+    setLoginButtonLoading(false);
+
+    document.getElementById('admin-name-display').innerText = currentUser.name;
+    document.getElementById('admin-post-chip').innerText = postLabel;
+    document.getElementById('admin-dept-chip').innerText = dept;
+    document.getElementById('stat-dept-val').innerText = isSuper ? "HEAD OFFICE" : dept;
+    document.getElementById('eod-cycle-lbl').innerText = getBusinessCycleDate();
+    document.getElementById('eod-book-date').value = getBusinessCycleDate();
+    document.getElementById('att-date-lbl').innerText = todayStr();
+
+    ['header-tech-btn', 'head-tech-btn-leads', 'head-tech-btn-ops', 'head-tech-btn-fin', 'head-tech-btn-hr'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden', !isHeadOrSuper);
+    });
+
+    document.getElementById('login-view').classList.add('hidden');
+    document.getElementById('dashboard-view').classList.remove('hidden');
+    document.getElementById('header-user').classList.remove('hidden');
+    document.getElementById('attendance-bar').classList.toggle('hidden', isSuper);
+
+    configureTabs(isSuper, dept);
+    loadData(isSuper, dept);
+  }
+
   function checkTeamAccess(user) {
+    const emailLower = (user.email || "").toLowerCase();
+    const isFounderSuper = SUPER_ADMIN_EMAILS.includes(emailLower);
+
     db.collection("users_team").doc(user.uid).get().then((doc) => {
       if (doc.exists && doc.data().status === "active") {
-        const d = doc.data();
-        const role = d.role || "staff";
-        const isSuper = (role === "super_admin");
-        const isHeadOrSuper = isSuper || role.endsWith("_head");
-        const dept = resolveDeptDisplay(d.department, role);
-        const postLabel = d.designation || POST_LABELS[role] || role.toUpperCase();
-
-        currentUser = { uid: user.uid, ...d, role, department: dept, postLabel, isSuper, isHeadOrSuper };
-        loginInProgress = false;
-        setLoginButtonLoading(false);
-
-        document.getElementById('admin-name-display').innerText = d.name || "User";
-        document.getElementById('admin-post-chip').innerText = postLabel;
-        document.getElementById('admin-dept-chip').innerText = dept;
-        document.getElementById('stat-dept-val').innerText = isSuper ? "HEAD OFFICE" : dept;
-        document.getElementById('eod-cycle-lbl').innerText = getBusinessCycleDate();
-        document.getElementById('eod-book-date').value = getBusinessCycleDate();
-        document.getElementById('att-date-lbl').innerText = todayStr();
-
-        ['header-tech-btn', 'head-tech-btn-leads', 'head-tech-btn-ops', 'head-tech-btn-fin', 'head-tech-btn-hr'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.classList.toggle('hidden', !isHeadOrSuper);
-        });
-
-        document.getElementById('login-view').classList.add('hidden');
-        document.getElementById('dashboard-view').classList.remove('hidden');
-        document.getElementById('header-user').classList.remove('hidden');
-        document.getElementById('attendance-bar').classList.toggle('hidden', isSuper);
-
-        configureTabs(isSuper, dept);
-        loadData(isSuper, dept);
+        activateUserWorkspace(user, doc.data());
+      } else if (isFounderSuper) {
+        const superDoc = {
+          name: (doc.exists && doc.data().name) || user.displayName || "Yuvraj Dewangan",
+          email: user.email,
+          role: "super_admin",
+          designation: "Director & CEO (Super Admin)",
+          department: "Head Office",
+          status: "active",
+          addedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        db.collection("users_team").doc(user.uid).set(superDoc, { merge: true }).catch(() => {});
+        activateUserWorkspace(user, superDoc);
       } else {
         loginInProgress = false;
         setLoginButtonLoading(false);
-        showLoginMsg(`Access Denied / Pending Approval. Apna UID HR/Super Admin ko bhejein:<br/><code style="background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#0f172a;display:inline-block;margin-top:4px;">${user.uid}</code>`, true);
+        showLoginMsg(`Access Denied / Pending Approval (${user.email}).<br/>Apna UID HR/Super Admin ko bhejein:<br/><code style="background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#0f172a;display:inline-block;margin-top:4px;">${user.uid}</code>`, true);
         sessionStorage.removeItem(ADMIN_DAY_KEY);
         auth.signOut();
       }
     }).catch((err) => {
-      loginInProgress = false;
-      setLoginButtonLoading(false);
-      showLoginMsg("Error: " + err.message, true);
-      sessionStorage.removeItem(ADMIN_DAY_KEY);
-      auth.signOut();
+      if (isFounderSuper) {
+        activateUserWorkspace(user, { name: user.displayName || "Yuvraj Dewangan", role: "super_admin", department: "Head Office", status: "active" });
+      } else {
+        loginInProgress = false;
+        setLoginButtonLoading(false);
+        showLoginMsg("Error: " + err.message, true);
+        sessionStorage.removeItem(ADMIN_DAY_KEY);
+        auth.signOut();
+      }
     });
   }
 
@@ -728,7 +681,6 @@
     document.getElementById('sec-' + tabKey).classList.remove('hidden');
   }
 
-  // ATTENDANCE LOGIC
   function markAttendanceIn() {
     if (!currentUser || currentUser.isSuper) return;
     const now = new Date();
@@ -763,7 +715,6 @@
     db.collection("attendance_logs").doc(docId).update({ status: "Present (Head Approved)", regRequested: false });
   }
 
-  // FINANCE EOD (CASH & BANK BOOK + AUTO API COST)
   function openEodFormatView() {
     document.getElementById('eod-book-date').value = getBusinessCycleDate();
     document.getElementById('eod-book-panel').scrollIntoView({ behavior: "smooth" });
@@ -819,7 +770,6 @@
     }).then(() => alert("Finance EOD Submitted & Locked!"));
   }
 
-  // SALES & OPS DAILY REPORTS
   function submitSalesReport() {
     if (!currentUser) return;
     db.collection("sales_reports").add({
@@ -865,7 +815,6 @@
     });
   }
 
-  // HR PENDING FORM + SUPER ADMIN TEAM APPROVAL & DESIGNATION CHANGE
   function saveFullEmployee() {
     const uid = document.getElementById('hr-uid').value.trim();
     const name = document.getElementById('hr-name').value.trim();
