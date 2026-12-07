@@ -3,882 +3,700 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanha Kredit - LSP Command Center</title>
-  <link rel="icon" type="image/png" href="/logo.png" />
+  <title>Kanha Kredit — LSP Command & ERP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --navy: #071324; --navy-2: #0f2342; --gold: #eab308; --bg: #eef2f7;
-      --card: #ffffff; --border: #dbe3ee; --text: #0f172a; --muted: #64748b;
-      --green: #15803d; --green-bg: #dcfce7; --red: #b91c1c; --red-bg: #fee2e2;
-      --amber: #b45309; --amber-bg: #fef3c7;
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
     }
-    * { box-sizing: border-box; }
-    body { font-family: 'Segoe UI', system-ui, Arial, sans-serif; background: var(--bg); margin: 0; color: var(--text); }
-    header { background: linear-gradient(90deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 30; flex-wrap: wrap; gap: 10px; }
-    .brand-wrap { display: flex; align-items: center; gap: 12px; }
-    .header-logo { width: 34px; height: 34px; border-radius: 8px; object-fit: contain; background: #fff; padding: 2px; }
-    header h1 { margin: 0; font-size: 19px; color: var(--gold); }
-    .brand-sub { display: block; font-size: 11px; color: #cbd5e1; }
-    header .user-info { font-size: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .role-chip { background: rgba(234,179,8,0.16); border: 1px solid rgba(234,179,8,0.55); color: #fde047; padding: 5px 10px; border-radius: 999px; font-weight: 700; }
-    .btn { padding: 7px 11px; border: none; border-radius: 7px; cursor: pointer; font-weight: 700; font-size: 11.5px; }
-    .btn-gold { background: var(--gold); color: var(--navy); }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-amber { background: #f59e0b; color: #0f172a; }
-    .btn-google { width: 100%; padding: 13px; margin-top: 14px; background: #fff; color: var(--text); border: 2px solid #cbd5e1; border-radius: 9px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
-    .hidden { display: none !important; }
-    .login-box { max-width: 430px; margin: 65px auto; background: var(--card); padding: 30px 26px; border-radius: 16px; box-shadow: 0 14px 34px rgba(7,19,36,0.12); border-top: 5px solid var(--gold); text-align: center; }
-    label { display: block; margin-top: 8px; font-size: 11.5px; font-weight: 700; color: #334155; text-align: left; }
-    input, select, textarea { width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; background: #fff; font-family: inherit; }
-    .msg { margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--green); word-break: break-word; }
-    .err { color: var(--red); }
-    .container { max-width: 1300px; margin: 18px auto; padding: 0 16px; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px; margin-bottom: 16px; }
-    .stat-card { background: linear-gradient(145deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 16px 18px; border-radius: 12px; border-left: 4px solid var(--gold); }
-    .stat-card span { font-size: 11px; text-transform: uppercase; color: #cbd5e1; font-weight: 600; }
-    .stat-card h3 { margin: 8px 0 0; font-size: 22px; color: var(--gold); }
-    .att-bar { background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--navy); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .auto-strip { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 10px 14px; margin-top: 10px; font-size: 12px; color: #14532d; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-weight: 700; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tab-btn { padding: 9px 14px; background: #dce3ee; border: 1px solid #cbd5e1; border-radius: 9px; cursor: pointer; font-weight: 700; font-size: 12.5px; color: #334155; }
-    .tab-btn.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
-    .card { background: var(--card); padding: 18px 20px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 18px; overflow-x: auto; }
-    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
-    .toolbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
-    th, td { padding: 9px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
-    th { background: #f8fafc; color: var(--navy); font-weight: 700; font-size: 11px; text-transform: uppercase; }
-    .dept-pill { display: inline-block; background: #e0f2fe; color: #075985; font-weight: 700; font-size: 10.5px; padding: 3px 8px; border-radius: 6px; }
-    .chain-pill { display: inline-block; background: var(--amber-bg); color: var(--amber); font-weight: 700; font-size: 10.5px; padding: 3px 8px; border-radius: 999px; }
-    .badge { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .badge-active { background: var(--green-bg); color: var(--green); }
-    .badge-inactive { background: var(--red-bg); color: var(--red); }
-    .badge-late { background: var(--amber-bg); color: var(--amber); }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; align-items: end; background: #f8fafc; padding: 14px; border-radius: 10px; border: 1px solid #e2e8f0; margin-top: 10px; }
-    .charts-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .chart-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; align-items: center; gap: 14px; }
-    .donut { width: 88px; height: 88px; border-radius: 50%; position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .donut-inner { width: 54px; height: 54px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: var(--navy); }
-    .legend { font-size: 11.5px; line-height: 1.6; }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
-    .modal-overlay { position: fixed; inset: 0; background: rgba(7,19,36,0.72); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
-    .modal-box { background: #fff; width: 100%; max-width: 680px; border-radius: 14px; overflow: hidden; max-height: 90vh; overflow-y: auto; }
-    .modal-header { background: var(--navy); color: var(--gold); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .modal-body { padding: 18px 20px; font-size: 13px; }
-    .detail-section { margin-bottom: 14px; border: 1px solid #e2e8f0; border-radius: 9px; padding: 12px; background: #f8fafc; }
-    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
-    .doc-thumb { width: 100%; height: 90px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 1px solid #cbd5e1; margin-top: 4px; }
   </style>
 </head>
-<body>
-<header>
-  <div class="brand-wrap">
-    <img src="/logo.png" alt="Kanha Kredit" class="header-logo" />
-    <div>
-      <h1>Kanha Kredit Admin</h1>
-      <span class="brand-sub">Kanha Yujalash Pvt. Ltd. • Head Office</span>
-    </div>
-  </div>
-  <div id="header-user" class="user-info hidden">
-    <span id="admin-name-display">User</span>
-    <span id="admin-post-chip" class="role-chip">POST</span>
-    <span id="admin-dept-chip" class="role-chip">DEPT</span>
-    <button class="btn btn-gold" onclick="logout()">Logout</button>
-  </div>
-</header>
+<body class="bg-slate-100 text-slate-800 min-h-screen font-sans">
 
-<div id="login-view" class="login-box">
-  <h2 style="margin:0 0 6px; color:var(--navy);">Kanha Kredit ERP Login</h2>
-  <p style="font-size:13px; color:var(--muted);">Super Admin • Department Head • Manager • TL • Staff</p>
-  <button class="btn-google" onclick="loginWithGoogle()">
-    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" height="20" alt="G" />
-    Sign in with Google
-  </button>
-  <div id="login-msg" class="msg"></div>
-</div>
-
-<div id="dashboard-view" class="container hidden">
-  <div id="attendance-bar" class="att-bar hidden">
-    <div>
-      <b>Today's Attendance (<span id="att-date-lbl">--</span>):</b>
-      <span id="att-status-pill" class="badge badge-inactive" style="margin-left:6px;">Not Checked In</span>
-      <small id="att-time-info" style="display:block; color:var(--muted); margin-top:3px;">In: Before 9:00 AM (Present) | 9:00–9:30 AM (Late) | After 9:30 AM (Absent) • Out: After 6:15 PM</small>
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button class="btn btn-green" onclick="markAttendanceIn()">Check In</button>
-      <button class="btn btn-navy" onclick="markAttendanceOut()">Check Out</button>
-      <button class="btn btn-amber hidden" id="req-reg-btn" onclick="requestAbsentRemoval()">Request Head Approval</button>
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white shadow-xl rounded-2xl p-8 max-w-md w-full text-center border border-slate-200">
+      <h1 class="text-2xl font-bold text-slate-900">Kanha Kredit ERP Login</h1>
+      <p class="text-sm text-slate-500 mt-1 mb-6">Kanha Yujalash Pvt. Ltd. — Internal Command</p>
+      <button id="googleLoginBtn" onclick="handleGoogleLogin()"
+        class="w-full flex items-center justify-center gap-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-xl transition disabled:opacity-50">
+        <span id="loginBtnText">Sign in with Google</span>
+      </button>
+      <p id="loginStatus" class="text-xs text-slate-500 mt-3"></p>
     </div>
   </div>
 
-  <div class="stats">
-    <div class="stat-card"><span id="stat-1-lbl">Total Records</span><h3 id="stat-1-val">0</h3></div>
-    <div class="stat-card"><span id="stat-2-lbl">Total Volume</span><h3 id="stat-2-val">₹0</h3></div>
-    <div class="stat-card"><span>Office / Scope</span><h3 id="stat-dept-val" style="font-size:15px; padding-top:4px;">HEAD OFFICE</h3></div>
-    <div class="stat-card"><span>Active Team</span><h3 id="stat-team-val">0</h3></div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab-btn active" id="tab-btn-leads" onclick="switchTab('leads', this)">All Reports &amp; Sales</button>
-    <button class="tab-btn hidden" id="tab-btn-ops" onclick="switchTab('ops', this)">Operations &amp; Credit</button>
-    <button class="tab-btn hidden" id="tab-btn-tech" onclick="switchTab('tech', this)">Tech &amp; Product</button>
-    <button class="tab-btn hidden" id="tab-btn-finance" onclick="switchTab('finance', this)">Finance EOD</button>
-    <button class="tab-btn hidden" id="tab-btn-hr" onclick="switchTab('hr', this)">Admin &amp; HR</button>
-    <button class="tab-btn hidden" id="tab-btn-team" onclick="switchTab('team', this)">Hierarchy &amp; Team</button>
-    <button class="tab-btn hidden" id="tab-btn-consents" onclick="switchTab('consents', this)">RBI Consents</button>
-  </div>
-
-  <!-- ALL REPORTS & SALES -->
-  <div id="sec-leads" class="card">
-    <div id="super-charts" class="charts-row hidden">
-      <div class="chart-box">
-        <div class="donut" id="chart-sales"><div class="donut-inner">Sales</div></div>
-        <div class="legend" id="legend-sales"></div>
-      </div>
-      <div class="chart-box">
-        <div class="donut" id="chart-ops"><div class="donut-inner">Ops</div></div>
-        <div class="legend" id="legend-ops"></div>
-      </div>
-      <div class="chart-box">
-        <div class="donut" id="chart-fin"><div class="donut-inner">Finance</div></div>
-        <div class="legend" id="legend-fin"></div>
-      </div>
-    </div>
-
-    <div class="toolbar">
+  <!-- MAIN ERP DASHBOARD -->
+  <div id="erpApp" class="hidden">
+    <!-- TOP BAR -->
+    <header class="bg-slate-900 text-white px-6 py-3 flex flex-wrap items-center justify-between gap-4 no-print">
       <div>
-        <h3 style="margin:0;">Sales &amp; All Reports — LSP Pipeline</h3>
-        <small style="color:var(--muted);">Sales team apna daily source report submit kare; Super Admin ko sabhi departments ke reports aur round charts dikhenge</small>
+        <h1 class="text-lg font-bold tracking-wide">Kanha Kredit — LSP Command</h1>
+        <p class="text-xs text-slate-400">Kanha Yujalash Pvt. Ltd. | CIN: U70200CT2026PTC021283</p>
       </div>
-      <div class="toolbar-actions">
-        <select id="dept-chooser" style="width:190px; margin:0; padding:8px;" onchange="renderLeads()">
-          <option value="ALL">All Departments</option>
-          <option value="Sales">Sales</option>
-          <option value="Operations">Operations</option>
-          <option value="Tech">Tech</option>
-          <option value="Accounts">Accounts</option>
-          <option value="Admin">Admin</option>
-        </select>
-        <input type="text" id="lead-search" placeholder="Search Ref, Name, Phone..." style="width:200px; margin:0; padding:8px;" oninput="renderLeads()" />
-        <button id="export-csv-btn" class="btn btn-green hidden" style="padding:8px 13px;" onclick="exportLeadsCSV()">⬇ Export CSV</button>
-      </div>
-    </div>
-
-    <div class="form-grid" id="sales-report-form">
-      <div><label>App Organic Leads</label><input type="number" id="sr-organic" placeholder="0" /></div>
-      <div><label>Referral Leads</label><input type="number" id="sr-ref" placeholder="0" /></div>
-      <div><label>Field / CRO Leads</label><input type="number" id="sr-field" placeholder="0" /></div>
-      <div><label>Digital / Ads Leads</label><input type="number" id="sr-ads" placeholder="0" /></div>
-      <div><label>Remarks</label><input type="text" id="sr-note" placeholder="Source summary" /></div>
-      <div><button class="btn btn-navy" style="width:100%; padding:10px;" onclick="submitSalesReport()">Submit Sales Report</button></div>
-    </div>
-
-    <h4 style="margin:14px 0 6px;">Submitted Sales Daily Reports</h4>
-    <table>
-      <thead><tr><th>Date</th><th>Submitted By</th><th>Organic</th><th>Referral</th><th>Field / Ads</th><th>Remarks</th></tr></thead>
-      <tbody id="sales-reports-tbody"></tbody>
-    </table>
-
-    <h4 style="margin:18px 0 6px;">Leads &amp; Pipeline</h4>
-    <table>
-      <thead><tr><th>Date</th><th>LSP Ref</th><th>Customer</th><th>Phone</th><th>Dept</th><th>Amount (₹)</th><th>Approval Chain</th><th>Status</th><th>Actions</th></tr></thead>
-      <tbody id="leads-tbody"></tbody>
-    </table>
-  </div>
-
-  <!-- OPERATIONS & CREDIT -->
-  <div id="sec-ops" class="card hidden">
-    <div class="toolbar">
-      <div>
-        <h3 style="margin:0;">Operations &amp; Credit — Daily Report &amp; KYC</h3>
-        <small style="color:var(--muted);">Aaj kitna PL, kitna BL, total lead, reject, pass aur kitna amount gaya — submit karein</small>
-      </div>
-    </div>
-    <div class="form-grid">
-      <div><label>PL Count</label><input type="number" id="op-pl" placeholder="0" /></div>
-      <div><label>BL Count</label><input type="number" id="op-bl" placeholder="0" /></div>
-      <div><label>Total Leads</label><input type="number" id="op-total" placeholder="0" /></div>
-      <div><label>Passed / Approved</label><input type="number" id="op-pass" placeholder="0" /></div>
-      <div><label>Rejected</label><input type="number" id="op-rej" placeholder="0" /></div>
-      <div><label>Amount Passed (₹)</label><input type="number" id="op-amt" placeholder="0" /></div>
-      <div><button class="btn btn-navy" style="width:100%; padding:10px;" onclick="submitOpsReport()">Submit Ops Report</button></div>
-    </div>
-
-    <h4 style="margin:14px 0 6px;">Submitted Operations Daily Reports</h4>
-    <table>
-      <thead><tr><th>Date</th><th>Submitted By</th><th>PL / BL</th><th>Total</th><th>Pass / Reject</th><th>Amount Passed (₹)</th></tr></thead>
-      <tbody id="ops-reports-tbody"></tbody>
-    </table>
-
-    <h4 style="margin:18px 0 6px;">Customer KYC &amp; Loan Queue</h4>
-    <table>
-      <thead><tr><th>LSP Ref</th><th>Applicant</th><th>Product</th><th>Loan (₹)</th><th>Approval Chain</th><th>Status</th><th>Actions</th></tr></thead>
-      <tbody id="ops-tbody"></tbody>
-    </table>
-  </div>
-
-  <!-- TECH & PRODUCT -->
-  <div id="sec-tech" class="card hidden">
-    <div class="toolbar">
-      <div>
-        <h3 style="margin:0;">Tech &amp; Product — Admin Panel Queries &amp; Tasks</h3>
-        <small style="color:var(--muted);">Admin panel se related koi bhi query ya task yahan daalein; Tech team is par kaam karke resolve karegi</small>
-      </div>
-    </div>
-    <div class="form-grid">
-      <div><label>Module / API</label><select id="tech-module"><option value="admin.html">admin.html</option><option value="index.html">index.html</option><option value="Firebase Firestore">Firebase Firestore</option><option value="Setu / Decentro API">Setu / Decentro API</option></select></div>
-      <div><label>Task / Query</label><input type="text" id="tech-title" placeholder="Describe issue or task" /></div>
-      <div><label>Priority</label><select id="tech-priority"><option value="Normal">Normal</option><option value="High">High</option><option value="Critical">Critical</option></select></div>
-      <div><button class="btn btn-navy" style="width:100%; padding:10px;" onclick="addTechTicket()">+ Submit Tech Query</button></div>
-    </div>
-    <table>
-      <thead><tr><th>Module</th><th>Task / Query</th><th>Raised By</th><th>Approval Chain</th><th>Status</th><th>Actions</th></tr></thead>
-      <tbody id="tech-tbody"></tbody>
-    </table>
-  </div>
-
-  <!-- FINANCE & ACCOUNTS EOD -->
-  <div id="sec-finance" class="card hidden">
-    <div class="toolbar">
-      <div>
-        <h3 style="margin:0;">Finance &amp; Accounts — Daily EOD Report (6:30 PM – 7:30 PM Cycle)</h3>
-        <small style="color:var(--muted);">7:30 PM ke baad ki entry agle business day mein count hogi • Active Cycle: <b id="eod-cycle-lbl">--</b></small>
-      </div>
-    </div>
-    <div class="auto-strip">
-      <span>Auto Disbursed Loan Volume: <span id="auto-disbursed-vol">₹0</span></span>
-      <span>Auto Est. PF (2% + GST): <span id="auto-est-pf">₹0</span></span>
-    </div>
-    <div class="form-grid">
-      <div><label>Opening Cash (₹)</label><input type="number" id="eod-cash" placeholder="0" oninput="calcEodClosing()" /></div>
-      <div><label>Company Current A/c (₹)</label><input type="number" id="eod-bank" placeholder="0" oninput="calcEodClosing()" /></div>
-      <div><label>LSP / Nodal / Lender A/c (₹)</label><input type="number" id="eod-nodal" placeholder="0" oninput="calcEodClosing()" /></div>
-      <div><label>Cheque / DD in Hand (₹)</label><input type="number" id="eod-cheque" placeholder="0" oninput="calcEodClosing()" /></div>
-      <div><label>Today Inflow / Payout (₹)</label><input type="number" id="eod-in" placeholder="0" oninput="calcEodClosing()" /></div>
-      <div><label>Today Outflow / Expense (₹)</label><input type="number" id="eod-out" placeholder="0" oninput="calcEodClosing()" /></div>
-      <div><label>Closing Balance (₹)</label><input type="text" id="eod-closing" readonly style="background:#ecfdf5; font-weight:800;" value="₹0" /></div>
-      <div><button class="btn btn-navy" style="width:100%; padding:10px;" onclick="submitFinanceEod()">Submit EOD</button></div>
-    </div>
-    <table>
-      <thead><tr><th>Cycle Date</th><th>Submitted By</th><th>Cash</th><th>Bank + Nodal</th><th>Cheque</th><th>Closing (₹)</th><th>Status</th></tr></thead>
-      <tbody id="finance-eod-tbody"></tbody>
-    </table>
-  </div>
-
-  <!-- ADMIN & HR -->
-  <div id="sec-hr" class="card hidden">
-    <div class="toolbar">
-      <div>
-        <h3 style="margin:0;">Admin &amp; HR — Full Employee Onboarding, UID &amp; Attendance</h3>
-        <small style="color:var(--muted);">Yahan employee ki poori details bhar kar UID activate karein aur Send Approval bhejein</small>
-      </div>
-    </div>
-    <div class="form-grid">
-      <div><label>Firebase User UID</label><input type="text" id="hr-uid" placeholder="User UID" /></div>
-      <div><label>Full Name</label><input type="text" id="hr-name" placeholder="Full Name" /></div>
-      <div><label>Email</label><input type="email" id="hr-email" placeholder="email@domain.com" /></div>
-      <div><label>Mobile</label><input type="tel" id="hr-phone" placeholder="10-digit mobile" maxlength="10" /></div>
-      <div><label>PAN Number</label><input type="text" id="hr-pan" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase;" /></div>
-      <div><label>Bank A/c &amp; IFSC</label><input type="text" id="hr-bank" placeholder="Account / IFSC" /></div>
-      <div><label>Department</label><select id="hr-dept"><option value="Sales">Sales</option><option value="Operations">Operations</option><option value="Tech">Tech</option><option value="Accounts">Accounts</option><option value="Admin">Admin</option></select></div>
-      <div><label>Post</label><select id="hr-post"><option value="sales_head">Sales Head</option><option value="operation_head">Operation Head</option><option value="tech_head">Tech Head</option><option value="accounts_head">Accounts Head</option><option value="admin_head">Admin Head</option><option value="manager">Manager</option><option value="tl">TL</option><option value="staff">Staff</option></select></div>
-      <div><label>Reporting To UID</label><input type="text" id="hr-parent" placeholder="TL / Manager UID" /></div>
-      <div><label>Monthly Salary (₹)</label><input type="number" id="hr-salary" placeholder="15000" /></div>
-      <div><button class="btn btn-navy" style="width:100%; padding:10px;" onclick="saveFullEmployee()">Save &amp; Activate UID</button></div>
-    </div>
-    <div id="hr-msg" class="msg"></div>
-
-    <h4 style="margin:18px 0 6px;">Employee Directory &amp; Salary</h4>
-    <table>
-      <thead><tr><th>Name</th><th>UID</th><th>Dept &amp; Post</th><th>Mobile / PAN</th><th>Salary (₹)</th><th>Approval</th><th>Action</th></tr></thead>
-      <tbody id="hr-tbody"></tbody>
-    </table>
-
-    <h4 style="margin:18px 0 6px;">Attendance &amp; Absent Regularization Requests</h4>
-    <table>
-      <thead><tr><th>Date</th><th>Employee</th><th>Dept</th><th>In / Out</th><th>Status</th><th>Head Approval</th></tr></thead>
-      <tbody id="att-tbody"></tbody>
-    </table>
-  </div>
-
-  <!-- TEAM HIERARCHY -->
-  <div id="sec-team" class="card hidden">
-    <h3 style="margin-top:0;">Team Hierarchy Roster (Super Admin → Head → Manager → TL → Staff)</h3>
-    <table>
-      <thead><tr><th>Name</th><th>UID</th><th>Department</th><th>Post</th><th>Status</th><th>Action</th></tr></thead>
-      <tbody id="team-tbody"></tbody>
-    </table>
-  </div>
-
-  <!-- RBI CONSENTS -->
-  <div id="sec-consents" class="card hidden">
-    <h3 style="margin-top:0;">RBI Digital Lending Consent Logs</h3>
-    <table>
-      <thead><tr><th>Timestamp</th><th>LSP Ref</th><th>Phone</th><th>Product</th><th>Consent Text</th></tr></thead>
-      <tbody id="consents-tbody"></tbody>
-    </table>
-  </div>
-</div>
-
-<div id="lead-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeModal()">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3 id="m-title" style="margin:0; font-size:16px;">Customer Details</h3>
-      <button style="background:transparent; border:none; color:#fff; font-size:22px; cursor:pointer;" onclick="closeModal()">&times;</button>
-    </div>
-    <div class="modal-body" id="m-body"></div>
-  </div>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
-  const firebaseConfig = {
-    apiKey: "AIzaSyDOuqEgXCUQzINZuVlz-ymI-Qv524dLCEQ",
-    authDomain: "kanhakredit.firebaseapp.com",
-    projectId: "kanhakredit",
-    storageBucket: "kanhakredit.firebasestorage.app",
-    messagingSenderId: "1072843934024",
-    appId: "1:1072843934824:web:56f7bb40c4bad2dcdc3fdd",
-    measurementId: "G-H0GH68M4WN"
-  };
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  const db = firebase.firestore();
-
-  const HEAD_ROLE_TO_DEPT = { sales_head: "Sales", operation_head: "Operations", tech_head: "Tech", accounts_head: "Accounts", admin_head: "Admin" };
-  const POST_LABELS = { super_admin: "Super Admin", sales_head: "Sales Head", operation_head: "Operation Head", tech_head: "Tech Head", accounts_head: "Accounts Head", admin_head: "Admin Head", manager: "Manager", tl: "TL", staff: "Staff" };
-  const APPROVAL_CHAIN = ["Staff", "TL", "Manager", "Department Head", "Super Admin Approved"];
-  const ADMIN_DAY_KEY = "kk_admin_login_day";
-
-  let allLeads = [], techTickets = [], hrRecords = [], teamRoster = [], financeEods = [], attRecords = [], salesReports = [], opsReports = [];
-  let currentUser = null, activeTabKey = "leads", activeModalLeadId = null;
-
-  function getBusinessCycleDate() {
-    const now = new Date();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    if (mins > 19 * 60 + 30) {
-      const next = new Date(now.getTime() + 86400000);
-      return next.toISOString().slice(0, 10);
-    }
-    return now.toISOString().slice(0, 10);
-  }
-
-  function todayStr() { return new Date().toISOString().slice(0, 10); }
-
-  function enforceDailyAdminSession(user) {
-    if (!user) return false;
-    const savedDay = sessionStorage.getItem(ADMIN_DAY_KEY);
-    if (savedDay !== todayStr()) {
-      sessionStorage.removeItem(ADMIN_DAY_KEY);
-      auth.signOut();
-      return false;
-    }
-    return true;
-  }
-
-  auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(() => {});
-
-  auth.onAuthStateChanged((user) => {
-    if (enforceDailyAdminSession(user)) checkTeamAccess(user);
-    else {
-      currentUser = null;
-      document.getElementById('login-view').classList.remove('hidden');
-      document.getElementById('dashboard-view').classList.add('hidden');
-      document.getElementById('header-user').classList.add('hidden');
-    }
-  });
-
-  function showLoginMsg(htmlText, isErr = false) {
-    const el = document.getElementById('login-msg');
-    el.innerHTML = htmlText;
-    el.className = isErr ? 'msg err' : 'msg';
-  }
-  function loginWithGoogle() {
-    auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
-      .then((res) => {
-        if (res && res.user) sessionStorage.setItem(ADMIN_DAY_KEY, todayStr());
-      })
-      .catch((err) => showLoginMsg("Login Error: " + err.message, true));
-  }
-  function logout() {
-    sessionStorage.removeItem(ADMIN_DAY_KEY);
-    auth.signOut();
-  }
-
-  function resolveDeptDisplay(rawDept, role) {
-    if (role === "super_admin") return "Head Office";
-    if (HEAD_ROLE_TO_DEPT[role]) return HEAD_ROLE_TO_DEPT[role];
-    return rawDept || "Sales";
-  }
-
-  function inferLeadDept(lead) {
-    if (lead.department) return resolveDeptDisplay(lead.department, "");
-    const st = (lead.status || "New").toLowerCase();
-    if (st === "in review" || st === "approved") return "Operations";
-    if (st === "disbursed") return "Accounts";
-    return "Sales";
-  }
-
-  function canUserSeeRecord(rec) {
-    if (!currentUser) return false;
-    if (currentUser.isSuper) return true;
-    const recDept = rec.department || inferLeadDept(rec);
-    if (recDept !== currentUser.department) return false;
-    const role = currentUser.role;
-    if (role.endsWith("_head") || role === "manager") return true;
-    const childUids = teamRoster.filter(m => m.parentUid === currentUser.uid || m.uid === currentUser.uid).map(m => m.uid);
-    if (role === "tl") return !rec.createdByUid || rec.createdByUid === currentUser.uid || childUids.includes(rec.createdByUid);
-    return rec.createdByUid === currentUser.uid || (!rec.createdByUid && !rec.assignedToUid);
-  }
-
-  function nextApprovalStage(cur) {
-    const idx = APPROVAL_CHAIN.indexOf(cur || "Staff");
-    return idx === -1 ? "TL" : APPROVAL_CHAIN[Math.min(idx + 1, APPROVAL_CHAIN.length - 1)];
-  }
-
-  function sendForApproval(colName, docId, curStage) {
-    db.collection(colName).doc(docId).update({ approvalStage: nextApprovalStage(curStage), lastEscalatedBy: currentUser?.name || "Team" });
-  }
-
-  function updateAutoFinanceStats() {
-    let disbVol = 0;
-    allLeads.forEach(l => {
-      if ((l.status || "").toLowerCase() === "disbursed") {
-        disbVol += Number(l.amount || 0);
-      }
-    });
-    const estPf = Math.round(disbVol * 0.02 * 1.18);
-    document.getElementById('auto-disbursed-vol').innerText = "₹" + disbVol.toLocaleString('en-IN');
-    document.getElementById('auto-est-pf').innerText = "₹" + estPf.toLocaleString('en-IN');
-  }
-
-  function checkTeamAccess(user) {
-    db.collection("users_team").doc(user.uid).get().then((doc) => {
-      if (doc.exists && doc.data().status === "active") {
-        const d = doc.data();
-        const role = d.role || "staff";
-        const isSuper = (role === "super_admin");
-        const dept = resolveDeptDisplay(d.department, role);
-        const postLabel = POST_LABELS[role] || role.toUpperCase();
-
-        currentUser = { uid: user.uid, ...d, role, department: dept, postLabel, isSuper };
-        document.getElementById('admin-name-display').innerText = d.name || "User";
-        document.getElementById('admin-post-chip').innerText = postLabel;
-        document.getElementById('admin-dept-chip').innerText = dept;
-        document.getElementById('stat-dept-val').innerText = isSuper ? "HEAD OFFICE" : dept;
-        document.getElementById('eod-cycle-lbl').innerText = getBusinessCycleDate();
-        document.getElementById('att-date-lbl').innerText = todayStr();
-
-        document.getElementById('login-view').classList.add('hidden');
-        document.getElementById('dashboard-view').classList.remove('hidden');
-        document.getElementById('header-user').classList.remove('hidden');
-        document.getElementById('attendance-bar').classList.toggle('hidden', isSuper);
-
-        configureTabs(isSuper, dept);
-        loadData(isSuper, dept);
-      } else {
-        showLoginMsg(`Access Denied. Apna UID HR/Super Admin ko bhejein:<br/><code style="background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#0f172a;display:inline-block;margin-top:4px;">${user.uid}</code>`, true);
-        sessionStorage.removeItem(ADMIN_DAY_KEY);
-        auth.signOut();
-      }
-    }).catch((err) => { showLoginMsg("Error: " + err.message, true); sessionStorage.removeItem(ADMIN_DAY_KEY); auth.signOut(); });
-  }
-
-  function hideAllSections() {
-    ['sec-leads', 'sec-ops', 'sec-tech', 'sec-finance', 'sec-hr', 'sec-team', 'sec-consents'].forEach(id => document.getElementById(id).classList.add('hidden'));
-  }
-
-  function configureTabs(isSuper, dept) {
-    hideAllSections();
-    document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.classList.add('hidden'); });
-    const deptChooser = document.getElementById('dept-chooser');
-    const exportBtn = document.getElementById('export-csv-btn');
-    document.getElementById('super-charts').classList.toggle('hidden', !isSuper);
-
-    if (isSuper) {
-      ['tab-btn-leads', 'tab-btn-ops', 'tab-btn-tech', 'tab-btn-finance', 'tab-btn-hr', 'tab-btn-team', 'tab-btn-consents'].forEach(id => document.getElementById(id).classList.remove('hidden'));
-      deptChooser.classList.remove('hidden');
-      exportBtn.classList.remove('hidden');
-      activeTabKey = "leads";
-      document.getElementById('tab-btn-leads').classList.add('active');
-      document.getElementById('sec-leads').classList.remove('hidden');
-    } else {
-      deptChooser.classList.add('hidden');
-      exportBtn.classList.add('hidden');
-      const mapTab = { Sales: "tab-btn-leads", Operations: "tab-btn-ops", Tech: "tab-btn-tech", Accounts: "tab-btn-finance", Admin: "tab-btn-hr" };
-      const mapSec = { Sales: "sec-leads", Operations: "sec-ops", Tech: "sec-tech", Accounts: "sec-finance", Admin: "sec-hr" };
-      const mapKey = { Sales: "leads", Operations: "ops", Tech: "tech", Accounts: "finance", Admin: "hr" };
-      activeTabKey = mapKey[dept] || "leads";
-      const tBtn = document.getElementById(mapTab[dept] || "tab-btn-leads");
-      tBtn.classList.remove('hidden'); tBtn.classList.add('active');
-      document.getElementById(mapSec[dept] || "sec-leads").classList.remove('hidden');
-      document.getElementById('tab-btn-tech').classList.remove('hidden');
-    }
-  }
-
-  function switchTab(tabKey, btn) {
-    activeTabKey = tabKey;
-    hideAllSections();
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('sec-' + tabKey).classList.remove('hidden');
-  }
-
-  // ATTENDANCE LOGIC
-  function markAttendanceIn() {
-    if (!currentUser || currentUser.isSuper) return;
-    const now = new Date();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    let status = "Present";
-    if (mins > 9 * 60 + 30) status = "Absent";
-    else if (mins >= 9 * 60) status = "Late";
-    const docId = `${currentUser.uid}_${todayStr()}`;
-    db.collection("attendance_logs").doc(docId).set({
-      uid: currentUser.uid, name: currentUser.name, department: currentUser.department,
-      date: todayStr(), checkIn: now.toLocaleTimeString('en-IN'), status, regRequested: false
-    }, { merge: true });
-  }
-
-  function markAttendanceOut() {
-    if (!currentUser || currentUser.isSuper) return;
-    const now = new Date();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    const docId = `${currentUser.uid}_${todayStr()}`;
-    const updates = { checkOut: now.toLocaleTimeString('en-IN') };
-    if (mins < 18 * 60 + 15) updates.status = "Absent";
-    db.collection("attendance_logs").doc(docId).set(updates, { merge: true });
-  }
-
-  function requestAbsentRemoval() {
-    if (!currentUser) return;
-    const docId = `${currentUser.uid}_${todayStr()}`;
-    db.collection("attendance_logs").doc(docId).update({ regRequested: true });
-  }
-
-  function approveAttendance(docId) {
-    db.collection("attendance_logs").doc(docId).update({ status: "Present (Head Approved)", regRequested: false });
-  }
-
-  // FINANCE EOD
-  function calcEodClosing() {
-    const c = Number(document.getElementById('eod-cash').value || 0);
-    const b = Number(document.getElementById('eod-bank').value || 0);
-    const n = Number(document.getElementById('eod-nodal').value || 0);
-    const ch = Number(document.getElementById('eod-cheque').value || 0);
-    const inn = Number(document.getElementById('eod-in').value || 0);
-    const out = Number(document.getElementById('eod-out').value || 0);
-    const closing = c + b + n + ch + inn - out;
-    document.getElementById('eod-closing').value = "₹" + closing.toLocaleString('en-IN');
-    return { c, b, n, ch, inn, out, closing };
-  }
-
-  function submitFinanceEod() {
-    if (!currentUser) return;
-    const vals = calcEodClosing();
-    db.collection("finance_eod").add({
-      cycleDate: getBusinessCycleDate(), department: "Accounts",
-      submittedBy: currentUser.name, createdByUid: currentUser.uid,
-      cash: vals.c, bank: vals.b, nodal: vals.n, cheque: vals.ch,
-      inflow: vals.inn, outflow: vals.out, closing: vals.closing,
-      status: "Submitted", createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-  }
-
-  // SALES & OPS DAILY REPORTS
-  function submitSalesReport() {
-    if (!currentUser) return;
-    db.collection("sales_reports").add({
-      date: todayStr(), department: "Sales", submittedBy: currentUser.name,
-      organic: Number(document.getElementById('sr-organic').value || 0),
-      referral: Number(document.getElementById('sr-ref').value || 0),
-      field: Number(document.getElementById('sr-field').value || 0),
-      ads: Number(document.getElementById('sr-ads').value || 0),
-      note: document.getElementById('sr-note').value.trim(),
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => alert("Sales Report Submitted!"));
-  }
-
-  function renderSalesReports() {
-    const tbody = document.getElementById('sales-reports-tbody');
-    if (!tbody) return;
-    tbody.innerHTML = "";
-    salesReports.forEach(r => {
-      tbody.innerHTML += `<tr><td>${r.date || '-'}</td><td><b>${r.submittedBy || '-'}</b></td><td>${r.organic || 0}</td><td>${r.referral || 0}</td><td>${(r.field || 0) + (r.ads || 0)}</td><td>${r.note || '-'}</td></tr>`;
-    });
-  }
-
-  function submitOpsReport() {
-    if (!currentUser) return;
-    db.collection("ops_reports").add({
-      date: todayStr(), department: "Operations", submittedBy: currentUser.name,
-      pl: Number(document.getElementById('op-pl').value || 0),
-      bl: Number(document.getElementById('op-bl').value || 0),
-      total: Number(document.getElementById('op-total').value || 0),
-      passed: Number(document.getElementById('op-pass').value || 0),
-      rejected: Number(document.getElementById('op-rej').value || 0),
-      amount: Number(document.getElementById('op-amt').value || 0),
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => alert("Operations Report Submitted!"));
-  }
-
-  function renderOpsReports() {
-    const tbody = document.getElementById('ops-reports-tbody');
-    if (!tbody) return;
-    tbody.innerHTML = "";
-    opsReports.forEach(r => {
-      tbody.innerHTML += `<tr><td>${r.date || '-'}</td><td><b>${r.submittedBy || '-'}</b></td><td>PL: ${r.pl || 0} / BL: ${r.bl || 0}</td><td>${r.total || 0}</td><td>Pass: ${r.passed || 0} / Rej: ${r.rejected || 0}</td><td><b>₹${Number(r.amount || 0).toLocaleString('en-IN')}</b></td></tr>`;
-    });
-  }
-
-  // HR FULL EMPLOYEE SAVE + UID ACTIVATION
-  function saveFullEmployee() {
-    const uid = document.getElementById('hr-uid').value.trim();
-    const name = document.getElementById('hr-name').value.trim();
-    const email = document.getElementById('hr-email').value.trim();
-    const phone = document.getElementById('hr-phone').value.trim();
-    const pan = document.getElementById('hr-pan').value.trim().toUpperCase();
-    const bank = document.getElementById('hr-bank').value.trim();
-    const role = document.getElementById('hr-post').value;
-    const dept = resolveDeptDisplay(document.getElementById('hr-dept').value, role);
-    const parentUid = document.getElementById('hr-parent').value.trim();
-    const salary = Number(document.getElementById('hr-salary').value || 0);
-    const msg = document.getElementById('hr-msg');
-
-    if (!uid || !name) { msg.innerText = "User UID aur Full Name zaroori hai."; msg.className = "msg err"; return; }
-
-    Promise.all([
-      db.collection("users_team").doc(uid).set({ name, role, department: dept, parentUid, status: "active", addedAt: firebase.firestore.FieldValue.serverTimestamp() }),
-      db.collection("hr_records").doc(uid).set({
-        uid, name, email, phone, pan, bank, department: dept, post: role, parentUid, salary,
-        approvalStage: currentUser?.isSuper ? "Super Admin Approved" : "Department Head",
-        createdByUid: currentUser?.uid || ""
-      })
-    ]).then(() => {
-      msg.innerText = `${name} (${POST_LABELS[role] || role}) saved & UID activated!`;
-      msg.className = "msg";
-    }).catch(e => { msg.innerText = "Error: " + e.message; msg.className = "msg err"; });
-  }
-
-  function renderSuperCharts() {
-    if (!currentUser || !currentUser.isSuper) return;
-    const sOrg = salesReports.reduce((a, b) => a + (b.organic || 0), 0) || allLeads.filter(l => !l.referredByCode).length;
-    const sRef = salesReports.reduce((a, b) => a + (b.referral || 0), 0) || allLeads.filter(l => !!l.referredByCode).length;
-    const sFld = salesReports.reduce((a, b) => a + (b.field || 0) + (b.ads || 0), 0);
-    const sTot = Math.max(1, sOrg + sRef + sFld);
-    const p1 = Math.round((sOrg / sTot) * 100), p2 = Math.round(((sOrg + sRef) / sTot) * 100);
-    document.getElementById('chart-sales').style.background = `conic-gradient(#16a34a 0% ${p1}%, #eab308 ${p1}% ${p2}%, #2563eb ${p2}% 100%)`;
-    document.getElementById('legend-sales').innerHTML = `<div><span class="dot" style="background:#16a34a"></span>Organic: <b>${sOrg}</b></div><div><span class="dot" style="background:#eab308"></span>Referral: <b>${sRef}</b></div><div><span class="dot" style="background:#2563eb"></span>Field/Ads: <b>${sFld}</b></div>`;
-
-    const oPass = allLeads.filter(l => ['Approved', 'Disbursed'].includes(l.status)).length;
-    const oRej = allLeads.filter(l => l.status === 'Rejected').length;
-    const oRev = allLeads.length - oPass - oRej;
-    const oTot = Math.max(1, allLeads.length);
-    const op1 = Math.round((oPass / oTot) * 100), op2 = Math.round(((oPass + oRev) / oTot) * 100);
-    document.getElementById('chart-ops').style.background = `conic-gradient(#16a34a 0% ${op1}%, #f59e0b ${op1}% ${op2}%, #dc2626 ${op2}% 100%)`;
-    document.getElementById('legend-ops').innerHTML = `<div><span class="dot" style="background:#16a34a"></span>Passed: <b>${oPass}</b></div><div><span class="dot" style="background:#f59e0b"></span>In Review: <b>${oRev}</b></div><div><span class="dot" style="background:#dc2626"></span>Rejected: <b>${oRej}</b></div>`;
-
-    const latest = financeEods[0] || { cash: 0, bank: 0, nodal: 0, cheque: 0 };
-    const fCash = latest.cash || 0, fBank = (latest.bank || 0) + (latest.nodal || 0), fChq = latest.cheque || 0;
-    const fTot = Math.max(1, fCash + fBank + fChq);
-    const fp1 = Math.round((fCash / fTot) * 100), fp2 = Math.round(((fCash + fBank) / fTot) * 100);
-    document.getElementById('chart-fin').style.background = `conic-gradient(#0f766e 0% ${fp1}%, #1d4ed8 ${fp1}% ${fp2}%, #9333ea ${fp2}% 100%)`;
-    document.getElementById('legend-fin').innerHTML = `<div><span class="dot" style="background:#0f766e"></span>Cash: <b>₹${fCash.toLocaleString('en-IN')}</b></div><div><span class="dot" style="background:#1d4ed8"></span>Bank/Nodal: <b>₹${fBank.toLocaleString('en-IN')}</b></div><div><span class="dot" style="background:#9333ea"></span>Cheque: <b>₹${fChq.toLocaleString('en-IN')}</b></div>`;
-  }
-
-  function loadData(isSuper, dept) {
-    db.collection("users_team").onSnapshot((snap) => {
-      teamRoster = []; let activeCount = 0;
-      const tbody = document.getElementById('team-tbody'); tbody.innerHTML = "";
-      snap.forEach(doc => {
-        const d = doc.data(); teamRoster.push({ uid: doc.id, ...d });
-        if (d.status === 'active') activeCount++;
-        const nextSt = d.status === 'active' ? 'inactive' : 'active';
-        tbody.innerHTML += `<tr><td><b>${d.name || '-'}</b></td><td style="font-size:11px;color:#64748b;">${doc.id}</td><td><span class="dept-pill">${resolveDeptDisplay(d.department, d.role)}</span></td><td><b>${POST_LABELS[d.role] || d.role}</b></td><td><span class="badge ${d.status==='active'?'badge-active':'badge-inactive'}">${d.status}</span></td><td><button class="btn ${d.status==='active'?'btn-red':'btn-green'}" onclick="db.collection('users_team').doc('${doc.id}').update({status:'${nextSt}'})">${d.status==='active'?'Disable':'Activate'}</button></td></tr>`;
-      });
-      document.getElementById('stat-team-val').innerText = activeCount;
-    });
-
-    db.collection("leads").orderBy("createdAt", "desc").onSnapshot((snap) => {
-      allLeads = [];
-      snap.forEach(doc => { const raw = doc.data(); allLeads.push({ id: doc.id, ...raw, department: inferLeadDept(raw) }); });
-      updateAutoFinanceStats();
-      renderLeads(); renderOps(); renderSuperCharts();
-    });
-
-    db.collection("tech_tickets").orderBy("createdAt", "desc").onSnapshot((snap) => {
-      techTickets = []; snap.forEach(doc => techTickets.push({ id: doc.id, department: "Tech", ...doc.data() }));
-      renderTech();
-    });
-
-    db.collection("finance_eod").orderBy("createdAt", "desc").onSnapshot((snap) => {
-      financeEods = [];
-      const tbody = document.getElementById('finance-eod-tbody'); tbody.innerHTML = "";
-      snap.forEach(doc => {
-        const d = doc.data(); financeEods.push(d);
-        tbody.innerHTML += `<tr><td><b>${d.cycleDate}</b></td><td>${d.submittedBy}</td><td>₹${Number(d.cash||0).toLocaleString('en-IN')}</td><td>₹${Number((d.bank||0)+(d.nodal||0)).toLocaleString('en-IN')}</td><td>₹${Number(d.cheque||0).toLocaleString('en-IN')}</td><td><b>₹${Number(d.closing||0).toLocaleString('en-IN')}</b></td><td><span class="badge badge-active">${d.status}</span></td></tr>`;
-      });
-      renderSuperCharts();
-    });
-
-    db.collection("hr_records").onSnapshot((snap) => {
-      hrRecords = []; const tbody = document.getElementById('hr-tbody'); tbody.innerHTML = "";
-      snap.forEach(doc => {
-        const r = doc.data(); hrRecords.push(r);
-        const stage = r.approvalStage || "Staff";
-        tbody.innerHTML += `<tr><td><b>${r.name}</b></td><td style="font-size:11px;">${r.uid || doc.id}</td><td><span class="dept-pill">${r.department}</span> <b>${POST_LABELS[r.post] || r.post}</b></td><td>${r.phone || '-'}<br/><small>${r.pan || '-'}</small></td><td>₹${Number(r.salary||0).toLocaleString('en-IN')}</td><td><span class="chain-pill">${stage}</span></td><td><button class="btn btn-amber" onclick="sendForApproval('hr_records','${doc.id}','${stage}')">Send Up</button></td></tr>`;
-      });
-    });
-
-    db.collection("attendance_logs").onSnapshot((snap) => {
-      attRecords = []; const tbody = document.getElementById('att-tbody'); tbody.innerHTML = "";
-      snap.forEach(doc => {
-        const a = doc.data(); attRecords.push({ id: doc.id, ...a });
-        if (currentUser && a.uid === currentUser.uid && a.date === todayStr()) {
-          const pill = document.getElementById('att-status-pill');
-          pill.innerText = `${a.status} (In: ${a.checkIn || '-'} | Out: ${a.checkOut || '-'})`;
-          pill.className = `badge ${a.status.includes('Present')?'badge-active':(a.status==='Late'?'badge-late':'badge-inactive')}`;
-          document.getElementById('req-reg-btn').classList.toggle('hidden', a.status !== 'Absent' || a.regRequested);
-        }
-        const canApprove = currentUser && (currentUser.isSuper || currentUser.role.endsWith("_head"));
-        tbody.innerHTML += `<tr><td>${a.date}</td><td><b>${a.name}</b></td><td>${a.department}</td><td>${a.checkIn || '-'} / ${a.checkOut || '-'}</td><td><span class="badge ${a.status.includes('Present')?'badge-active':'badge-inactive'}">${a.status}</span></td><td>${a.regRequested && canApprove ? `<button class="btn btn-green" onclick="approveAttendance('${doc.id}')">Approve</button>` : (a.regRequested ? 'Pending Head' : '-')}</td></tr>`;
-      });
-    });
-
-    db.collection("sales_reports").orderBy("createdAt", "desc").onSnapshot((snap) => {
-      salesReports = []; snap.forEach(d => salesReports.push(d.data()));
-      renderSalesReports(); renderSuperCharts();
-    });
-
-    db.collection("ops_reports").orderBy("createdAt", "desc").onSnapshot((snap) => {
-      opsReports = []; snap.forEach(d => opsReports.push(d.data()));
-      renderOpsReports();
-    });
-
-    if (isSuper) {
-      db.collection("consent_logs").orderBy("acceptedAt", "desc").onSnapshot((snap) => {
-        const tbody = document.getElementById('consents-tbody'); tbody.innerHTML = "";
-        snap.forEach(doc => {
-          const d = doc.data(); const dt = d.acceptedAt ? d.acceptedAt.toDate().toLocaleString('en-IN') : '-';
-          tbody.innerHTML += `<tr><td>${dt}</td><td><b>${d.lspRefId || '-'}</b></td><td>${d.phone || '-'}</td><td>${d.loanProduct || 'Personal Loan'}</td><td>${d.consentText || '-'}</td></tr>`;
-        });
-      });
-    }
-  }
-
-  function renderLeads() {
-    if (!currentUser) return;
-    const isSuper = currentUser.isSuper;
-    const chosenDept = isSuper ? document.getElementById('dept-chooser').value : "Sales";
-    const q = document.getElementById('lead-search').value.toLowerCase();
-    const list = allLeads.filter(l => canUserSeeRecord(l) && (isSuper ? (chosenDept === "ALL" || l.department === chosenDept) : l.department === "Sales") && ((l.name || '').toLowerCase().includes(q) || (l.phone || '').toLowerCase().includes(q) || (l.lspRefId || '').toLowerCase().includes(q)));
-    let vol = 0; list.forEach(l => vol += Number(l.amount || 0));
-    document.getElementById('stat-1-val').innerText = list.length;
-    document.getElementById('stat-2-val').innerText = "₹" + vol.toLocaleString('en-IN');
-
-    const tbody = document.getElementById('leads-tbody'); tbody.innerHTML = "";
-    list.forEach(l => {
-      const dt = l.createdAt ? l.createdAt.toDate().toLocaleDateString('en-IN') : '-';
-      const stage = l.approvalStage || "Staff";
-      tbody.innerHTML += `<tr><td>${dt}</td><td><b>${l.lspRefId || '-'}</b></td><td><b>${l.name || '-'}</b></td><td>${l.phone || '-'}</td><td><span class="dept-pill">${l.department}</span></td><td>₹${Number(l.amount||0).toLocaleString('en-IN')}</td><td><span class="chain-pill">${stage}</span></td><td>${l.status}</td><td style="display:flex;gap:5px;"><button class="btn btn-amber" onclick="sendForApproval('leads','${l.id}','${stage}')">Send Up</button><button class="btn btn-navy" onclick="viewLead('${l.id}')">View</button></td></tr>`;
-    });
-  }
-
-  function renderOps() {
-    if (!currentUser) return;
-    const list = allLeads.filter(l => canUserSeeRecord(l) && (currentUser.isSuper || l.department === "Operations"));
-    const tbody = document.getElementById('ops-tbody'); tbody.innerHTML = "";
-    list.forEach(l => {
-      const stage = l.approvalStage || "Staff";
-      tbody.innerHTML += `<tr><td><b>${l.lspRefId || '-'}</b></td><td><b>${l.name || '-'}</b></td><td>${l.loanProduct || 'PL'}</td><td>₹${Number(l.amount||0).toLocaleString('en-IN')}</td><td><span class="chain-pill">${stage}</span></td><td>${l.status}</td><td><button class="btn btn-navy" onclick="viewLead('${l.id}')">View</button></td></tr>`;
-    });
-  }
-
-  function renderTech() {
-    const tbody = document.getElementById('tech-tbody'); tbody.innerHTML = "";
-    techTickets.forEach(t => {
-      const stage = t.approvalStage || "Staff";
-      tbody.innerHTML += `<tr><td><b>${t.module}</b></td><td>${t.title}</td><td>${t.createdByName || 'Team'}</td><td><span class="chain-pill">${stage}</span></td><td><span class="badge ${t.status==='Resolved'?'badge-active':'badge-inactive'}">${t.status}</span></td><td><button class="btn btn-green" onclick="db.collection('tech_tickets').doc('${t.id}').update({status:'${t.status==='Resolved'?'Open':'Resolved'}'})">${t.status==='Resolved'?'Reopen':'Resolve'}</button></td></tr>`;
-    });
-  }
-
-  function addTechTicket() {
-    const title = document.getElementById('tech-title').value.trim();
-    if (!title || !currentUser) return;
-    db.collection("tech_tickets").add({
-      module: document.getElementById('tech-module').value, title, priority: document.getElementById('tech-priority').value,
-      department: "Tech", createdByUid: currentUser.uid, createdByName: currentUser.name,
-      approvalStage: currentUser.isSuper ? "Super Admin Approved" : "Staff", status: "Open",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => { document.getElementById('tech-title').value = ""; });
-  }
-
-  function viewLead(id) {
-    const l = allLeads.find(x => x.id === id); if (!l) return;
-    activeModalLeadId = id;
-    document.getElementById('m-title').innerText = `${l.name || 'Customer'} (${l.lspRefId || 'LSP'})`;
-    document.getElementById('m-body').innerHTML = `
-      <div class="detail-section">
-        <div class="detail-grid">
-          <div><b>Phone:</b> ${l.phone || '-'}</div>
-          <div><b>PAN:</b> ${l.pan || '-'}</div>
-          <div><b>Product:</b> ${l.loanProduct || 'Personal Loan'}</div>
-          <div><b>Amount / Tenure:</b> ₹${Number(l.amount||0).toLocaleString('en-IN')} / ${l.tenure || 12}M</div>
-          <div><b>Bank:</b> ${l.bankName || '-'} (${l.ifsc || '-'})</div>
-          <div><b>Account No:</b> ${l.accountNo || '-'}</div>
+      <div class="flex items-center gap-4">
+        <div class="text-right">
+          <p id="userNameDisplay" class="text-sm font-semibold">Loading...</p>
+          <p id="userRoleDisplay" class="text-xs text-emerald-400">Role</p>
         </div>
+        <button onclick="logoutUser()" class="bg-rose-600 hover:bg-rose-700 text-xs font-semibold px-3 py-2 rounded-lg">Logout</button>
       </div>
-      <div class="detail-section">
-        <div class="detail-grid">
-          <div>
-            <label style="margin-top:0;">Partner RE Routing</label>
-            <select id="m-partner" onchange="db.collection('leads').doc('${id}').update({partnerRE:this.value})">
-              <option value="Unassigned" ${l.partnerRE==='Unassigned'?'selected':''}>Unassigned</option>
-              <option value="Partner NBFC A" ${l.partnerRE==='Partner NBFC A'?'selected':''}>Partner NBFC A</option>
-              <option value="Partner Bank B" ${l.partnerRE==='Partner Bank B'?'selected':''}>Partner Bank B</option>
-            </select>
+    </header>
+
+    <!-- KPI CARDS -->
+    <section class="max-w-7xl mx-auto px-4 pt-5 grid grid-cols-2 md:grid-cols-4 gap-4 no-print">
+      <div class="bg-slate-900 text-white p-4 rounded-xl shadow">
+        <p class="text-xs text-slate-400 uppercase">Total Leads</p>
+        <p id="kpiLeads" class="text-2xl font-bold mt-1">0</p>
+      </div>
+      <div class="bg-slate-900 text-white p-4 rounded-xl shadow">
+        <p class="text-xs text-slate-400 uppercase">Total Volume</p>
+        <p id="kpiVolume" class="text-2xl font-bold mt-1">₹0</p>
+      </div>
+      <div class="bg-slate-900 text-white p-4 rounded-xl shadow">
+        <p class="text-xs text-slate-400 uppercase">Office / Branch</p>
+        <p class="text-xl font-bold mt-1">HEAD OFFICE</p>
+      </div>
+      <div class="bg-slate-900 text-white p-4 rounded-xl shadow">
+        <p class="text-xs text-slate-400 uppercase">Active Team</p>
+        <p id="kpiTeam" class="text-2xl font-bold mt-1">0</p>
+      </div>
+    </section>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="max-w-7xl mx-auto px-4 mt-5 flex flex-wrap gap-2 no-print">
+      <button onclick="switchTab('sales')" class="tab-btn bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium" data-tab="sales">Sales & All Reports</button>
+      <button onclick="switchTab('ops')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="ops">Operations & Credit</button>
+      <button onclick="switchTab('tech')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="tech">Tech & Product</button>
+      <button onclick="switchTab('finance')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="finance">Finance EOD</button>
+      <button onclick="switchTab('hr')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="hr">Admin & HR</button>
+      <button onclick="switchTab('team')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="team">Hierarchy & Team</button>
+    </nav>
+
+    <!-- TAB CONTENTS -->
+    <main class="max-w-7xl mx-auto px-4 py-6">
+
+      <!-- 1. SALES & PIPELINE -->
+      <div id="tab-sales" class="tab-panel space-y-6">
+        <div class="bg-white p-5 rounded-xl shadow border">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-bold">Leads & Pipeline (Sales Sourcing)</h2>
+              <p class="text-xs text-slate-500">Customer sourcing, initial eligibility & document collection</p>
+            </div>
+            <button onclick="openIssueModal('Sales Pipeline')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-3 py-2 rounded-lg">Report Issue to Tech</button>
           </div>
-          <div>
-            <label style="margin-top:0;">Lender / Loan Status</label>
-            <select id="m-status" onchange="db.collection('leads').doc('${id}').update({status:this.value})">
-              <option value="New" ${l.status==='New'?'selected':''}>New</option>
-              <option value="In Review" ${l.status==='In Review'?'selected':''}>In Review</option>
-              <option value="Approved" ${l.status==='Approved'?'selected':''}>Approved</option>
-              <option value="Disbursed" ${l.status==='Disbursed'?'selected':''}>Disbursed</option>
-              <option value="Rejected" ${l.status==='Rejected'?'selected':''}>Rejected</option>
-            </select>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-100 text-slate-600 text-xs uppercase">
+                <tr>
+                  <th class="p-3">Date</th>
+                  <th class="p-3">LSP Ref</th>
+                  <th class="p-3">Customer</th>
+                  <th class="p-3">Phone</th>
+                  <th class="p-3">Amount</th>
+                  <th class="p-3">Partner RE</th>
+                  <th class="p-3">LSP Stage</th>
+                  <th class="p-3">Action</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody" class="divide-y"></tbody>
+            </table>
           </div>
         </div>
       </div>
-      <div class="doc-grid">
-        <div><small>Selfie</small><br/>${l.docSelfie?`<img src="${l.docSelfie}" class="doc-thumb"/>`:'-'}</div>
-        <div><small>PAN</small><br/>${l.docPan?`<img src="${l.docPan}" class="doc-thumb"/>`:'-'}</div>
-        <div><small>Bank</small><br/>${l.docBank?`<img src="${l.docBank}" class="doc-thumb"/>`:'-'}</div>
+
+      <!-- 2. OPERATIONS & CREDIT -->
+      <div id="tab-ops" class="tab-panel hidden space-y-6">
+        <div class="bg-white p-5 rounded-xl shadow border">
+          <h2 class="text-lg font-bold">Operations & Credit (Verification & RE Routing)</h2>
+          <p class="text-xs text-slate-500 mb-4">KYC / DigiLocker check, eligibility verification, aur Partner NBFC/Bank routing</p>
+          <div id="opsQueueList" class="space-y-3 text-sm text-slate-600">
+            <p>Leads pipeline se customer select karke Partner RE assign aur internal LSP stage update karein.</p>
+          </div>
+        </div>
       </div>
-      <div style="margin-top:14px; text-align:right;">
-        <button class="btn btn-gold" onclick="printLeadById('${id}')">🖨 Print / Save PDF</button>
-      </div>`;
-    document.getElementById('lead-modal').classList.remove('hidden');
-  }
 
-  function printLeadById(id) {
-    const l = allLeads.find(x => x.id === id); if (!l) return;
-    const w = window.open("", "_blank");
-    w.document.write(`<html><body><h2>KANHA KREDIT - FILE SUMMARY</h2><p>Ref: ${l.lspRefId || '-'} | Name: ${l.name || '-'} | Phone: ${l.phone || '-'} | Amount: ₹${Number(l.amount||0).toLocaleString('en-IN')} | Status: ${l.status || '-'}</p><script>window.onload=function(){window.print();}<\/script></body></html>`);
-    w.document.close();
-  }
+      <!-- 3. TECH & PRODUCT (ISSUE ESCALATION QUEUE) -->
+      <div id="tab-tech" class="tab-panel hidden space-y-6">
+        <div class="bg-white p-5 rounded-xl shadow border">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-lg font-bold">Tech & Product — Issue Queue</h2>
+              <p class="text-xs text-slate-500">Super Admin / Head dwara upload kiye gaye issues seedha Tech team ko dikhenge</p>
+            </div>
+            <button onclick="openIssueModal('General')" class="bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg">+ Upload New Issue</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-100 text-slate-600 text-xs uppercase">
+                <tr>
+                  <th class="p-3">Date</th>
+                  <th class="p-3">Module</th>
+                  <th class="p-3">Issue Description</th>
+                  <th class="p-3">Reported By</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3">Action</th>
+                </tr>
+              </thead>
+              <tbody id="techTicketsBody" class="divide-y"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
 
-  function closeModal() { activeModalLeadId = null; document.getElementById('lead-modal').classList.add('hidden'); }
-  function exportLeadsCSV() {
-    if (!allLeads.length) return;
-    const rows = allLeads.map(l => `"${l.lspRefId||''}","${l.name||''}","${l.phone||''}","${l.department}","${l.amount||0}","${l.status}"`);
-    const blob = new Blob([["Ref,Name,Phone,Dept,Amount,Status", ...rows].join("\n")], { type: "text/csv" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Kanha_Kredit_Reports.csv"; a.click();
-  }
-</script>
+      <!-- 4. FINANCE EOD (DAILY CASH & BANK BOOK) -->
+      <div id="tab-finance" class="tab-panel hidden space-y-6">
+        <div class="bg-white p-6 rounded-xl shadow border">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4 no-print">
+            <div>
+              <h2 class="text-lg font-bold">Finance & Daily Cash/Bank Book EOD</h2>
+              <p class="text-xs text-slate-500">EOD Window: 6:30 PM – 7:30 PM | Auto API Cost Calculation Included</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="openEodForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg">Open EOD Format</button>
+              <button onclick="window.print()" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-4 py-2 rounded-lg">Print / Save PDF</button>
+            </div>
+          </div>
+
+          <!-- EOD FORMAT CONTAINER -->
+          <div id="eodFormatBox" class="border border-slate-300 rounded-lg p-5 bg-white">
+            <div class="text-center border-b pb-3 mb-4">
+              <h3 class="text-base font-bold uppercase">KANHA YUJALASH PVT. LTD. (KANHA CREDIT)</h3>
+              <p class="text-xs text-slate-600">DAILY CASH & BANK BOOK — Date: <input type="date" id="eodDate" class="border rounded px-2 py-0.5 text-xs" /></p>
+            </div>
+
+            <table class="w-full text-xs border border-slate-300 mb-4">
+              <thead class="bg-slate-800 text-white">
+                <tr>
+                  <th class="p-2 text-left border">Particulars</th>
+                  <th class="p-2 text-right border">Receipts (₹)</th>
+                  <th class="p-2 text-right border">Payments (₹)</th>
+                  <th class="p-2 text-center border">Mode</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="bg-slate-100 font-bold"><td colspan="4" class="p-2 border">1. OPENING BALANCE</td></tr>
+                <tr>
+                  <td class="p-2 border">Cash in Hand</td>
+                  <td class="p-2 border text-right"><input type="number" id="openCash" value="0" oninput="calcEOD()" class="w-24 text-right border rounded px-1" /></td>
+                  <td class="p-2 border text-right">-</td>
+                  <td class="p-2 border text-center">Opening</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border">Online / Bank</td>
+                  <td class="p-2 border text-right"><input type="number" id="openOnline" value="0" oninput="calcEOD()" class="w-24 text-right border rounded px-1" /></td>
+                  <td class="p-2 border text-right">-</td>
+                  <td class="p-2 border text-center">Opening</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border">Cheque in Hand</td>
+                  <td class="p-2 border text-right"><input type="number" id="openCheque" value="0" oninput="calcEOD()" class="w-24 text-right border rounded px-1" /></td>
+                  <td class="p-2 border text-right">-</td>
+                  <td class="p-2 border text-center">Opening</td>
+                </tr>
+                <tr class="font-bold bg-slate-50">
+                  <td class="p-2 border">TOTAL OPENING BALANCE</td>
+                  <td id="totalOpening" class="p-2 border text-right">₹0</td>
+                  <td class="p-2 border text-right">-</td>
+                  <td class="p-2 border text-center">-</td>
+                </tr>
+
+                <tr class="bg-slate-100 font-bold"><td colspan="4" class="p-2 border">2. DAY'S TRANSACTIONS</td></tr>
+                <tr>
+                  <td class="p-2 border">Loan Processing Fee / Payout</td>
+                  <td class="p-2 border text-right"><input type="number" id="txFeeRec" value="0" oninput="calcEOD()" class="w-24 text-right border rounded px-1" /></td>
+                  <td class="p-2 border text-right"><input type="number" id="txFeePay" value="0" oninput="calcEOD()" class="w-24 text-right border rounded px-1" /></td>
+                  <td class="p-2 border text-center">Online</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border">Office Expense</td>
+                  <td class="p-2 border text-right">-</td>
+                  <td class="p-2 border text-right"><input type="number" id="txOfficePay" value="0" oninput="calcEOD()" class="w-24 text-right border rounded px-1" /></td>
+                  <td class="p-2 border text-center">Cash</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border">Stationery & Printing</td>
+                  <td class="p-2 border text-right">-</td>
+                  <td class="p-2 border text-right"><input type="number" id="txStatPay" value="0" oninput="calcEOD()" class="w-24 text-right border rounded px-1" /></td>
+                  <td class="p-2 border text-center">Cash</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border">DSA Commission</td>
+                  <td class="p-2 border text-right">-</td>
+                  <td class="p-2 border text-right"><input type="number" id="txDsaPay" value="0" oninput="calcEOD()" class="w-24 text-right border rounded px-1" /></td>
+                  <td class="p-2 border text-center">Online</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border">API / Verification Cost (Auto: <span id="apiLeadsCount">0</span> leads × ₹<input type="number" id="apiRate" value="15" oninput="calcEOD()" class="w-12 text-center border rounded" />)</td>
+                  <td class="p-2 border text-right">-</td>
+                  <td id="txApiCost" class="p-2 border text-right font-semibold text-rose-600">₹0</td>
+                  <td class="p-2 border text-center">Online</td>
+                </tr>
+
+                <tr class="bg-slate-100 font-bold"><td colspan="4" class="p-2 border">3. CLOSING BALANCE</td></tr>
+                <tr>
+                  <td class="p-2 border">Closing Cash</td>
+                  <td id="closeCash" class="p-2 border text-right font-semibold">₹0</td>
+                  <td class="p-2 border text-right">-</td>
+                  <td class="p-2 border text-center">Closing</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border">Closing Online</td>
+                  <td id="closeOnline" class="p-2 border text-right font-semibold">₹0</td>
+                  <td class="p-2 border text-right">-</td>
+                  <td class="p-2 border text-center">Closing</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border">Closing Cheque</td>
+                  <td id="closeCheque" class="p-2 border text-right font-semibold">₹0</td>
+                  <td class="p-2 border text-right">-</td>
+                  <td class="p-2 border text-center">Closing</td>
+                </tr>
+                <tr class="font-bold bg-emerald-50">
+                  <td class="p-2 border">TOTAL CLOSING BALANCE</td>
+                  <td id="totalClosing" class="p-2 border text-right text-emerald-700">₹0</td>
+                  <td class="p-2 border text-right">-</td>
+                  <td class="p-2 border text-center">-</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="grid grid-cols-3 gap-4 text-center text-xs pt-6">
+              <div><p class="border-t pt-1 font-semibold">Prepared By</p></div>
+              <div><p class="border-t pt-1 font-semibold">Checked By</p></div>
+              <div><p class="border-t pt-1 font-semibold">Authorized Signature</p></div>
+            </div>
+
+            <div class="mt-4 text-right no-print">
+              <button onclick="submitEOD()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-5 py-2 rounded-lg">Submit & Lock EOD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. ADMIN & HR (ONBOARDING + ATTENDANCE) -->
+      <div id="tab-hr" class="tab-panel hidden space-y-6">
+        <div class="bg-white p-5 rounded-xl shadow border">
+          <h2 class="text-lg font-bold">Admin & HR — Employee Onboarding (Pending Super Admin Approval)</h2>
+          <p class="text-xs text-slate-500 mb-4">HR form create karega; UID tabhi activate hoga jab Super Admin Team section se Approve karega.</p>
+          <form id="hrForm" onsubmit="createPendingEmployee(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+            <input type="text" id="empName" placeholder="Full Name" required class="border p-2 rounded-lg" />
+            <input type="email" id="empEmail" placeholder="Email Address" required class="border p-2 rounded-lg" />
+            <input type="text" id="empMobile" placeholder="Mobile Number" required class="border p-2 rounded-lg" />
+            <select id="empDept" class="border p-2 rounded-lg">
+              <option value="Sales">Sales</option>
+              <option value="Operations">Operations</option>
+              <option value="Tech & Product">Tech & Product</option>
+              <option value="Finance">Finance</option>
+              <option value="Admin & HR">Admin & HR</option>
+            </select>
+            <input type="text" id="empDesignation" placeholder="Designation (e.g. Sales Exec)" required class="border p-2 rounded-lg" />
+            <input type="text" id="empReportingUid" placeholder="Reporting To UID (Manager UID)" class="border p-2 rounded-lg" />
+            <button type="submit" class="md:col-span-3 bg-slate-900 text-white font-semibold py-2 rounded-lg">Create Pending Employee</button>
+          </form>
+        </div>
+
+        <!-- DEPARTMENT ATTENDANCE -->
+        <div class="bg-white p-5 rounded-xl shadow border">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <h2 class="text-lg font-bold">Department-Wise Attendance</h2>
+              <select id="attendanceDeptSelect" class="border rounded-lg px-2 py-1 text-xs">
+                <option value="Sales">Sales</option>
+                <option value="Operations">Operations</option>
+                <option value="Tech & Product">Tech & Product</option>
+                <option value="Finance">Finance</option>
+                <option value="Admin & HR">Admin & HR</option>
+              </select>
+            </div>
+            <button onclick="markMyAttendance()" class="bg-emerald-600 text-white text-xs font-semibold px-4 py-2 rounded-lg">Mark Today's Check-In</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+                <tr>
+                  <th class="p-2">Date</th>
+                  <th class="p-2">Employee</th>
+                  <th class="p-2">Department</th>
+                  <th class="p-2">Status</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody" class="divide-y"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. HIERARCHY & TEAM (APPROVE + CHANGE DESIGNATION) -->
+      <div id="tab-team" class="tab-panel hidden space-y-6">
+        <div class="bg-white p-5 rounded-xl shadow border">
+          <h2 class="text-lg font-bold mb-1">Hierarchy & Team Management</h2>
+          <p class="text-xs text-slate-500 mb-4">Super Admin yahan se pending UIDs ko Approve aur Designation change kar sakta hai.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+                <tr>
+                  <th class="p-3">Name</th>
+                  <th class="p-3">Dept & Designation</th>
+                  <th class="p-3">Reporting To</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3">Super Admin Actions</th>
+                </tr>
+              </thead>
+              <tbody id="teamTableBody" class="divide-y"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- LEAD DETAILS MODAL -->
+  <div id="leadModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h3 id="modalLeadTitle" class="text-lg font-bold">Customer Details</h3>
+        <button onclick="closeLeadModal()" class="text-slate-500 hover:text-slate-800 font-bold">✕</button>
+      </div>
+      <div id="modalLeadBody" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm mb-4"></div>
+      <div class="border-t pt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-500">Partner RE Routing (Lender)</label>
+          <select id="modalPartnerRe" class="w-full border p-2 rounded-lg text-sm mt-1">
+            <option value="Unassigned">Unassigned</option>
+            <option value="Ruloans (Ruconnect)">Ruloans (Ruconnect)</option>
+            <option value="IDFC FIRST Bank">IDFC FIRST Bank</option>
+            <option value="Poonawalla Fincorp">Poonawalla Fincorp</option>
+            <option value="Tata Capital">Tata Capital</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500">Internal LSP Ops Stage</label>
+          <select id="modalLspStage" class="w-full border p-2 rounded-lg text-sm mt-1">
+            <option value="New Lead">New Lead</option>
+            <option value="Docs Verified">Docs Verified</option>
+            <option value="Sent to Lender">Sent to Lender</option>
+            <option value="Lender Query">Lender Query</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="saveLeadUpdate()" class="bg-slate-900 text-white text-sm font-semibold px-4 py-2 rounded-lg">Save Routing & Stage</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH ISSUE MODAL -->
+  <div id="issueModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="text-lg font-bold mb-3">Report Issue to Tech Team</h3>
+      <input type="text" id="issueModule" class="w-full border p-2 rounded-lg text-sm mb-3" placeholder="Module Name" />
+      <textarea id="issueDesc" rows="3" class="w-full border p-2 rounded-lg text-sm mb-4" placeholder="Describe the issue..."></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="document.getElementById('issueModal').classList.add('hidden')" class="px-4 py-2 text-sm border rounded-lg">Cancel</button>
+        <button onclick="submitTechIssue()" class="px-4 py-2 text-sm bg-slate-900 text-white rounded-lg font-semibold">Submit Issue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIREBASE & APP LOGIC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, addDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDOuqEgXCUQzINZuVlz-ymI-Qv524dLCEQ",
+      authDomain: "kanhakredit.firebaseapp.com",
+      projectId: "kanhakredit",
+      storageBucket: "kanhakredit.firebasestorage.app",
+      messagingSenderId: "1072843934824",
+      appId: "1:1072843934824:web:56f7bb40c4bad2dcdc3fdd",
+      measurementId: "G-H0GH68M4WN"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let currentLeadId = null;
+    let totalLeadsCount = 0;
+
+    // 1. SINGLE-CLICK LOGIN FIX
+    window.handleGoogleLogin = async () => {
+      const btn = document.getElementById("googleLoginBtn");
+      const status = document.getElementById("loginStatus");
+      btn.disabled = true;
+      document.getElementById("loginBtnText").innerText = "Signing in...";
+      status.innerText = "Google authentication chal raha hai...";
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        status.innerText = "Login failed: " + err.message;
+        btn.disabled = false;
+        document.getElementById("loginBtnText").innerText = "Sign in with Google";
+      }
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        document.getElementById("loginScreen").classList.remove("hidden");
+        document.getElementById("erpApp").classList.add("hidden");
+        return;
+      }
+      currentUser = user;
+      document.getElementById("userNameDisplay").innerText = user.displayName || user.email;
+      document.getElementById("userRoleDisplay").innerText = "Super Admin / Team";
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("erpApp").classList.remove("hidden");
+      loadDashboardData();
+    });
+
+    window.logoutUser = () => signOut(auth);
+
+    window.switchTab = (tabName) => {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.remove("bg-slate-900", "text-white");
+        b.classList.add("bg-white", "text-slate-700");
+      });
+      const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
+      activeBtn.classList.add("bg-slate-900", "text-white");
+      activeBtn.classList.remove("bg-white", "text-slate-700");
+    };
+
+    async function loadDashboardData() {
+      // Load Leads
+      const leadsSnap = await getDocs(collection(db, "leads"));
+      totalLeadsCount = leadsSnap.size;
+      document.getElementById("kpiLeads").innerText = totalLeadsCount;
+      document.getElementById("apiLeadsCount").innerText = totalLeadsCount;
+      calcEOD();
+
+      let totalVol = 0;
+      const tbody = document.getElementById("leadsTableBody");
+      tbody.innerHTML = "";
+      leadsSnap.forEach(d => {
+        const l = d.data();
+        totalVol += Number(l.amount || 0);
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3">${l.date || "-"}</td>
+            <td class="p-3 font-mono text-xs">${l.lspRefId || d.id}</td>
+            <td class="p-3 font-semibold">${l.name || "Customer"}</td>
+            <td class="p-3">${l.phone || "-"}</td>
+            <td class="p-3">₹${Number(l.amount || 0).toLocaleString("en-IN")}</td>
+            <td class="p-3">${l.partnerRe || "Unassigned"}</td>
+            <td class="p-3"><span class="px-2 py-1 rounded bg-sky-100 text-sky-800 text-xs">${l.lspStage || "New Lead"}</span></td>
+            <td class="p-3"><button onclick="openLeadModal('${d.id}')" class="bg-slate-900 text-white text-xs px-3 py-1 rounded">View</button></td>
+          </tr>`;
+      });
+      document.getElementById("kpiVolume").innerText = "₹" + totalVol.toLocaleString("en-IN");
+
+      // Load Team
+      const teamSnap = await getDocs(collection(db, "users_team"));
+      document.getElementById("kpiTeam").innerText = teamSnap.size;
+      const teamBody = document.getElementById("teamTableBody");
+      teamBody.innerHTML = "";
+      teamSnap.forEach(d => {
+        const t = d.data();
+        teamBody.innerHTML += `
+          <tr>
+            <td class="p-3 font-semibold">${t.name || t.email}</td>
+            <td class="p-3">${t.department || "-"} / ${t.designation || "-"}</td>
+            <td class="p-3 font-mono text-xs">${t.reportingToUid || "-"}</td>
+            <td class="p-3"><span class="px-2 py-1 rounded text-xs ${t.status === 'Active' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${t.status || 'Pending'}</span></td>
+            <td class="p-3 flex gap-2">
+              ${t.status !== 'Active' ? `<button onclick="approveTeamMember('${d.id}')" class="bg-emerald-600 text-white text-xs px-2 py-1 rounded">Approve</button>` : ''}
+              <button onclick="changeDesignation('${d.id}')" class="bg-slate-700 text-white text-xs px-2 py-1 rounded">Change Designation</button>
+            </td>
+          </tr>`;
+      });
+
+      // Load Tech Tickets
+      const techSnap = await getDocs(collection(db, "tech_tickets"));
+      const techBody = document.getElementById("techTicketsBody");
+      techBody.innerHTML = "";
+      techSnap.forEach(d => {
+        const tk = d.data();
+        techBody.innerHTML += `
+          <tr>
+            <td class="p-3">${tk.date || "Today"}</td>
+            <td class="p-3 font-semibold">${tk.module}</td>
+            <td class="p-3">${tk.description}</td>
+            <td class="p-3">${tk.reportedBy}</td>
+            <td class="p-3"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded text-xs">${tk.status || "Open"}</span></td>
+            <td class="p-3"><button onclick="resolveTicket('${d.id}')" class="bg-emerald-600 text-white text-xs px-2 py-1 rounded">Mark Resolved</button></td>
+          </tr>`;
+      });
+
+      // Load Attendance Logs
+      const attSnap = await getDocs(collection(db, "attendance_logs"));
+      const attBody = document.getElementById("attendanceTableBody");
+      attBody.innerHTML = "";
+      attSnap.forEach(d => {
+        const a = d.data();
+        attBody.innerHTML += `
+          <tr>
+            <td class="p-2">${a.date || "-"}</td>
+            <td class="p-2">${a.employee || a.user || "-"}</td>
+            <td class="p-2">${a.department || "-"}</td>
+            <td class="p-2"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs">${a.status || "Present"}</span></td>
+          </tr>`;
+      });
+    }
+
+    // LEAD MODAL
+    window.openLeadModal = async (id) => {
+      currentLeadId = id;
+      const snap = await getDoc(doc(db, "leads", id));
+      const l = snap.data();
+      document.getElementById("modalLeadTitle").innerText = `${l.name || "Customer"} (${l.lspRefId || id})`;
+      document.getElementById("modalLeadBody").innerHTML = `
+        <p><strong>Phone:</strong> ${l.phone || "-"}</p>
+        <p><strong>Email:</strong> ${l.email || "-"}</p>
+        <p><strong>PAN:</strong> ${l.pan || "-"}</p>
+        <p><strong>DOB / Age:</strong> ${l.dob || "-"}</p>
+        <p><strong>Address:</strong> ${l.address || "-"}</p>
+        <p><strong>Employment / Income:</strong> ${l.income || "-"}</p>
+        <p><strong>Product & Amount:</strong> ${l.product || "-"} / ₹${l.amount || 0}</p>
+        <p><strong>Bank & A/C:</strong> ${l.bank || "-"} / ${l.accountNo || "-"}</p>
+        <p><strong>Verified Credit Score:</strong> ${l.verifiedCreditScore || "--"}</p>
+        <p><strong>Lender Status (Synced):</strong> ${l.lenderStatus || "Pending Lender"}</p>
+      `;
+      document.getElementById("modalPartnerRe").value = l.partnerRe || "Unassigned";
+      document.getElementById("modalLspStage").value = l.lspStage || "New Lead";
+      document.getElementById("leadModal").classList.remove("hidden");
+    };
+
+    window.closeLeadModal = () => document.getElementById("leadModal").classList.add("hidden");
+
+    window.saveLeadUpdate = async () => {
+      await updateDoc(doc(db, "leads", currentLeadId), {
+        partnerRe: document.getElementById("modalPartnerRe").value,
+        lspStage: document.getElementById("modalLspStage").value
+      });
+      closeLeadModal();
+      loadDashboardData();
+    };
+
+    // TECH ISSUE
+    window.openIssueModal = (mod) => {
+      document.getElementById("issueModule").value = mod;
+      document.getElementById("issueModal").classList.remove("hidden");
+    };
+
+    window.submitTechIssue = async () => {
+      await addDoc(collection(db, "tech_tickets"), {
+        module: document.getElementById("issueModule").value,
+        description: document.getElementById("issueDesc").value,
+        reportedBy: currentUser.email,
+        status: "Open",
+        date: new Date().toLocaleDateString("en-IN"),
+        createdAt: serverTimestamp()
+      });
+      document.getElementById("issueModal").classList.add("hidden");
+      document.getElementById("issueDesc").value = "";
+      loadDashboardData();
+    };
+
+    window.resolveTicket = async (id) => {
+      await updateDoc(doc(db, "tech_tickets", id), { status: "Resolved" });
+      loadDashboardData();
+    };
+
+    // FINANCE EOD AUTO-CALCULATION
+    window.openEodForm = () => {
+      document.getElementById("eodDate").valueAsDate = new Date();
+      calcEOD();
+    };
+
+    window.calcEOD = () => {
+      const oCash = Number(document.getElementById("openCash").value || 0);
+      const oOnline = Number(document.getElementById("openOnline").value || 0);
+      const oCheque = Number(document.getElementById("openCheque").value || 0);
+      const totalOpen = oCash + oOnline + oCheque;
+      document.getElementById("totalOpening").innerText = "₹" + totalOpen.toLocaleString("en-IN");
+
+      const feeRec = Number(document.getElementById("txFeeRec").value || 0);
+      const feePay = Number(document.getElementById("txFeePay").value || 0);
+      const officePay = Number(document.getElementById("txOfficePay").value || 0);
+      const statPay = Number(document.getElementById("txStatPay").value || 0);
+      const dsaPay = Number(document.getElementById("txDsaPay").value || 0);
+      const apiRate = Number(document.getElementById("apiRate").value || 0);
+      const apiCost = totalLeadsCount * apiRate;
+      document.getElementById("txApiCost").innerText = "₹" + apiCost.toLocaleString("en-IN");
+
+      const cCash = oCash - officePay - statPay;
+      const cOnline = oOnline + feeRec - feePay - dsaPay - apiCost;
+      const cCheque = oCheque;
+      document.getElementById("closeCash").innerText = "₹" + cCash.toLocaleString("en-IN");
+      document.getElementById("closeOnline").innerText = "₹" + cOnline.toLocaleString("en-IN");
+      document.getElementById("closeCheque").innerText = "₹" + cCheque.toLocaleString("en-IN");
+      document.getElementById("totalClosing").innerText = "₹" + (cCash + cOnline + cCheque).toLocaleString("en-IN");
+    };
+
+    window.submitEOD = async () => {
+      await addDoc(collection(db, "finance_eod"), {
+        date: document.getElementById("eodDate").value,
+        totalOpening: document.getElementById("totalOpening").innerText,
+        apiCost: document.getElementById("txApiCost").innerText,
+        totalClosing: document.getElementById("totalClosing").innerText,
+        submittedBy: currentUser.email,
+        createdAt: serverTimestamp()
+      });
+      alert("Finance EOD Submitted & Locked!");
+    };
+
+    // HR & TEAM APPROVAL
+    window.createPendingEmployee = async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "users_team"), {
+        name: document.getElementById("empName").value,
+        email: document.getElementById("empEmail").value,
+        mobile: document.getElementById("empMobile").value,
+        department: document.getElementById("empDept").value,
+        designation: document.getElementById("empDesignation").value,
+        reportingToUid: document.getElementById("empReportingUid").value,
+        status: "Pending",
+        createdAt: serverTimestamp()
+      });
+      alert("Employee created as Pending! Super Admin approval required.");
+      e.target.reset();
+      loadDashboardData();
+    };
+
+    window.approveTeamMember = async (id) => {
+      await updateDoc(doc(db, "users_team", id), { status: "Active" });
+      loadDashboardData();
+    };
+
+    window.changeDesignation = async (id) => {
+      const newDes = prompt("Naya Designation likhein:");
+      if (newDes) {
+        await updateDoc(doc(db, "users_team", id), { designation: newDes });
+        loadDashboardData();
+      }
+    };
+
+    window.markMyAttendance = async () => {
+      const dept = document.getElementById("attendanceDeptSelect").value;
+      await addDoc(collection(db, "attendance_logs"), {
+        employee: currentUser.email,
+        department: dept,
+        date: new Date().toLocaleDateString("en-IN"),
+        status: "Present",
+        createdAt: serverTimestamp()
+      });
+      alert("Attendance marked!");
+      loadDashboardData();
+    };
+  </script>
 </body>
 </html>
