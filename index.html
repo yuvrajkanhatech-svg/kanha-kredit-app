@@ -385,7 +385,8 @@
   </div>
 
   <div class="content">
-    <div id="login-view" class="panel hidden">
+    <!-- DEFAULT ACTIVE LOGIN SCREEN -->
+    <div id="login-view" class="panel">
       <div class="hero-card" style="margin-bottom:14px;">
         <span class="hero-badge">KANHA YUJALASH PVT. LTD.</span>
         <div class="hero-amount" style="font-size:24px;" data-i18n="login_hero">Get Loans up to ₹5,00,000</div>
@@ -408,7 +409,7 @@
 
       <div id="google-login-wrap">
         <div class="divider" data-i18n="or_continue">OR CONTINUE WITH</div>
-        <button class="btn-google" onclick="loginWithGoogle()">
+        <button class="btn-google" id="google-signin-btn" onclick="loginWithGoogle()">
           <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="19" height="19" alt="G" />
           <span data-i18n="btn_google">Continue with Google</span>
         </button>
@@ -475,7 +476,6 @@
       </div>
     </div>
 
-    <!-- LOAN OVERVIEW -->
     <div id="overview-tab-view" class="hidden">
       <div class="panel">
         <h3 style="margin:0 0 12px;" data-i18n="ov_title">Loan Overview</h3>
@@ -495,7 +495,6 @@
       <button class="btn-secondary" onclick="goHome()" data-i18n="btn_back_home">← Back to Home</button>
     </div>
 
-    <!-- REFER & EARN -->
     <div id="referral-tab-view" class="hidden">
       <div class="panel" style="text-align:center;">
         <div class="icon-sq sq-purple" style="margin:0 auto 10px;">🎁</div>
@@ -510,7 +509,6 @@
       </div>
     </div>
 
-    <!-- HELP & FAQS -->
     <div id="help-tab-view" class="hidden">
       <div class="panel">
         <h3 style="margin:0 0 6px;" data-i18n="help_title">Help &amp; Support — Frequently Asked Questions</h3>
@@ -520,7 +518,6 @@
       </div>
     </div>
 
-    <!-- ABOUT -->
     <div id="about-tab-view" class="hidden">
       <div class="panel">
         <h3 style="margin:0 0 10px;" data-i18n="about_title">About Kanha Kredit</h3>
@@ -533,7 +530,6 @@
       </div>
     </div>
 
-    <!-- LOANS TAB -->
     <div id="loans-tab-view" class="hidden">
       <div class="panel">
         <h3 style="margin:0 0 10px;" data-i18n="avail_loans_title">Available Loan Products</h3>
@@ -550,7 +546,6 @@
       </div>
     </div>
 
-    <!-- CREDIT SCORE TAB -->
     <div id="credit-tab-view" class="hidden">
       <div class="panel" style="text-align:center;">
         <div style="font-size:12px; font-weight:700; color:var(--muted);" data-i18n="credit_score_lbl">Credit Score</div>
@@ -560,7 +555,6 @@
       </div>
     </div>
 
-    <!-- PROFILE TAB -->
     <div id="profile-tab-view" class="hidden">
       <div class="panel">
         <h3 style="margin:0 0 10px;" data-i18n="prof_title">My Profile</h3>
@@ -575,7 +569,6 @@
       </div>
     </div>
 
-    <!-- LOAN WIZARD -->
     <div id="wizard-view" class="panel hidden">
       <div class="progress-wrap">
         <div class="step-dot" id="dot-2">1</div>
@@ -715,112 +708,50 @@
 
   const I18N = {
     en: {
-      brand_tag: "INSTANT CREDIT",
-      verified_pill: "● Secure",
-      dr_loan: "💼 Personal Loan",
-      dr_ref: "🎁 Refer & Earn",
-      new_tag: "NEW",
-      dr_ov: "📄 Loan Overview & EMI",
-      dr_help: "❓ Help & Support / FAQs",
-      dr_about: "ℹ️ About Kanha Kredit",
-      dr_lang: "🌐 Language (EN / HI)",
-      dr_logout: "🚪 Logout",
-      login_hero: "Get Loans up to ₹5,00,000",
-      login_sub: "100% Paperless • Simple EMI • Direct Bank Transfer",
-      lbl_mobile_10: "Mobile Number (10 Digits)",
-      btn_send_otp: "Send Mobile OTP",
-      lbl_enter_otp: "Enter 6-Digit OTP",
-      btn_verify_otp: "Verify OTP & Continue →",
-      or_continue: "OR CONTINUE WITH",
-      btn_google: "Continue with Google",
-      hero_badge: "ELIGIBLE LOAN LIMIT",
-      hero_sub: "Fast Processing • Zero Hidden Charges • Easy EMI",
-      credit_score_lbl: "Credit Score",
-      not_checked: "Not checked",
-      btn_withdraw: "Withdraw to Bank →",
-      btn_overview_short: "Loan Overview",
-      choose_amt: "Choose Your Loan Amount",
-      tenure_hint: "12 Months • 18% p.a.",
-      sec_loans_title: "Loans & Credit",
-      prod_pl: "Instant Personal Loan",
-      prod_bl: "Business Booster Loan",
-      up_to_5l: "Up to ₹5,00,000",
-      refer_earn: "Refer & Earn",
-      refer_sub: "Invite friends & earn",
-      promo_overview: "📄 View Loan Overview & EMI Details",
-      ov_title: "Loan Overview",
-      ov_taken: "Loan Taken",
-      ov_emi_lbl: "Monthly EMI",
-      ov_id_lbl: "Loan ID",
-      ov_date_lbl: "EMI Date",
-      ov_ad_lbl: "Auto Debit",
-      ov_st_lbl: "Status",
-      btn_view_emi: "📋 View Application & EMI Tracker",
-      btn_dl_stmt: "📥 Download Loan Statement",
-      btn_pay_upi: "💳 Pay EMI via UPI (GPay / PhonePe)",
-      btn_back_home: "← Back to Home",
-      ref_title: "Refer & Earn Rewards",
+      brand_tag: "INSTANT CREDIT", verified_pill: "● Secure",
+      dr_loan: "💼 Personal Loan", dr_ref: "🎁 Refer & Earn", new_tag: "NEW",
+      dr_ov: "📄 Loan Overview & EMI", dr_help: "❓ Help & Support / FAQs", dr_about: "ℹ️ About Kanha Kredit",
+      dr_lang: "🌐 Language (EN / HI)", dr_logout: "🚪 Logout",
+      login_hero: "Get Loans up to ₹5,00,000", login_sub: "100% Paperless • Simple EMI • Direct Bank Transfer",
+      lbl_mobile_10: "Mobile Number (10 Digits)", btn_send_otp: "Send Mobile OTP",
+      lbl_enter_otp: "Enter 6-Digit OTP", btn_verify_otp: "Verify OTP & Continue →",
+      or_continue: "OR CONTINUE WITH", btn_google: "Continue with Google",
+      hero_badge: "ELIGIBLE LOAN LIMIT", hero_sub: "Fast Processing • Zero Hidden Charges • Easy EMI",
+      credit_score_lbl: "Credit Score", not_checked: "Not checked",
+      btn_withdraw: "Withdraw to Bank →", btn_overview_short: "Loan Overview",
+      choose_amt: "Choose Your Loan Amount", tenure_hint: "12 Months • 18% p.a.",
+      sec_loans_title: "Loans & Credit", prod_pl: "Instant Personal Loan", prod_bl: "Business Booster Loan",
+      up_to_5l: "Up to ₹5,00,000", refer_earn: "Refer & Earn", refer_sub: "Invite friends & earn",
+      promo_overview: "📄 View Loan Overview & EMI Details", ov_title: "Loan Overview",
+      ov_taken: "Loan Taken", ov_emi_lbl: "Monthly EMI", ov_id_lbl: "Loan ID", ov_date_lbl: "EMI Date",
+      ov_ad_lbl: "Auto Debit", ov_st_lbl: "Status", btn_view_emi: "📋 View Application & EMI Tracker",
+      btn_dl_stmt: "📥 Download Loan Statement", btn_pay_upi: "💳 Pay EMI via UPI (GPay / PhonePe)",
+      btn_back_home: "← Back to Home", ref_title: "Refer & Earn Rewards",
       ref_desc: "Share your referral code with friends and earn rewards on successful loan disbursals.",
-      your_ref_code: "YOUR REFERRAL CODE",
-      btn_share_ref: "Share on WhatsApp / Copy Link",
+      your_ref_code: "YOUR REFERRAL CODE", btn_share_ref: "Share on WhatsApp / Copy Link",
       help_title: "Help & Support — Frequently Asked Questions",
       help_sub: "Everything you need to know about loans, EMI, UPI, KYC, and statements.",
       about_title: "About Kanha Kredit",
       about_body: "<b>Company:</b> Kanha Yujalash Pvt. Ltd.<br/><b>Udyam Registration:</b> UDYAM-CG-15-0041488<br/><b>Privacy Policy &amp; Terms:</b> All loan applications are processed in accordance with applicable digital lending norms and customer consent.",
-      avail_loans_title: "Available Loan Products",
-      btn_apply_now: "Apply for Loan →",
-      prof_title: "My Profile",
-      lbl_name_short: "Name:",
-      lbl_contact: "Contact:",
-      lbl_score_short: "Credit Score:",
-      lbl_ref_short: "Referral Code:",
-      logout_plain: "Logout",
-      lbl_fullname: "Full Name (As per PAN)",
-      lbl_mobile_unique: "Mobile Number (10 Digits — Unique)",
-      lbl_dob: "Date of Birth",
-      lbl_gender: "Gender",
-      lbl_pan: "PAN Number",
-      lbl_pin: "Pin Code",
-      lbl_emp: "Employment Type",
-      lbl_income: "Monthly Income (₹)",
-      lbl_ref_opt: "Referral Code (Optional)",
+      avail_loans_title: "Available Loan Products", btn_apply_now: "Apply for Loan →",
+      prof_title: "My Profile", lbl_name_short: "Name:", lbl_contact: "Contact:",
+      lbl_score_short: "Credit Score:", lbl_ref_short: "Referral Code:", logout_plain: "Logout",
+      lbl_fullname: "Full Name (As per PAN)", lbl_mobile_unique: "Mobile Number (10 Digits — Unique)",
+      lbl_dob: "Date of Birth", lbl_gender: "Gender", lbl_pan: "PAN Number", lbl_pin: "Pin Code",
+      lbl_emp: "Employment Type", lbl_income: "Monthly Income (₹)", lbl_ref_opt: "Referral Code (Optional)",
       consent_txt: "I agree to Kanha Kredit's Privacy Policy, Key Fact Statement, and Terms & Conditions.",
-      btn_check_offer: "Check Loan Offer →",
-      offer_up_to: "ELIGIBLE OFFER UP TO",
-      lbl_loan_amt: "Loan Amount",
-      lbl_tenure: "Tenure (Months)",
-      loan_summary: "Loan Summary",
-      lbl_roi: "Interest Rate (p.a.)",
-      val_roi: "18% Reducing",
-      lbl_pf: "Processing Fee (2% + GST)",
-      lbl_net: "Net Bank Transfer",
-      btn_proc_kyc: "Proceed to KYC →",
-      btn_edit_det: "← Edit Details",
-      kyc_title: "KYC & Documents",
-      lbl_aadhaar4: "Aadhaar Last 4 Digits",
-      lbl_addr: "Current Address",
-      lbl_city: "City",
-      lbl_state: "State",
-      doc_selfie: "1. Live Selfie Photo",
-      doc_pan: "2. PAN Card Photo",
-      btn_save_kyc: "Save KYC & Add Bank →",
-      btn_back: "← Back",
-      bank_title: "Bank Account Details",
-      lbl_acc_name: "Account Holder Name",
-      lbl_acc_no: "Bank Account Number",
-      lbl_ifsc: "IFSC Code",
-      lbl_bank: "Bank Name",
-      doc_bank: "3. Bank Passbook / Cheque",
-      btn_submit_app: "Submit Application ✓",
-      tracker_title: "Loan Tracker",
-      st_1: "1. Application Submitted",
-      st_2: "2. Under Verification",
-      st_3: "3. Loan Approved",
-      st_4: "4. Amount Disbursed",
-      nl_home: "Home",
-      nl_loans: "Loans",
-      nl_credit: "Credit Score",
-      nl_profile: "Profile",
+      btn_check_offer: "Check Loan Offer →", offer_up_to: "ELIGIBLE OFFER UP TO",
+      lbl_loan_amt: "Loan Amount", lbl_tenure: "Tenure (Months)", loan_summary: "Loan Summary",
+      lbl_roi: "Interest Rate (p.a.)", val_roi: "18% Reducing", lbl_pf: "Processing Fee (2% + GST)",
+      lbl_net: "Net Bank Transfer", btn_proc_kyc: "Proceed to KYC →", btn_edit_det: "← Edit Details",
+      kyc_title: "KYC & Documents", lbl_aadhaar4: "Aadhaar Last 4 Digits", lbl_addr: "Current Address",
+      lbl_city: "City", lbl_state: "State", doc_selfie: "1. Live Selfie Photo", doc_pan: "2. PAN Card Photo",
+      btn_save_kyc: "Save KYC & Add Bank →", btn_back: "← Back", bank_title: "Bank Account Details",
+      lbl_acc_name: "Account Holder Name", lbl_acc_no: "Bank Account Number", lbl_ifsc: "IFSC Code",
+      lbl_bank: "Bank Name", doc_bank: "3. Bank Passbook / Cheque", btn_submit_app: "Submit Application ✓",
+      tracker_title: "Loan Tracker", st_1: "1. Application Submitted", st_2: "2. Under Verification",
+      st_3: "3. Loan Approved", st_4: "4. Amount Disbursed",
+      nl_home: "Home", nl_loans: "Loans", nl_credit: "Credit Score", nl_profile: "Profile",
       faqs: [
         ["1. What loan products are available on Kanha Kredit?", "Instant Personal Loan and Business Booster Loan up to ₹5,00,000 are available for eligible applicants."],
         ["2. How long does loan verification take?", "Once your application, KYC details, and bank details are submitted, our verification team reviews them and updates your Loan Tracker."],
@@ -835,112 +766,50 @@
       ]
     },
     hi: {
-      brand_tag: "तुरंत क्रेडिट",
-      verified_pill: "● सुरक्षित",
-      dr_loan: "💼 पर्सनल लोन",
-      dr_ref: "🎁 रेफर और कमाएं",
-      new_tag: "नया",
-      dr_ov: "📄 लोन ओवरव्यू और EMI",
-      dr_help: "❓ सहायता और FAQs",
-      dr_about: "ℹ️ कान्हा क्रेडिट के बारे में",
-      dr_lang: "🌐 भाषा (EN / HI)",
-      dr_logout: "🚪 लॉगआउट",
-      login_hero: "₹5,00,000 तक का लोन पाएं",
-      login_sub: "100% पेपरलेस • आसान EMI • सीधा बैंक ट्रांसफर",
-      lbl_mobile_10: "मोबाइल नंबर (10 अंक)",
-      btn_send_otp: "मोबाइल OTP भेजें",
-      lbl_enter_otp: "6 अंकों का OTP दर्ज करें",
-      btn_verify_otp: "OTP सत्यापित करें और आगे बढ़ें →",
-      or_continue: "या इससे जारी रखें",
-      btn_google: "Google से जारी रखें",
-      hero_badge: "पात्र लोन सीमा",
-      hero_sub: "तेज़ प्रोसेसिंग • कोई छुपा शुल्क नहीं • आसान EMI",
-      credit_score_lbl: "क्रेडिट स्कोर",
-      not_checked: "जांचा नहीं गया",
-      btn_withdraw: "बैंक में निकालें →",
-      btn_overview_short: "लोन ओवरव्यू",
-      choose_amt: "अपनी लोन राशि चुनें",
-      tenure_hint: "12 महीने • 18% वार्षिक",
-      sec_loans_title: "लोन और क्रेडिट",
-      prod_pl: "इंस्टेंट पर्सनल लोन",
-      prod_bl: "बिजनेस बूस्टर लोन",
-      up_to_5l: "₹5,00,000 तक",
-      refer_earn: "रेफर और कमाएं",
-      refer_sub: "दोस्तों को बुलाएं और कमाएं",
-      promo_overview: "📄 लोन ओवरव्यू और EMI विवरण देखें",
-      ov_title: "लोन ओवरव्यू",
-      ov_taken: "लिया गया लोन",
-      ov_emi_lbl: "मासिक EMI",
-      ov_id_lbl: "लोन ID",
-      ov_date_lbl: "EMI तिथि",
-      ov_ad_lbl: "ऑटो डेबिट",
-      ov_st_lbl: "स्थिति",
-      btn_view_emi: "📋 एप्लिकेशन और EMI ट्रैकर देखें",
-      btn_dl_stmt: "📥 लोन स्टेटमेंट डाउनलोड करें",
-      btn_pay_upi: "💳 UPI से EMI भुगतान करें (GPay / PhonePe)",
-      btn_back_home: "← होम पर जाएं",
-      ref_title: "रेफर और रिवॉर्ड पाएं",
+      brand_tag: "तुरंत क्रेडिट", verified_pill: "● सुरक्षित",
+      dr_loan: "💼 पर्सनल लोन", dr_ref: "🎁 रेफर और कमाएं", new_tag: "नया",
+      dr_ov: "📄 लोन ओवरव्यू और EMI", dr_help: "❓ सहायता और FAQs", dr_about: "ℹ️ कान्हा क्रेडिट के बारे में",
+      dr_lang: "🌐 भाषा (EN / HI)", dr_logout: "🚪 लॉगआउट",
+      login_hero: "₹5,00,000 तक का लोन पाएं", login_sub: "100% पेपरलेस • आसान EMI • सीधा बैंक ट्रांसफर",
+      lbl_mobile_10: "मोबाइल नंबर (10 अंक)", btn_send_otp: "मोबाइल OTP भेजें",
+      lbl_enter_otp: "6 अंकों का OTP दर्ज करें", btn_verify_otp: "OTP सत्यापित करें और आगे बढ़ें →",
+      or_continue: "या इससे जारी रखें", btn_google: "Google से जारी रखें",
+      hero_badge: "पात्र लोन सीमा", hero_sub: "तेज़ प्रोसेसिंग • कोई छुपा शुल्क नहीं • आसान EMI",
+      credit_score_lbl: "क्रेडिट स्कोर", not_checked: "जांचा नहीं गया",
+      btn_withdraw: "बैंक में निकालें →", btn_overview_short: "लोन ओवरव्यू",
+      choose_amt: "अपनी लोन राशि चुनें", tenure_hint: "12 महीने • 18% वार्षिक",
+      sec_loans_title: "लोन और क्रेडिट", prod_pl: "इंस्टेंट पर्सनल लोन", prod_bl: "बिजनेस बूस्टर लोन",
+      up_to_5l: "₹5,00,000 तक", refer_earn: "रेफर और कमाएं", refer_sub: "दोस्तों को बुलाएं और कमाएं",
+      promo_overview: "📄 लोन ओवरव्यू और EMI विवरण देखें", ov_title: "लोन ओवरव्यू",
+      ov_taken: "लिया गया लोन", ov_emi_lbl: "मासिक EMI", ov_id_lbl: "लोन ID", ov_date_lbl: "EMI तिथि",
+      ov_ad_lbl: "ऑटो डेबिट", ov_st_lbl: "स्थिति", btn_view_emi: "📋 एप्लिकेशन और EMI ट्रैकर देखें",
+      btn_dl_stmt: "📥 लोन स्टेटमेंट डाउनलोड करें", btn_pay_upi: "💳 UPI से EMI भुगतान करें (GPay / PhonePe)",
+      btn_back_home: "← होम पर जाएं", ref_title: "रेफर और रिवॉर्ड पाएं",
       ref_desc: "अपना रेफरल कोड दोस्तों के साथ साझा करें और सफल लोन पर रिवॉर्ड पाएं।",
-      your_ref_code: "आपका रेफरल कोड",
-      btn_share_ref: "WhatsApp पर साझा करें / लिंक कॉपी करें",
+      your_ref_code: "आपका रेफरल कोड", btn_share_ref: "WhatsApp पर साझा करें / लिंक कॉपी करें",
       help_title: "सहायता और समर्थन — अक्सर पूछे जाने वाले प्रश्न",
       help_sub: "लोन, EMI, UPI, KYC और स्टेटमेंट से जुड़ी सभी जानकारी।",
       about_title: "कान्हा क्रेडिट के बारे में",
       about_body: "<b>कंपनी:</b> कान्हा युजलाश प्रा. लि.<br/><b>उद्यम पंजीकरण:</b> UDYAM-CG-15-0041488<br/><b>गोपनीयता नीति और नियम:</b> सभी लोन आवेदन लागू डिजिटल लेंडिंग नियमों और ग्राहक सहमति के अनुसार प्रोसेस किए जाते हैं।",
-      avail_loans_title: "उपलब्ध लोन उत्पाद",
-      btn_apply_now: "लोन के लिए आवेदन करें →",
-      prof_title: "मेरी प्रोफ़ाइल",
-      lbl_name_short: "नाम:",
-      lbl_contact: "संपर्क:",
-      lbl_score_short: "क्रेडिट स्कोर:",
-      lbl_ref_short: "रेफरल कोड:",
-      logout_plain: "लॉगआउट",
-      lbl_fullname: "पूरा नाम (PAN के अनुसार)",
-      lbl_mobile_unique: "मोबाइल नंबर (10 अंक — अद्वितीय)",
-      lbl_dob: "जन्म तिथि",
-      lbl_gender: "लिंग",
-      lbl_pan: "PAN नंबर",
-      lbl_pin: "पिन कोड",
-      lbl_emp: "रोज़गार प्रकार",
-      lbl_income: "मासिक आय (₹)",
-      lbl_ref_opt: "रेफरल कोड (वैकल्पिक)",
+      avail_loans_title: "उपलब्ध लोन उत्पाद", btn_apply_now: "लोन के लिए आवेदन करें →",
+      prof_title: "मेरी प्रोफ़ाइल", lbl_name_short: "नाम:", lbl_contact: "संपर्क:",
+      lbl_score_short: "क्रेडिट स्कोर:", lbl_ref_short: "रेफरल कोड:", logout_plain: "लॉगआउट",
+      lbl_fullname: "पूरा नाम (PAN के अनुसार)", lbl_mobile_unique: "मोबाइल नंबर (10 अंक — अद्वितीय)",
+      lbl_dob: "जन्म तिथि", lbl_gender: "लिंग", lbl_pan: "PAN नंबर", lbl_pin: "पिन कोड",
+      lbl_emp: "रोज़गार प्रकार", lbl_income: "मासिक आय (₹)", lbl_ref_opt: "रेफरल कोड (वैकल्पिक)",
       consent_txt: "मैं कान्हा क्रेडिट की गोपनीयता नीति, मुख्य तथ्य विवरण (KFS) और नियमों व शर्तों से सहमत हूं।",
-      btn_check_offer: "लोन ऑफर जांचें →",
-      offer_up_to: "पात्र ऑफर सीमा",
-      lbl_loan_amt: "लोन राशि",
-      lbl_tenure: "अवधि (महीने)",
-      loan_summary: "लोन सारांश",
-      lbl_roi: "ब्याज दर (वार्षिक)",
-      val_roi: "18% घटती दर",
-      lbl_pf: "प्रोसेसिंग शुल्क (2% + GST)",
-      lbl_net: "शुद्ध बैंक ट्रांसफर",
-      btn_proc_kyc: "KYC के लिए आगे बढ़ें →",
-      btn_edit_det: "← विवरण बदलें",
-      kyc_title: "KYC और दस्तावेज़",
-      lbl_aadhaar4: "आधार के अंतिम 4 अंक",
-      lbl_addr: "वर्तमान पता",
-      lbl_city: "शहर",
-      lbl_state: "राज्य",
-      doc_selfie: "1. लाइव सेल्फी फ़ोटो",
-      doc_pan: "2. PAN कार्ड फ़ोटो",
-      btn_save_kyc: "KYC सहेजें और बैंक जोड़ें →",
-      btn_back: "← वापस",
-      bank_title: "बैंक खाता विवरण",
-      lbl_acc_name: "खाताधारक का नाम",
-      lbl_acc_no: "बैंक खाता संख्या",
-      lbl_ifsc: "IFSC कोड",
-      lbl_bank: "बैंक का नाम",
-      doc_bank: "3. बैंक पासबुक / चेक",
-      btn_submit_app: "आवेदन जमा करें ✓",
-      tracker_title: "लोन ट्रैकर",
-      st_1: "1. आवेदन जमा किया गया",
-      st_2: "2. सत्यापन प्रक्रिया में",
-      st_3: "3. लोन स्वीकृत",
-      st_4: "4. राशि वितरित",
-      nl_home: "होम",
-      nl_loans: "लोन",
-      nl_credit: "क्रेडिट स्कोर",
-      nl_profile: "प्रोफ़ाइल",
+      btn_check_offer: "लोन ऑफर जांचें →", offer_up_to: "पात्र ऑफर सीमा",
+      lbl_loan_amt: "लोन राशि", lbl_tenure: "अवधि (महीने)", loan_summary: "लोन सारांश",
+      lbl_roi: "ब्याज दर (वार्षिक)", val_roi: "18% घटती दर", lbl_pf: "प्रोसेसिंग शुल्क (2% + GST)",
+      lbl_net: "शुद्ध बैंक ट्रांसफर", btn_proc_kyc: "KYC के लिए आगे बढ़ें →", btn_edit_det: "← विवरण बदलें",
+      kyc_title: "KYC और दस्तावेज़", lbl_aadhaar4: "आधार के अंतिम 4 अंक", lbl_addr: "वर्तमान पता",
+      lbl_city: "शहर", lbl_state: "राज्य", doc_selfie: "1. लाइव सेल्फी फ़ोटो", doc_pan: "2. PAN कार्ड फ़ोटो",
+      btn_save_kyc: "KYC सहेजें और बैंक जोड़ें →", btn_back: "← वापस", bank_title: "बैंक खाता विवरण",
+      lbl_acc_name: "खाताधारक का नाम", lbl_acc_no: "बैंक खाता संख्या", lbl_ifsc: "IFSC कोड",
+      lbl_bank: "बैंक का नाम", doc_bank: "3. बैंक पासबुक / चेक", btn_submit_app: "आवेदन जमा करें ✓",
+      tracker_title: "लोन ट्रैकर", st_1: "1. आवेदन जमा किया गया", st_2: "2. सत्यापन प्रक्रिया में",
+      st_3: "3. लोन स्वीकृत", st_4: "4. राशि वितरित",
+      nl_home: "होम", nl_loans: "लोन", nl_credit: "क्रेडिट स्कोर", nl_profile: "प्रोफ़ाइल",
       faqs: [
         ["1. कान्हा क्रेडिट पर कौन से लोन उपलब्ध हैं?", "पात्र आवेदकों के लिए ₹5,00,000 तक का इंस्टेंट पर्सनल लोन और बिजनेस बूस्टर लोन उपलब्ध है।"],
         ["2. लोन सत्यापन में कितना समय लगता है?", "आवेदन, KYC और बैंक विवरण जमा होने के बाद हमारी टीम जांच करती है और लोन ट्रैकर में स्थिति अपडेट करती है।"],
@@ -1022,10 +891,11 @@
   function applyAuthRoute(user) {
     const nav = document.getElementById('bottom-nav');
     const menuBtn = document.getElementById('menu-btn');
+    const googleWrap = document.getElementById('google-login-wrap');
     if (!user) {
       nav.classList.add('hidden');
       menuBtn.classList.add('hidden');
-      document.getElementById('google-login-wrap').classList.remove('hidden');
+      googleWrap.classList.remove('hidden');
       document.getElementById('greeting-title').innerText = currentLang === "hi" ? "स्वागत है! 👋" : "Welcome! 👋";
       setCreditScoreDisplay(null);
       resetOverviewDisplay();
@@ -1037,14 +907,15 @@
     if (!phoneLinked) {
       nav.classList.add('hidden');
       menuBtn.classList.add('hidden');
+      googleWrap.classList.add('hidden');
       showLogin();
-      document.getElementById('google-login-wrap').classList.add('hidden');
       showMsg(currentLang === "hi"
         ? "Google लॉगिन पूरा हुआ। आगे बढ़ने के लिए अपना 10 अंकों का मोबाइल नंबर OTP से सत्यापित करें।"
         : "Google sign-in complete. Please verify your 10-digit mobile number with OTP.");
       return;
     }
 
+    googleWrap.classList.remove('hidden');
     nav.classList.remove('hidden');
     menuBtn.classList.remove('hidden');
     const name = user.displayName || "Customer";
