@@ -40,6 +40,7 @@
     .stat-card span { font-size: 11px; text-transform: uppercase; color: #cbd5e1; font-weight: 600; }
     .stat-card h3 { margin: 8px 0 0; font-size: 22px; color: var(--gold); }
     .att-bar { background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--navy); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .auto-strip { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 10px 14px; margin-top: 10px; font-size: 12px; color: #14532d; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-weight: 700; }
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn { padding: 9px 14px; background: #dce3ee; border: 1px solid #cbd5e1; border-radius: 9px; cursor: pointer; font-weight: 700; font-size: 12.5px; color: #334155; }
     .tab-btn.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
@@ -63,13 +64,13 @@
     .legend { font-size: 11.5px; line-height: 1.6; }
     .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
     .modal-overlay { position: fixed; inset: 0; background: rgba(7,19,36,0.72); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
-    .modal-box { background: #fff; width: 100%; max-width: 650px; border-radius: 14px; overflow: hidden; max-height: 90vh; overflow-y: auto; }
+    .modal-box { background: #fff; width: 100%; max-width: 680px; border-radius: 14px; overflow: hidden; max-height: 90vh; overflow-y: auto; }
     .modal-header { background: var(--navy); color: var(--gold); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
     .modal-body { padding: 18px 20px; font-size: 13px; }
     .detail-section { margin-bottom: 14px; border: 1px solid #e2e8f0; border-radius: 9px; padding: 12px; background: #f8fafc; }
     .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
-    .doc-thumb { width: 100%; height: 85px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 1px solid #cbd5e1; margin-top: 4px; }
+    .doc-thumb { width: 100%; height: 90px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 1px solid #cbd5e1; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -100,7 +101,6 @@
 </div>
 
 <div id="dashboard-view" class="container hidden">
-  <!-- ATTENDANCE BAR (HIDDEN FOR SUPER ADMIN) -->
   <div id="attendance-bar" class="att-bar hidden">
     <div>
       <b>Today's Attendance (<span id="att-date-lbl">--</span>):</b>
@@ -167,7 +167,6 @@
       </div>
     </div>
 
-    <!-- SALES DAILY SOURCE REPORT -->
     <div class="form-grid" id="sales-report-form">
       <div><label>App Organic Leads</label><input type="number" id="sr-organic" placeholder="0" /></div>
       <div><label>Referral Leads</label><input type="number" id="sr-ref" placeholder="0" /></div>
@@ -177,6 +176,13 @@
       <div><button class="btn btn-navy" style="width:100%; padding:10px;" onclick="submitSalesReport()">Submit Sales Report</button></div>
     </div>
 
+    <h4 style="margin:14px 0 6px;">Submitted Sales Daily Reports</h4>
+    <table>
+      <thead><tr><th>Date</th><th>Submitted By</th><th>Organic</th><th>Referral</th><th>Field / Ads</th><th>Remarks</th></tr></thead>
+      <tbody id="sales-reports-tbody"></tbody>
+    </table>
+
+    <h4 style="margin:18px 0 6px;">Leads &amp; Pipeline</h4>
     <table>
       <thead><tr><th>Date</th><th>LSP Ref</th><th>Customer</th><th>Phone</th><th>Dept</th><th>Amount (₹)</th><th>Approval Chain</th><th>Status</th><th>Actions</th></tr></thead>
       <tbody id="leads-tbody"></tbody>
@@ -188,7 +194,7 @@
     <div class="toolbar">
       <div>
         <h3 style="margin:0;">Operations &amp; Credit — Daily Report &amp; KYC</h3>
-        <small style="color:var(--muted);">Aaj kitna PL, kitna BL, total lead, reject, pass aur kitna amount gaya — live data ke saath submit karein</small>
+        <small style="color:var(--muted);">Aaj kitna PL, kitna BL, total lead, reject, pass aur kitna amount gaya — submit karein</small>
       </div>
     </div>
     <div class="form-grid">
@@ -200,6 +206,14 @@
       <div><label>Amount Passed (₹)</label><input type="number" id="op-amt" placeholder="0" /></div>
       <div><button class="btn btn-navy" style="width:100%; padding:10px;" onclick="submitOpsReport()">Submit Ops Report</button></div>
     </div>
+
+    <h4 style="margin:14px 0 6px;">Submitted Operations Daily Reports</h4>
+    <table>
+      <thead><tr><th>Date</th><th>Submitted By</th><th>PL / BL</th><th>Total</th><th>Pass / Reject</th><th>Amount Passed (₹)</th></tr></thead>
+      <tbody id="ops-reports-tbody"></tbody>
+    </table>
+
+    <h4 style="margin:18px 0 6px;">Customer KYC &amp; Loan Queue</h4>
     <table>
       <thead><tr><th>LSP Ref</th><th>Applicant</th><th>Product</th><th>Loan (₹)</th><th>Approval Chain</th><th>Status</th><th>Actions</th></tr></thead>
       <tbody id="ops-tbody"></tbody>
@@ -234,6 +248,10 @@
         <small style="color:var(--muted);">7:30 PM ke baad ki entry agle business day mein count hogi • Active Cycle: <b id="eod-cycle-lbl">--</b></small>
       </div>
     </div>
+    <div class="auto-strip">
+      <span>Auto Disbursed Loan Volume: <span id="auto-disbursed-vol">₹0</span></span>
+      <span>Auto Est. PF (2% + GST): <span id="auto-est-pf">₹0</span></span>
+    </div>
     <div class="form-grid">
       <div><label>Opening Cash (₹)</label><input type="number" id="eod-cash" placeholder="0" oninput="calcEodClosing()" /></div>
       <div><label>Company Current A/c (₹)</label><input type="number" id="eod-bank" placeholder="0" oninput="calcEodClosing()" /></div>
@@ -250,7 +268,7 @@
     </table>
   </div>
 
-  <!-- ADMIN & HR (FULL EMP FORM + UID ACTIVATION + ATTENDANCE APPROVAL) -->
+  <!-- ADMIN & HR -->
   <div id="sec-hr" class="card hidden">
     <div class="toolbar">
       <div>
@@ -337,7 +355,7 @@
   const APPROVAL_CHAIN = ["Staff", "TL", "Manager", "Department Head", "Super Admin Approved"];
 
   let allLeads = [], techTickets = [], hrRecords = [], teamRoster = [], financeEods = [], attRecords = [], salesReports = [], opsReports = [];
-  let currentUser = null, activeTabKey = "leads";
+  let currentUser = null, activeTabKey = "leads", activeModalLeadId = null;
 
   function getBusinessCycleDate() {
     const now = new Date();
@@ -404,6 +422,18 @@
     db.collection(colName).doc(docId).update({ approvalStage: nextApprovalStage(curStage), lastEscalatedBy: currentUser?.name || "Team" });
   }
 
+  function updateAutoFinanceStats() {
+    let disbVol = 0;
+    allLeads.forEach(l => {
+      if ((l.status || "").toLowerCase() === "disbursed") {
+        disbVol += Number(l.amount || 0);
+      }
+    });
+    const estPf = Math.round(disbVol * 0.02 * 1.18);
+    document.getElementById('auto-disbursed-vol').innerText = "₹" + disbVol.toLocaleString('en-IN');
+    document.getElementById('auto-est-pf').innerText = "₹" + estPf.toLocaleString('en-IN');
+  }
+
   function checkTeamAccess(user) {
     db.collection("users_team").doc(user.uid).get().then((doc) => {
       if (doc.exists && doc.data().status === "active") {
@@ -463,7 +493,7 @@
       const tBtn = document.getElementById(mapTab[dept] || "tab-btn-leads");
       tBtn.classList.remove('hidden'); tBtn.classList.add('active');
       document.getElementById(mapSec[dept] || "sec-leads").classList.remove('hidden');
-      document.getElementById('tab-btn-tech').classList.remove('hidden'); // Anyone can raise tech query
+      document.getElementById('tab-btn-tech').classList.remove('hidden');
     }
   }
 
@@ -549,6 +579,15 @@
     }).then(() => alert("Sales Report Submitted!"));
   }
 
+  function renderSalesReports() {
+    const tbody = document.getElementById('sales-reports-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    salesReports.forEach(r => {
+      tbody.innerHTML += `<tr><td>${r.date || '-'}</td><td><b>${r.submittedBy || '-'}</b></td><td>${r.organic || 0}</td><td>${r.referral || 0}</td><td>${(r.field || 0) + (r.ads || 0)}</td><td>${r.note || '-'}</td></tr>`;
+    });
+  }
+
   function submitOpsReport() {
     if (!currentUser) return;
     db.collection("ops_reports").add({
@@ -561,6 +600,15 @@
       amount: Number(document.getElementById('op-amt').value || 0),
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     }).then(() => alert("Operations Report Submitted!"));
+  }
+
+  function renderOpsReports() {
+    const tbody = document.getElementById('ops-reports-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    opsReports.forEach(r => {
+      tbody.innerHTML += `<tr><td>${r.date || '-'}</td><td><b>${r.submittedBy || '-'}</b></td><td>PL: ${r.pl || 0} / BL: ${r.bl || 0}</td><td>${r.total || 0}</td><td>Pass: ${r.passed || 0} / Rej: ${r.rejected || 0}</td><td><b>₹${Number(r.amount || 0).toLocaleString('en-IN')}</b></td></tr>`;
+    });
   }
 
   // HR FULL EMPLOYEE SAVE + UID ACTIVATION
@@ -594,7 +642,6 @@
 
   function renderSuperCharts() {
     if (!currentUser || !currentUser.isSuper) return;
-    // 1. Sales Chart
     const sOrg = salesReports.reduce((a, b) => a + (b.organic || 0), 0) || allLeads.filter(l => !l.referredByCode).length;
     const sRef = salesReports.reduce((a, b) => a + (b.referral || 0), 0) || allLeads.filter(l => !!l.referredByCode).length;
     const sFld = salesReports.reduce((a, b) => a + (b.field || 0) + (b.ads || 0), 0);
@@ -603,7 +650,6 @@
     document.getElementById('chart-sales').style.background = `conic-gradient(#16a34a 0% ${p1}%, #eab308 ${p1}% ${p2}%, #2563eb ${p2}% 100%)`;
     document.getElementById('legend-sales').innerHTML = `<div><span class="dot" style="background:#16a34a"></span>Organic: <b>${sOrg}</b></div><div><span class="dot" style="background:#eab308"></span>Referral: <b>${sRef}</b></div><div><span class="dot" style="background:#2563eb"></span>Field/Ads: <b>${sFld}</b></div>`;
 
-    // 2. Ops Chart
     const oPass = allLeads.filter(l => ['Approved', 'Disbursed'].includes(l.status)).length;
     const oRej = allLeads.filter(l => l.status === 'Rejected').length;
     const oRev = allLeads.length - oPass - oRej;
@@ -612,7 +658,6 @@
     document.getElementById('chart-ops').style.background = `conic-gradient(#16a34a 0% ${op1}%, #f59e0b ${op1}% ${op2}%, #dc2626 ${op2}% 100%)`;
     document.getElementById('legend-ops').innerHTML = `<div><span class="dot" style="background:#16a34a"></span>Passed: <b>${oPass}</b></div><div><span class="dot" style="background:#f59e0b"></span>In Review: <b>${oRev}</b></div><div><span class="dot" style="background:#dc2626"></span>Rejected: <b>${oRej}</b></div>`;
 
-    // 3. Finance Chart
     const latest = financeEods[0] || { cash: 0, bank: 0, nodal: 0, cheque: 0 };
     const fCash = latest.cash || 0, fBank = (latest.bank || 0) + (latest.nodal || 0), fChq = latest.cheque || 0;
     const fTot = Math.max(1, fCash + fBank + fChq);
@@ -637,6 +682,7 @@
     db.collection("leads").orderBy("createdAt", "desc").onSnapshot((snap) => {
       allLeads = [];
       snap.forEach(doc => { const raw = doc.data(); allLeads.push({ id: doc.id, ...raw, department: inferLeadDept(raw) }); });
+      updateAutoFinanceStats();
       renderLeads(); renderOps(); renderSuperCharts();
     });
 
@@ -680,7 +726,13 @@
     });
 
     db.collection("sales_reports").orderBy("createdAt", "desc").onSnapshot((snap) => {
-      salesReports = []; snap.forEach(d => salesReports.push(d.data())); renderSuperCharts();
+      salesReports = []; snap.forEach(d => salesReports.push(d.data()));
+      renderSalesReports(); renderSuperCharts();
+    });
+
+    db.collection("ops_reports").orderBy("createdAt", "desc").onSnapshot((snap) => {
+      opsReports = []; snap.forEach(d => opsReports.push(d.data()));
+      renderOpsReports();
     });
 
     if (isSuper) {
@@ -743,11 +795,60 @@
 
   function viewLead(id) {
     const l = allLeads.find(x => x.id === id); if (!l) return;
+    activeModalLeadId = id;
     document.getElementById('m-title').innerText = `${l.name || 'Customer'} (${l.lspRefId || 'LSP'})`;
-    document.getElementById('m-body').innerHTML = `<div class="detail-section"><div class="detail-grid"><div><b>Phone:</b> ${l.phone}</div><div><b>PAN:</b> ${l.pan}</div><div><b>Amount:</b> ₹${Number(l.amount||0).toLocaleString('en-IN')}</div><div><b>Bank:</b> ${l.bankName || '-'} (${l.ifsc || '-'})</div></div></div><div class="doc-grid"><div><small>Selfie</small><br/>${l.docSelfie?`<img src="${l.docSelfie}" class="doc-thumb"/>`:'-'}</div><div><small>PAN</small><br/>${l.docPan?`<img src="${l.docPan}" class="doc-thumb"/>`:'-'}</div><div><small>Bank</small><br/>${l.docBank?`<img src="${l.docBank}" class="doc-thumb"/>`:'-'}</div></div>`;
+    document.getElementById('m-body').innerHTML = `
+      <div class="detail-section">
+        <div class="detail-grid">
+          <div><b>Phone:</b> ${l.phone || '-'}</div>
+          <div><b>PAN:</b> ${l.pan || '-'}</div>
+          <div><b>Product:</b> ${l.loanProduct || 'Personal Loan'}</div>
+          <div><b>Amount / Tenure:</b> ₹${Number(l.amount||0).toLocaleString('en-IN')} / ${l.tenure || 12}M</div>
+          <div><b>Bank:</b> ${l.bankName || '-'} (${l.ifsc || '-'})</div>
+          <div><b>Account No:</b> ${l.accountNo || '-'}</div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-grid">
+          <div>
+            <label style="margin-top:0;">Partner RE Routing</label>
+            <select id="m-partner" onchange="db.collection('leads').doc('${id}').update({partnerRE:this.value})">
+              <option value="Unassigned" ${l.partnerRE==='Unassigned'?'selected':''}>Unassigned</option>
+              <option value="Partner NBFC A" ${l.partnerRE==='Partner NBFC A'?'selected':''}>Partner NBFC A</option>
+              <option value="Partner Bank B" ${l.partnerRE==='Partner Bank B'?'selected':''}>Partner Bank B</option>
+            </select>
+          </div>
+          <div>
+            <label style="margin-top:0;">Lender / Loan Status</label>
+            <select id="m-status" onchange="db.collection('leads').doc('${id}').update({status:this.value})">
+              <option value="New" ${l.status==='New'?'selected':''}>New</option>
+              <option value="In Review" ${l.status==='In Review'?'selected':''}>In Review</option>
+              <option value="Approved" ${l.status==='Approved'?'selected':''}>Approved</option>
+              <option value="Disbursed" ${l.status==='Disbursed'?'selected':''}>Disbursed</option>
+              <option value="Rejected" ${l.status==='Rejected'?'selected':''}>Rejected</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="doc-grid">
+        <div><small>Selfie</small><br/>${l.docSelfie?`<img src="${l.docSelfie}" class="doc-thumb"/>`:'-'}</div>
+        <div><small>PAN</small><br/>${l.docPan?`<img src="${l.docPan}" class="doc-thumb"/>`:'-'}</div>
+        <div><small>Bank</small><br/>${l.docBank?`<img src="${l.docBank}" class="doc-thumb"/>`:'-'}</div>
+      </div>
+      <div style="margin-top:14px; text-align:right;">
+        <button class="btn btn-gold" onclick="printLeadById('${id}')">🖨 Print / Save PDF</button>
+      </div>`;
     document.getElementById('lead-modal').classList.remove('hidden');
   }
-  function closeModal() { document.getElementById('lead-modal').classList.add('hidden'); }
+
+  function printLeadById(id) {
+    const l = allLeads.find(x => x.id === id); if (!l) return;
+    const w = window.open("", "_blank");
+    w.document.write(`<html><body><h2>KANHA KREDIT - FILE SUMMARY</h2><p>Ref: ${l.lspRefId || '-'} | Name: ${l.name || '-'} | Phone: ${l.phone || '-'} | Amount: ₹${Number(l.amount||0).toLocaleString('en-IN')} | Status: ${l.status || '-'}</p><script>window.onload=function(){window.print();}<\/script></body></html>`);
+    w.document.close();
+  }
+
+  function closeModal() { activeModalLeadId = null; document.getElementById('lead-modal').classList.add('hidden'); }
   function exportLeadsCSV() {
     if (!allLeads.length) return;
     const rows = allLeads.map(l => `"${l.lspRefId||''}","${l.name||''}","${l.phone||''}","${l.department}","${l.amount||0}","${l.status}"`);
