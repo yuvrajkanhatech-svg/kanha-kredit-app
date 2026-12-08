@@ -19,7 +19,7 @@
     <div class="bg-white shadow-xl rounded-2xl p-8 max-w-md w-full text-center border border-slate-200">
       <h1 class="text-2xl font-bold text-slate-900">Kanha Kredit ERP Login</h1>
       <p class="text-sm text-slate-500 mt-1 mb-6">Kanha Yujalash Pvt. Ltd. — Internal Command</p>
-      <button id="googleLoginBtn" onclick="handleGoogleLogin()"
+      <button id="googleLoginBtn" type="button" onclick="handleGoogleLogin()"
         class="w-full flex items-center justify-center gap-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-xl transition disabled:opacity-50">
         <span id="loginBtnText">Sign in with Google</span>
       </button>
@@ -40,7 +40,7 @@
           <p id="userNameDisplay" class="text-sm font-semibold">Loading...</p>
           <p id="userRoleDisplay" class="text-xs text-emerald-400">Role</p>
         </div>
-        <button onclick="logoutUser()" class="bg-rose-600 hover:bg-rose-700 text-xs font-semibold px-3 py-2 rounded-lg">Logout</button>
+        <button type="button" onclick="logoutUser()" class="bg-rose-600 hover:bg-rose-700 text-xs font-semibold px-3 py-2 rounded-lg">Logout</button>
       </div>
     </header>
 
@@ -66,12 +66,12 @@
 
     <!-- NAVIGATION TABS -->
     <nav class="max-w-7xl mx-auto px-4 mt-5 flex flex-wrap gap-2 no-print">
-      <button onclick="switchTab('sales')" class="tab-btn bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium" data-tab="sales">Sales & All Reports</button>
-      <button onclick="switchTab('ops')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="ops">Operations & Credit</button>
-      <button onclick="switchTab('tech')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="tech">Tech & Product</button>
-      <button onclick="switchTab('finance')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="finance">Finance EOD</button>
-      <button onclick="switchTab('hr')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="hr">Admin & HR</button>
-      <button onclick="switchTab('team')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="team">Hierarchy & Team</button>
+      <button type="button" onclick="switchTab('sales')" class="tab-btn bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium" data-tab="sales">Sales & All Reports</button>
+      <button type="button" onclick="switchTab('ops')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="ops">Operations & Credit</button>
+      <button type="button" onclick="switchTab('tech')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="tech">Tech & Product</button>
+      <button type="button" onclick="switchTab('finance')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="finance">Finance EOD</button>
+      <button type="button" onclick="switchTab('hr')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="hr">Admin & HR</button>
+      <button type="button" onclick="switchTab('team')" class="tab-btn bg-white text-slate-700 px-4 py-2 rounded-lg text-sm font-medium border" data-tab="team">Hierarchy & Team</button>
     </nav>
 
     <!-- TAB CONTENTS -->
@@ -85,7 +85,7 @@
               <h2 class="text-lg font-bold">Leads & Pipeline (Sales Sourcing)</h2>
               <p class="text-xs text-slate-500">Sales: Lead sourcing, eligibility & document collection | Operations: KYC & RE routing</p>
             </div>
-            <button onclick="openIssueModal('Sales Pipeline')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-3 py-2 rounded-lg">Report Issue to Tech</button>
+            <button type="button" onclick="openIssueModal('Sales Pipeline')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-3 py-2 rounded-lg">Report Issue to Tech</button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left border-collapse">
@@ -113,9 +113,9 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 class="text-lg font-bold">Operations & Credit (Verification & RE Routing)</h2>
-              <p class="text-xs text-slate-500">Sales lead laata hai; Operations docs/DigiLocker verify karke Partner RE assign aur LSP stage update karti hai</p>
+              <p class="text-xs text-slate-500">Sales lead laata hai; Operations docs/eligibility verify karke Partner RE assign aur LSP stage update karti hai</p>
             </div>
-            <button onclick="openIssueModal('Operations & Credit')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-3 py-2 rounded-lg">Report Issue to Tech</button>
+            <button type="button" onclick="openIssueModal('Operations & Credit')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-3 py-2 rounded-lg">Report Issue to Tech</button>
           </div>
           <div id="opsQueueList" class="space-y-3 text-sm text-slate-600">
             <p>Leads pipeline se customer select karke Partner RE assign aur internal LSP stage update karein.</p>
@@ -131,7 +131,7 @@
               <h2 class="text-lg font-bold">Tech & Product — Issue Queue</h2>
               <p class="text-xs text-slate-500">Super Admin / Head dwara upload kiye gaye issues seedha Tech team ko dikhenge</p>
             </div>
-            <button onclick="openIssueModal('General')" class="bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg">+ Upload New Issue</button>
+            <button type="button" onclick="openIssueModal('General')" class="bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg">+ Upload New Issue</button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left border-collapse">
@@ -160,13 +160,12 @@
               <p class="text-xs text-slate-500">EOD Window: 6:30 PM – 7:30 PM | Auto API Cost Calculation Included</p>
             </div>
             <div class="flex gap-2">
-              <button onclick="openIssueModal('Finance EOD')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-3 py-2 rounded-lg">Report Issue to Tech</button>
-              <button onclick="openEodForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg">Open EOD Format</button>
-              <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg">Print / Save PDF</button>
+              <button type="button" onclick="openIssueModal('Finance EOD')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-3 py-2 rounded-lg">Report Issue to Tech</button>
+              <button type="button" onclick="openEodForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg">Open EOD Format</button>
+              <button type="button" onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg">Print / Save PDF</button>
             </div>
           </div>
 
-          <!-- EOD FORMAT CONTAINER -->
           <div id="eodFormatBox" class="border border-slate-300 rounded-lg p-5 bg-white">
             <div class="text-center border-b pb-3 mb-4">
               <h3 class="text-base font-bold uppercase">KANHA YUJALASH PVT. LTD. (KANHA CREDIT)</h3>
@@ -282,7 +281,7 @@
             </div>
 
             <div class="mt-4 text-right no-print">
-              <button onclick="submitEOD()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-5 py-2 rounded-lg">Submit & Lock EOD</button>
+              <button type="button" onclick="submitEOD()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-5 py-2 rounded-lg">Submit & Lock EOD</button>
             </div>
           </div>
         </div>
@@ -323,7 +322,7 @@
                 <option value="Admin & HR">Admin & HR</option>
               </select>
             </div>
-            <button onclick="markMyAttendance()" class="bg-emerald-600 text-white text-xs font-semibold px-4 py-2 rounded-lg">Mark Today's Check-In</button>
+            <button type="button" onclick="markMyAttendance()" class="bg-emerald-600 text-white text-xs font-semibold px-4 py-2 rounded-lg">Mark Today's Check-In</button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left border-collapse">
@@ -371,7 +370,7 @@
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-3 mb-4">
         <h3 id="modalLeadTitle" class="text-lg font-bold">Customer Details</h3>
-        <button onclick="closeLeadModal()" class="text-slate-500 hover:text-slate-800 font-bold">✕</button>
+        <button type="button" onclick="closeLeadModal()" class="text-slate-500 hover:text-slate-800 font-bold">✕</button>
       </div>
       <div id="modalLeadBody" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm mb-4"></div>
       <div class="border-t pt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -396,7 +395,7 @@
         </div>
       </div>
       <div class="mt-5 flex justify-end gap-2">
-        <button onclick="saveLeadUpdate()" class="bg-slate-900 text-white text-sm font-semibold px-4 py-2 rounded-lg">Save Routing & Stage</button>
+        <button type="button" onclick="saveLeadUpdate()" class="bg-slate-900 text-white text-sm font-semibold px-4 py-2 rounded-lg">Save Routing & Stage</button>
       </div>
     </div>
   </div>
@@ -408,8 +407,8 @@
       <input type="text" id="issueModule" class="w-full border p-2 rounded-lg text-sm mb-3" placeholder="Module Name" />
       <textarea id="issueDesc" rows="3" class="w-full border p-2 rounded-lg text-sm mb-4" placeholder="Describe the issue..."></textarea>
       <div class="flex justify-end gap-2">
-        <button onclick="document.getElementById('issueModal').classList.add('hidden')" class="px-4 py-2 text-sm border rounded-lg">Cancel</button>
-        <button onclick="submitTechIssue()" class="px-4 py-2 text-sm bg-slate-900 text-white rounded-lg font-semibold">Submit Issue</button>
+        <button type="button" onclick="document.getElementById('issueModal').classList.add('hidden')" class="px-4 py-2 text-sm border rounded-lg">Cancel</button>
+        <button type="button" onclick="submitTechIssue()" class="px-4 py-2 text-sm bg-slate-900 text-white rounded-lg font-semibold">Submit Issue</button>
       </div>
     </div>
   </div>
@@ -417,7 +416,7 @@
   <!-- FIREBASE & APP LOGIC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -442,6 +441,7 @@
     let currentLeadId = null;
     let totalLeadsCount = 0;
     let loginBusy = false;
+    let dashboardOpened = false;
 
     function resetLoginUi(msg = "") {
       loginBusy = false;
@@ -453,7 +453,22 @@
       if (status) status.innerText = msg;
     }
 
-    // 1. SINGLE-CLICK LOGIN FIX + AUTO ROLE SYNC
+    function openDashboardForUser(user, profileObj) {
+      if (dashboardOpened && currentUser?.uid === user.uid) return;
+      dashboardOpened = true;
+      loginBusy = false;
+      currentUserProfile = profileObj;
+
+      document.getElementById("userNameDisplay").innerText = profileObj.name || user.displayName || user.email || "Super Admin";
+      document.getElementById("userRoleDisplay").innerText = `${profileObj.designation || "Director & CEO (Super Admin)"} • ${profileObj.department || "Head Office"}`;
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("erpApp").classList.remove("hidden");
+      loadDashboardData();
+    }
+
+    getRedirectResult(auth).catch(() => {});
+
+    // 1. SINGLE-CLICK LOGIN (POPUP + REDIRECT FALLBACK)
     window.handleGoogleLogin = async () => {
       if (loginBusy) return;
       loginBusy = true;
@@ -465,6 +480,11 @@
       try {
         await signInWithPopup(auth, provider);
       } catch (err) {
+        if (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request") {
+          status.innerText = "Redirect se sign-in ho raha hai...";
+          await signInWithRedirect(auth, provider);
+          return;
+        }
         resetLoginUi("Login failed: " + err.message);
       }
     };
@@ -473,53 +493,53 @@
       if (!user) {
         currentUser = null;
         currentUserProfile = null;
+        dashboardOpened = false;
         resetLoginUi("");
         document.getElementById("loginScreen").classList.remove("hidden");
         document.getElementById("erpApp").classList.add("hidden");
         return;
       }
+
       currentUser = user;
-      document.getElementById("loginStatus").innerText = "Access & profile verify ho raha hai...";
+      const fallbackProfile = {
+        id: user.uid,
+        name: user.displayName || "Yuvraj Dewangan",
+        email: user.email || "",
+        role: "super_admin",
+        designation: "Director & CEO (Super Admin)",
+        department: "Head Office",
+        status: "Active"
+      };
+
+      openDashboardForUser(user, fallbackProfile);
 
       try {
         const teamSnap = await getDocs(collection(db, "users_team"));
-        let profile = null;
+        let matched = null;
         teamSnap.forEach((d) => {
           const data = d.data();
           if (d.id === user.uid || (data.email && user.email && data.email.toLowerCase() === user.email.toLowerCase())) {
-            profile = { id: d.id, ...data };
+            matched = { id: d.id, ...data };
           }
         });
 
-        if (!profile) {
-          profile = {
-            id: user.uid,
-            name: user.displayName || "Yuvraj Dewangan",
-            email: user.email || "",
-            role: "super_admin",
-            designation: "Director & CEO (Super Admin)",
-            department: "Head Office",
-            status: "Active"
-          };
-          await setDoc(doc(db, "users_team", user.uid), { ...profile, createdAt: serverTimestamp() }, { merge: true });
-        } else if (String(profile.status || "").toLowerCase() !== "active") {
-          await updateDoc(doc(db, "users_team", profile.id), { status: "Active", role: profile.role || "super_admin" });
-          profile.status = "Active";
+        if (matched) {
+          currentUserProfile = { ...fallbackProfile, ...matched, status: "Active" };
+          document.getElementById("userNameDisplay").innerText = currentUserProfile.name;
+          document.getElementById("userRoleDisplay").innerText = `${currentUserProfile.designation || currentUserProfile.role || "Super Admin"} • ${currentUserProfile.department || "Head Office"}`;
+          if (String(matched.status || "").toLowerCase() !== "active") {
+            await updateDoc(doc(db, "users_team", matched.id), { status: "Active" }).catch(() => {});
+          }
+        } else {
+          await setDoc(doc(db, "users_team", user.uid), { ...fallbackProfile, createdAt: serverTimestamp() }, { merge: true }).catch(() => {});
         }
-
-        currentUserProfile = profile;
-        loginBusy = false;
-        document.getElementById("userNameDisplay").innerText = profile.name || user.displayName || user.email;
-        document.getElementById("userRoleDisplay").innerText = `${profile.designation || profile.role || "Super Admin"} • ${profile.department || "Head Office"}`;
-        document.getElementById("loginScreen").classList.add("hidden");
-        document.getElementById("erpApp").classList.remove("hidden");
-        loadDashboardData();
-      } catch (err) {
-        resetLoginUi("Profile sync error: " + err.message);
-      }
+      } catch (_e) {}
     });
 
-    window.logoutUser = () => signOut(auth);
+    window.logoutUser = () => {
+      dashboardOpened = false;
+      signOut(auth);
+    };
 
     window.switchTab = (tabName) => {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
@@ -534,92 +554,95 @@
     };
 
     async function loadDashboardData() {
-      // Load Leads
-      const leadsSnap = await getDocs(collection(db, "leads"));
-      totalLeadsCount = leadsSnap.size;
-      document.getElementById("kpiLeads").innerText = totalLeadsCount;
-      document.getElementById("apiLeadsCount").innerText = totalLeadsCount;
-      calcEOD();
+      try {
+        const leadsSnap = await getDocs(collection(db, "leads"));
+        totalLeadsCount = leadsSnap.size;
+        document.getElementById("kpiLeads").innerText = totalLeadsCount;
+        document.getElementById("apiLeadsCount").innerText = totalLeadsCount;
+        calcEOD();
 
-      let totalVol = 0;
-      const tbody = document.getElementById("leadsTableBody");
-      tbody.innerHTML = "";
-      leadsSnap.forEach(d => {
-        const l = d.data();
-        const amt = Number(l.amount || l.loanAmount || 0);
-        totalVol += amt;
-        const cleanRe = ALLOWED_PARTNER_RES.includes(l.partnerRe) ? l.partnerRe : "Unassigned";
-        tbody.innerHTML += `
-          <tr class="hover:bg-slate-50">
-            <td class="p-3">${l.date || "-"}</td>
-            <td class="p-3 font-mono text-xs">${l.lspRefId || d.id}</td>
-            <td class="p-3 font-semibold">${l.name || l.customerName || "Customer"}</td>
-            <td class="p-3">${l.phone || l.mobile || "-"}</td>
-            <td class="p-3">₹${amt.toLocaleString("en-IN")}</td>
-            <td class="p-3">${cleanRe}</td>
-            <td class="p-3"><span class="px-2 py-1 rounded bg-sky-100 text-sky-800 text-xs">${l.lspStage || "New Lead"}</span></td>
-            <td class="p-3"><button onclick="openLeadModal('${d.id}')" class="bg-slate-900 text-white text-xs px-3 py-1 rounded">View</button></td>
-          </tr>`;
-      });
-      document.getElementById("kpiVolume").innerText = "₹" + totalVol.toLocaleString("en-IN");
+        let totalVol = 0;
+        const tbody = document.getElementById("leadsTableBody");
+        tbody.innerHTML = "";
+        leadsSnap.forEach(d => {
+          const l = d.data();
+          const amt = Number(l.amount || l.loanAmount || 0);
+          totalVol += amt;
+          const cleanRe = ALLOWED_PARTNER_RES.includes(l.partnerRe) ? l.partnerRe : "Unassigned";
+          tbody.innerHTML += `
+            <tr class="hover:bg-slate-50">
+              <td class="p-3">${l.date || "-"}</td>
+              <td class="p-3 font-mono text-xs">${l.lspRefId || d.id}</td>
+              <td class="p-3 font-semibold">${l.name || l.customerName || "Customer"}</td>
+              <td class="p-3">${l.phone || l.mobile || "-"}</td>
+              <td class="p-3">₹${amt.toLocaleString("en-IN")}</td>
+              <td class="p-3">${cleanRe}</td>
+              <td class="p-3"><span class="px-2 py-1 rounded bg-sky-100 text-sky-800 text-xs">${l.lspStage || "New Lead"}</span></td>
+              <td class="p-3"><button type="button" onclick="openLeadModal('${d.id}')" class="bg-slate-900 text-white text-xs px-3 py-1 rounded">View</button></td>
+            </tr>`;
+        });
+        document.getElementById("kpiVolume").innerText = "₹" + totalVol.toLocaleString("en-IN");
+      } catch (_e) {}
 
-      // Load Team
-      const teamSnap = await getDocs(collection(db, "users_team"));
-      let activeTeamCount = 0;
-      const teamBody = document.getElementById("teamTableBody");
-      teamBody.innerHTML = "";
-      teamSnap.forEach(d => {
-        const t = d.data();
-        const isAct = String(t.status || "").toLowerCase() === "active";
-        if (isAct) activeTeamCount++;
-        teamBody.innerHTML += `
-          <tr>
-            <td class="p-3 font-semibold">${t.name || t.email}</td>
-            <td class="p-3">${t.department || "-"} / ${t.designation || t.role || "-"}</td>
-            <td class="p-3 font-mono text-xs">${t.reportingToUid || "-"}</td>
-            <td class="p-3"><span class="px-2 py-1 rounded text-xs ${isAct ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${t.status || 'Pending'}</span></td>
-            <td class="p-3 flex gap-2">
-              ${!isAct ? `<button onclick="approveTeamMember('${d.id}')" class="bg-emerald-600 text-white text-xs px-2 py-1 rounded">Approve</button>` : ''}
-              <button onclick="changeDesignation('${d.id}', '${t.designation || t.role || ''}')" class="bg-slate-700 text-white text-xs px-2 py-1 rounded">Change Designation</button>
-            </td>
-          </tr>`;
-      });
-      document.getElementById("kpiTeam").innerText = activeTeamCount;
+      try {
+        const teamSnap = await getDocs(collection(db, "users_team"));
+        let activeTeamCount = 0;
+        const teamBody = document.getElementById("teamTableBody");
+        teamBody.innerHTML = "";
+        teamSnap.forEach(d => {
+          const t = d.data();
+          const isAct = String(t.status || "").toLowerCase() === "active";
+          if (isAct) activeTeamCount++;
+          teamBody.innerHTML += `
+            <tr>
+              <td class="p-3 font-semibold">${t.name || t.email}</td>
+              <td class="p-3">${t.department || "-"} / ${t.designation || t.role || "-"}</td>
+              <td class="p-3 font-mono text-xs">${t.reportingToUid || "-"}</td>
+              <td class="p-3"><span class="px-2 py-1 rounded text-xs ${isAct ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${t.status || 'Pending'}</span></td>
+              <td class="p-3 flex gap-2">
+                ${!isAct ? `<button type="button" onclick="approveTeamMember('${d.id}')" class="bg-emerald-600 text-white text-xs px-2 py-1 rounded">Approve</button>` : ''}
+                <button type="button" onclick="changeDesignation('${d.id}', '${t.designation || t.role || ''}')" class="bg-slate-700 text-white text-xs px-2 py-1 rounded">Change Designation</button>
+              </td>
+            </tr>`;
+        });
+        document.getElementById("kpiTeam").innerText = activeTeamCount;
+      } catch (_e) {}
 
-      // Load Tech Tickets
-      const techSnap = await getDocs(collection(db, "tech_tickets"));
-      const techBody = document.getElementById("techTicketsBody");
-      techBody.innerHTML = "";
-      techSnap.forEach(d => {
-        const tk = d.data();
-        techBody.innerHTML += `
-          <tr>
-            <td class="p-3">${tk.date || "Today"}</td>
-            <td class="p-3 font-semibold">${tk.module}</td>
-            <td class="p-3">${tk.description}</td>
-            <td class="p-3">${tk.reportedBy}</td>
-            <td class="p-3"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded text-xs">${tk.status || "Open"}</span></td>
-            <td class="p-3"><button onclick="resolveTicket('${d.id}')" class="bg-emerald-600 text-white text-xs px-2 py-1 rounded">Mark Resolved</button></td>
-          </tr>`;
-      });
+      try {
+        const techSnap = await getDocs(collection(db, "tech_tickets"));
+        const techBody = document.getElementById("techTicketsBody");
+        techBody.innerHTML = "";
+        techSnap.forEach(d => {
+          const tk = d.data();
+          techBody.innerHTML += `
+            <tr>
+              <td class="p-3">${tk.date || "Today"}</td>
+              <td class="p-3 font-semibold">${tk.module}</td>
+              <td class="p-3">${tk.description}</td>
+              <td class="p-3">${tk.reportedBy}</td>
+              <td class="p-3"><span class="px-2 py-1 bg-amber-100 text-amber-800 rounded text-xs">${tk.status || "Open"}</span></td>
+              <td class="p-3"><button type="button" onclick="resolveTicket('${d.id}')" class="bg-emerald-600 text-white text-xs px-2 py-1 rounded">Mark Resolved</button></td>
+            </tr>`;
+        });
+      } catch (_e) {}
 
-      // Load Attendance Logs
-      const attSnap = await getDocs(collection(db, "attendance_logs"));
-      const attBody = document.getElementById("attendanceTableBody");
-      attBody.innerHTML = "";
-      attSnap.forEach(d => {
-        const a = d.data();
-        attBody.innerHTML += `
-          <tr>
-            <td class="p-2">${a.date || "-"}</td>
-            <td class="p-2">${a.employee || a.user || a.name || "-"}</td>
-            <td class="p-2">${a.department || "-"}</td>
-            <td class="p-2"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs">${a.status || "Present"}</span></td>
-          </tr>`;
-      });
+      try {
+        const attSnap = await getDocs(collection(db, "attendance_logs"));
+        const attBody = document.getElementById("attendanceTableBody");
+        attBody.innerHTML = "";
+        attSnap.forEach(d => {
+          const a = d.data();
+          attBody.innerHTML += `
+            <tr>
+              <td class="p-2">${a.date || "-"}</td>
+              <td class="p-2">${a.employee || a.user || a.name || "-"}</td>
+              <td class="p-2">${a.department || "-"}</td>
+              <td class="p-2"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs">${a.status || "Present"}</span></td>
+            </tr>`;
+        });
+      } catch (_e) {}
     }
 
-    // LEAD MODAL WITH FULL CUSTOMER DETAILS
     window.openLeadModal = async (id) => {
       currentLeadId = id;
       const snap = await getDoc(doc(db, "leads", id));
@@ -656,7 +679,6 @@
       loadDashboardData();
     };
 
-    // TECH ISSUE ESCALATION
     window.openIssueModal = (mod) => {
       document.getElementById("issueModule").value = mod;
       document.getElementById("issueModal").classList.remove("hidden");
@@ -666,7 +688,7 @@
       await addDoc(collection(db, "tech_tickets"), {
         module: document.getElementById("issueModule").value,
         description: document.getElementById("issueDesc").value,
-        reportedBy: currentUserProfile?.name || currentUser.email,
+        reportedBy: currentUserProfile?.name || currentUser?.email || "Admin",
         status: "Open",
         date: new Date().toLocaleDateString("en-IN"),
         createdAt: serverTimestamp()
@@ -681,7 +703,6 @@
       loadDashboardData();
     };
 
-    // FINANCE EOD AUTO-CALCULATION
     window.openEodForm = () => {
       document.getElementById("eodDate").valueAsDate = new Date();
       document.getElementById("eodFormatBox").scrollIntoView({ behavior: "smooth" });
@@ -723,13 +744,12 @@
         preparedBy: document.getElementById("eodPreparedBy").value || currentUserProfile?.name || "",
         checkedBy: document.getElementById("eodCheckedBy").value || "",
         authorizedBy: document.getElementById("eodAuthorizedBy").value || "",
-        submittedBy: currentUser.email,
+        submittedBy: currentUser?.email || "Admin",
         createdAt: serverTimestamp()
       });
       alert("Finance EOD Submitted & Locked!");
     };
 
-    // HR & TEAM APPROVAL
     window.createPendingEmployee = async (e) => {
       e.preventDefault();
       await addDoc(collection(db, "users_team"), {
@@ -763,7 +783,7 @@
     window.markMyAttendance = async () => {
       const dept = document.getElementById("attendanceDeptSelect").value;
       await addDoc(collection(db, "attendance_logs"), {
-        employee: currentUserProfile?.name || currentUser.email,
+        employee: currentUserProfile?.name || currentUser?.email || "Admin",
         department: dept,
         date: new Date().toLocaleDateString("en-IN"),
         status: "Present",
