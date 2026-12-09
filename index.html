@@ -270,10 +270,8 @@
 
     .btn-primary { width: 100%; padding: 13px; margin-top: 13px; background: var(--emerald); color: #fff; border: none; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
     .btn-primary:disabled, .btn-gold:disabled { opacity: 0.65; cursor: not-allowed; }
-    .btn-google { width: 100%; padding: 12px; margin-top: 10px; background: #fff; color: var(--text); border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
     .btn-secondary { width: 100%; padding: 10px; margin-top: 8px; background: #f1f5f9; color: #334155; border: none; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn-gold { width: 100%; padding: 12px; margin-top: 10px; background: var(--gold); color: #0f172a; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
-    .divider { text-align: center; font-size: 11px; font-weight: 700; color: #94a3b8; margin: 14px 0 6px; }
 
     .list-row-btn {
       width: 100%;
@@ -398,21 +396,12 @@
         <input type="text" value="+91" readonly style="width:62px; margin:0; text-align:center; background:#f8fafc; font-weight:700;" />
         <input type="tel" id="login-phone" placeholder="9876543210" maxlength="10" style="margin:0;" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
       </div>
-      <div id="recaptcha-container" style="margin-top:10px;"></div>
       <button class="btn-primary" id="send-otp-btn" onclick="sendCustomerOTP()" data-i18n="btn_send_otp">Send Mobile OTP</button>
 
       <div id="otp-verify-box" class="hidden" style="margin-top:8px;">
-        <label data-i18n="lbl_enter_otp">Enter 6-Digit OTP</label>
+        <label data-i18n="lbl_enter_otp">Enter 6-Digit OTP (Dummy: 123456)</label>
         <input type="text" id="otp-code" placeholder="123456" maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
         <button class="btn-gold" id="verify-otp-btn" onclick="verifyCustomerOTP()" data-i18n="btn_verify_otp">Verify OTP &amp; Continue →</button>
-      </div>
-
-      <div id="google-login-wrap">
-        <div class="divider" data-i18n="or_continue">OR CONTINUE WITH</div>
-        <button class="btn-google" id="google-signin-btn" onclick="loginWithGoogle()">
-          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="19" height="19" alt="G" />
-          <span data-i18n="btn_google">Continue with Google</span>
-        </button>
       </div>
     </div>
 
@@ -694,7 +683,6 @@
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
   const firebaseConfig = {
@@ -706,9 +694,15 @@
     appId: "1:1072843934824:web:56f7bb40c4bad2dcdc3fdd",
     measurementId: "G-H0GH68M4WN"
   };
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  const db = firebase.firestore();
+
+  let db = null;
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+  } catch (_e) {}
+
+  const DUMMY_OTP_CODE = "123456";
+  const SESSION_KEY = "kk_customer_otp_session_v1";
 
   const I18N = {
     en: {
@@ -718,8 +712,7 @@
       dr_lang: "🌐 Language (EN / HI)", dr_logout: "🚪 Logout",
       login_hero: "Get Loans up to ₹5,00,000", login_sub: "100% Paperless LSP Journey • Partner Bank/NBFC Disbursal",
       lbl_mobile_10: "Mobile Number (10 Digits)", btn_send_otp: "Send Mobile OTP",
-      lbl_enter_otp: "Enter 6-Digit OTP", btn_verify_otp: "Verify OTP & Continue →",
-      or_continue: "OR CONTINUE WITH", btn_google: "Continue with Google",
+      lbl_enter_otp: "Enter 6-Digit OTP (Dummy: 123456)", btn_verify_otp: "Verify OTP & Continue →",
       hero_badge: "LSP ELIGIBLE LOAN LIMIT", hero_sub: "LSP Onboarding • Partner Bank/NBFC Credit & Disbursal",
       credit_score_lbl: "Credit Score", not_checked: "Not checked",
       btn_withdraw: "Apply via LSP →", btn_overview_short: "Loan Overview",
@@ -778,8 +771,7 @@
       dr_lang: "🌐 भाषा (EN / HI)", dr_logout: "🚪 लॉगआउट",
       login_hero: "₹5,00,000 तक का लोन पाएं", login_sub: "100% पेपरलेस LSP प्रक्रिया • पार्टनर बैंक/NBFC वितरण",
       lbl_mobile_10: "मोबाइल नंबर (10 अंक)", btn_send_otp: "मोबाइल OTP भेजें",
-      lbl_enter_otp: "6 अंकों का OTP दर्ज करें", btn_verify_otp: "OTP सत्यापित करें और आगे बढ़ें →",
-      or_continue: "या इससे जारी रखें", btn_google: "Google से जारी रखें",
+      lbl_enter_otp: "6 अंकों का OTP दर्ज करें (डमी: 123456)", btn_verify_otp: "OTP सत्यापित करें और आगे बढ़ें →",
       hero_badge: "LSP पात्र लोन सीमा", hero_sub: "LSP ऑनबोर्डिंग • पार्टनर बैंक/NBFC क्रेडिट और वितरण",
       credit_score_lbl: "क्रेडिट स्कोर", not_checked: "जांचा नहीं गया",
       btn_withdraw: "LSP से आवेदन करें →", btn_overview_short: "लोन ओवरव्यू",
@@ -838,19 +830,45 @@
   let uploadedDocs = { selfie: "", pan: "", bank: "" };
   let currentTrackedLead = null;
   let currentLspRefId = "";
-  let otpConfirmation = null;
-  let recaptchaWidget = null;
+  let pendingOtpPhone = "";
+  let activeSession = null;
+  let leadsUnsub = null;
   let splashDone = false;
 
-  function isFullyAuthenticated(user) {
-    if (!user) return false;
-    return !!user.phoneNumber || sessionStorage.getItem('kk_otp_verified_' + user.uid) === '1';
+  function loadStoredSession() {
+    try {
+      const raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return (parsed && parsed.phone && parsed.uid) ? parsed : null;
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  function saveStoredSession(sess) {
+    activeSession = sess;
+    try {
+      const serialized = JSON.stringify(sess);
+      sessionStorage.setItem(SESSION_KEY, serialized);
+      localStorage.setItem(SESSION_KEY, serialized);
+    } catch (_e) {}
+  }
+
+  function clearStoredSession() {
+    activeSession = null;
+    if (leadsUnsub) {
+      try { leadsUnsub(); } catch (_e) {}
+      leadsUnsub = null;
+    }
+    try {
+      sessionStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(SESSION_KEY);
+    } catch (_e) {}
   }
 
   function handleBrandClick() {
-    const user = auth.currentUser;
-    if (!user) return showLogin();
-    if (!isFullyAuthenticated(user)) return applyAuthRoute(user);
+    if (!activeSession) return showLogin();
     goHome();
   }
 
@@ -870,6 +888,14 @@
       `).join("");
     }
     updateHomeSlider();
+    if (activeSession) {
+      const displayFirst = (currentTrackedLead && currentTrackedLead.name)
+        ? currentTrackedLead.name.split(" ")[0]
+        : activeSession.phone.slice(-4);
+      document.getElementById('greeting-title').innerText = currentLang === "hi"
+        ? `नमस्ते, ${displayFirst} 👋`
+        : `Welcome, ${displayFirst} 👋`;
+    }
     if (currentTrackedLead) {
       setCreditScoreDisplay(currentTrackedLead.verifiedCreditScore ?? null);
       openOverviewTabIfVisible();
@@ -896,7 +922,7 @@
     return Math.round((amt * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1));
   }
 
-  function triggerSplashThenRoute(user) {
+  function triggerSplashThenRoute(sess) {
     const splash = document.getElementById('splash-screen');
     splash.classList.remove('hidden');
     splash.style.opacity = '1';
@@ -905,19 +931,17 @@
       setTimeout(() => {
         splash.classList.add('hidden');
         splashDone = true;
-        applyAuthRoute(user);
+        applySessionRoute(sess);
       }, 220);
-    }, 1000);
+    }, 850);
   }
 
-  function applyAuthRoute(user) {
+  function applySessionRoute(sess) {
     const nav = document.getElementById('bottom-nav');
     const menuBtn = document.getElementById('menu-btn');
-    const googleWrap = document.getElementById('google-login-wrap');
-    if (!user) {
+    if (!sess) {
       nav.classList.add('hidden');
       menuBtn.classList.add('hidden');
-      googleWrap.classList.remove('hidden');
       document.getElementById('greeting-title').innerText = currentLang === "hi" ? "स्वागत है! 👋" : "Welcome! 👋";
       setCreditScoreDisplay(null);
       resetOverviewDisplay();
@@ -925,55 +949,33 @@
       return;
     }
 
-    if (!isFullyAuthenticated(user)) {
-      nav.classList.add('hidden');
-      menuBtn.classList.add('hidden');
-      googleWrap.classList.add('hidden');
-      showLogin();
-      showMsg(currentLang === "hi"
-        ? "Google लॉगिन पूरा हुआ। आगे बढ़ने के लिए अपना 10 अंकों का मोबाइल नंबर OTP से सत्यापित करें।"
-        : "Google sign-in complete. Please verify your 10-digit mobile number with OTP.");
-      return;
-    }
-
-    googleWrap.classList.remove('hidden');
     nav.classList.remove('hidden');
     menuBtn.classList.remove('hidden');
-    const name = user.displayName || "Customer";
-    const phoneText = user.phoneNumber || sessionStorage.getItem('kk_otp_phone_' + user.uid) || "--";
-    const refCode = "KK-" + user.uid.slice(0, 5).toUpperCase();
+    const tenDigits = sess.phone.replace("+91", "").slice(-10);
+    const refCode = "KK-" + tenDigits.slice(-5);
+    const nameLabel = (currentTrackedLead && currentTrackedLead.name) || ("User " + tenDigits.slice(-4));
 
     document.getElementById('greeting-title').innerText = currentLang === "hi"
-      ? `नमस्ते, ${name.split(" ")[0]} 👋`
-      : `Welcome, ${name.split(" ")[0]} 👋`;
-    document.getElementById('dr-name').innerText = name;
-    document.getElementById('dr-phone').innerText = phoneText;
-    document.getElementById('dr-email').innerText = user.email || "--";
-    document.getElementById('prof-name').innerText = name;
-    document.getElementById('prof-contact').innerText = phoneText;
+      ? `नमस्ते, ${nameLabel.split(" ")[0]} 👋`
+      : `Welcome, ${nameLabel.split(" ")[0]} 👋`;
+    document.getElementById('dr-name').innerText = nameLabel;
+    document.getElementById('dr-phone').innerText = sess.phone;
+    document.getElementById('dr-email').innerText = "OTP Verified";
+    document.getElementById('prof-name').innerText = nameLabel;
+    document.getElementById('prof-contact').innerText = sess.phone;
     document.getElementById('prof-ref').innerText = refCode;
     document.getElementById('ref-code-display').innerText = refCode;
 
-    if (user.displayName && !document.getElementById('fullName').value) {
-      document.getElementById('fullName').value = user.displayName;
-    }
-    if (phoneText !== "--" && !document.getElementById('custPhone').value) {
-      document.getElementById('custPhone').value = phoneText.replace("+91", "").slice(-10);
+    if (!document.getElementById('custPhone').value) {
+      document.getElementById('custPhone').value = tenDigits;
     }
 
-    listenUserLeads(user.uid);
+    listenUserLeads(sess.uid, sess.phone);
     goHome();
   }
 
-  auth.onAuthStateChanged((user) => {
-    if (!splashDone) triggerSplashThenRoute(user);
-    else applyAuthRoute(user);
-  });
-
   function toggleDrawer(show) {
-    if (show && (!auth.currentUser || !isFullyAuthenticated(auth.currentUser))) {
-      return applyAuthRoute(auth.currentUser);
-    }
+    if (show && !activeSession) return showLogin();
     document.getElementById('drawer-overlay').classList.toggle('hidden', !show);
   }
 
@@ -1008,66 +1010,39 @@
 
   function sendCustomerOTP() {
     const ph = document.getElementById('login-phone').value.trim();
-    if (ph.length !== 10) {
+    if (!/^\d{10}$/.test(ph)) {
       return showMsg(currentLang === "hi" ? "कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें।" : "Please enter a valid 10-digit mobile number.", true);
     }
-    const btn = document.getElementById('send-otp-btn');
-    btn.disabled = true;
-    try {
-      if (!recaptchaWidget) {
-        recaptchaWidget = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'normal' });
-      }
-      const phoneStr = "+91" + ph;
-      const curUser = auth.currentUser;
-      const promise = curUser
-        ? curUser.linkWithPhoneNumber(phoneStr, recaptchaWidget)
-        : auth.signInWithPhoneNumber(phoneStr, recaptchaWidget);
-
-      promise.then((res) => {
-        btn.disabled = false;
-        otpConfirmation = res;
-        document.getElementById('otp-verify-box').classList.remove('hidden');
-        showMsg(currentLang === "hi" ? "OTP सफलतापूर्वक भेजा गया है।" : "OTP sent successfully.");
-      }).catch((err) => {
-        btn.disabled = false;
-        showMsg("OTP Error: " + err.message, true);
-      });
-    } catch (e) {
-      btn.disabled = false;
-      showMsg("OTP Error: " + e.message, true);
-    }
+    pendingOtpPhone = "+91" + ph;
+    document.getElementById('otp-code').value = DUMMY_OTP_CODE;
+    document.getElementById('otp-verify-box').classList.remove('hidden');
+    showMsg(currentLang === "hi"
+      ? `डमी OTP (${DUMMY_OTP_CODE}) तैयार है — सत्यापित करें बटन दबाएं।`
+      : `Dummy OTP (${DUMMY_OTP_CODE}) ready — click Verify OTP & Continue.`);
   }
 
   function verifyCustomerOTP() {
     const code = document.getElementById('otp-code').value.trim();
-    const ph = document.getElementById('login-phone').value.trim();
-    if (!otpConfirmation || code.length < 4) {
-      return showMsg(currentLang === "hi" ? "कृपया मान्य OTP दर्ज करें।" : "Please enter a valid OTP code.", true);
+    const phInput = document.getElementById('login-phone').value.trim();
+    const fullPhone = pendingOtpPhone || (/^\d{10}$/.test(phInput) ? "+91" + phInput : "");
+    if (!/^\d{10}$/.test(fullPhone.replace("+91", ""))) {
+      return showMsg(currentLang === "hi" ? "कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें।" : "Please enter a valid 10-digit mobile number.", true);
     }
-    const btn = document.getElementById('verify-otp-btn');
-    btn.disabled = true;
-    otpConfirmation.confirm(code)
-      .then((res) => {
-        btn.disabled = false;
-        const u = res.user || auth.currentUser;
-        if (u) {
-          sessionStorage.setItem('kk_otp_verified_' + u.uid, '1');
-          sessionStorage.setItem('kk_otp_phone_' + u.uid, '+91' + ph);
-        }
-        applyAuthRoute(u);
-      })
-      .catch((err) => {
-        btn.disabled = false;
-        showMsg("Invalid OTP: " + err.message, true);
-      });
+    if (code !== DUMMY_OTP_CODE) {
+      return showMsg(currentLang === "hi"
+        ? `कृपया डमी OTP ${DUMMY_OTP_CODE} दर्ज करें।`
+        : `Please enter the dummy OTP ${DUMMY_OTP_CODE}.`, true);
+    }
+    const uid = "otp_" + fullPhone.replace("+91", "");
+    saveStoredSession({ uid, phone: fullPhone, verifiedAt: Date.now() });
+    applySessionRoute(activeSession);
   }
 
-  function loginWithGoogle() {
-    auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
-      .catch((err) => showMsg("Sign-In Error: " + err.message, true));
+  function logout() {
+    clearStoredSession();
+    currentTrackedLead = null;
+    applySessionRoute(null);
   }
-
-  function logout() { auth.signOut(); }
 
   function showMsg(t, isErr = false) {
     const el = document.getElementById('status-msg');
@@ -1087,9 +1062,7 @@
   function showLogin() { hideAllScreens(); document.getElementById('login-view').classList.remove('hidden'); }
 
   function goHome() {
-    const user = auth.currentUser;
-    if (!user) return showLogin();
-    if (!isFullyAuthenticated(user)) return applyAuthRoute(user);
+    if (!activeSession) return showLogin();
     hideAllScreens();
     document.getElementById('home-view').classList.remove('hidden');
     document.getElementById('nav-home').classList.add('active');
@@ -1097,46 +1070,32 @@
   }
 
   function openLoansTab() {
-    const user = auth.currentUser;
-    if (!user) return showLogin();
-    if (!isFullyAuthenticated(user)) return applyAuthRoute(user);
+    if (!activeSession) return showLogin();
     hideAllScreens(); document.getElementById('loans-tab-view').classList.remove('hidden'); document.getElementById('nav-loans').classList.add('active');
   }
   function openCreditTab() {
-    const user = auth.currentUser;
-    if (!user) return showLogin();
-    if (!isFullyAuthenticated(user)) return applyAuthRoute(user);
+    if (!activeSession) return showLogin();
     hideAllScreens(); document.getElementById('credit-tab-view').classList.remove('hidden'); document.getElementById('nav-credit').classList.add('active');
   }
   function openProfileTab() {
-    const user = auth.currentUser;
-    if (!user) return showLogin();
-    if (!isFullyAuthenticated(user)) return applyAuthRoute(user);
+    if (!activeSession) return showLogin();
     hideAllScreens(); document.getElementById('profile-tab-view').classList.remove('hidden'); document.getElementById('nav-profile').classList.add('active');
   }
   function openReferralTab() {
-    const user = auth.currentUser;
-    if (!user) return showLogin();
-    if (!isFullyAuthenticated(user)) return applyAuthRoute(user);
+    if (!activeSession) return showLogin();
     hideAllScreens(); document.getElementById('referral-tab-view').classList.remove('hidden');
   }
   function openHelpTab() {
-    const user = auth.currentUser;
-    if (!user) return showLogin();
-    if (!isFullyAuthenticated(user)) return applyAuthRoute(user);
+    if (!activeSession) return showLogin();
     hideAllScreens(); document.getElementById('help-tab-view').classList.remove('hidden');
   }
   function openAboutTab() {
-    const user = auth.currentUser;
-    if (!user) return showLogin();
-    if (!isFullyAuthenticated(user)) return applyAuthRoute(user);
+    if (!activeSession) return showLogin();
     hideAllScreens(); document.getElementById('about-tab-view').classList.remove('hidden');
   }
 
   function openOverviewTab() {
-    const user = auth.currentUser;
-    if (!user) return showLogin();
-    if (!isFullyAuthenticated(user)) return applyAuthRoute(user);
+    if (!activeSession) return showLogin();
     hideAllScreens();
     document.getElementById('overview-tab-view').classList.remove('hidden');
     resetOverviewDisplay();
@@ -1180,9 +1139,7 @@
   }
 
   function startLoanFlow(productType) {
-    const user = auth.currentUser;
-    if (!user) return showLogin();
-    if (!isFullyAuthenticated(user)) return applyAuthRoute(user);
+    if (!activeSession) return showLogin();
     selectedLoanProduct = productType;
     currentLspRefId = "KKLSP-" + Date.now().toString().slice(-6);
     const dict = I18N[currentLang] || I18N.en;
@@ -1193,9 +1150,7 @@
   }
 
   function openTracker() {
-    const user = auth.currentUser;
-    if (!user) return showLogin();
-    if (!isFullyAuthenticated(user)) return applyAuthRoute(user);
+    if (!activeSession) return showLogin();
     showStep(6);
     if (currentTrackedLead) renderTracker(currentTrackedLead);
   }
@@ -1235,14 +1190,31 @@
     reader.readAsDataURL(file);
   }
 
-  function listenUserLeads(uid) {
-    db.collection("leads").where("uid", "==", uid).onSnapshot((snap) => {
+  function listenUserLeads(uid, phone) {
+    if (leadsUnsub) {
+      try { leadsUnsub(); } catch (_e) {}
+      leadsUnsub = null;
+    }
+    if (!db) return;
+    const queryRef = phone
+      ? db.collection("leads").where("phone", "==", phone)
+      : db.collection("leads").where("uid", "==", uid);
+
+    leadsUnsub = queryRef.onSnapshot((snap) => {
       document.getElementById('loan-count-badge').innerText = snap.size;
       if (!snap.empty) {
         const arr = [];
         snap.forEach(d => arr.push(d.data()));
         arr.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
         currentTrackedLead = arr[0];
+        if (currentTrackedLead.name) {
+          const fn = currentTrackedLead.name.split(" ")[0];
+          document.getElementById('greeting-title').innerText = currentLang === "hi"
+            ? `नमस्ते, ${fn} 👋`
+            : `Welcome, ${fn} 👋`;
+          document.getElementById('dr-name').innerText = currentTrackedLead.name;
+          document.getElementById('prof-name').innerText = currentTrackedLead.name;
+        }
         setCreditScoreDisplay(currentTrackedLead.verifiedCreditScore ?? null);
         if (!document.getElementById('step-6').classList.contains('hidden')) renderTracker(currentTrackedLead);
         openOverviewTabIfVisible();
@@ -1273,12 +1245,7 @@
     }
 
     const fullPhone = "+91" + phone;
-    db.collection("leads").where("phone", "==", fullPhone).get().then((snap) => {
-      if (snap.docs.some(d => d.data().status !== "Rejected")) {
-        return showMsg(currentLang === "hi"
-          ? "यह मोबाइल नंबर पहले से एक आवेदन में उपयोग हो चुका है। डुप्लिकेट नंबर की अनुमति नहीं है।"
-          : "This mobile number is already associated with an existing application. Duplicate numbers are not permitted.", true);
-      }
+    const proceedOffer = () => {
       if (!currentLspRefId) currentLspRefId = "KKLSP-" + Date.now().toString().slice(-6);
       let maxEligible = Math.min(Math.max(income * 8, 25000), 500000);
       maxEligible = Math.floor(maxEligible / 5000) * 5000;
@@ -1289,6 +1256,17 @@
       slider.value = Math.min(homeChosen, maxEligible);
       calculateEMI();
       showStep(3);
+    };
+
+    if (!db) return proceedOffer();
+
+    db.collection("leads").where("phone", "==", fullPhone).get().then((snap) => {
+      if (snap.docs.some(d => d.data().status !== "Rejected")) {
+        return showMsg(currentLang === "hi"
+          ? "यह मोबाइल नंबर पहले से एक आवेदन में उपयोग हो चुका है। डुप्लिकेट नंबर की अनुमति नहीं है।"
+          : "This mobile number is already associated with an existing application. Duplicate numbers are not permitted.", true);
+      }
+      proceedOffer();
     }).catch((err) => {
       showMsg("Verification Error: " + err.message, true);
     });
@@ -1318,9 +1296,7 @@
   }
 
   function submitFullApplication() {
-    const user = auth.currentUser;
-    if (!user) return showLogin();
-    if (!isFullyAuthenticated(user)) return applyAuthRoute(user);
+    if (!activeSession) return showLogin();
     const accNo = document.getElementById('accNo').value.trim();
     const ifsc = document.getElementById('ifsc').value.trim().toUpperCase();
     if (!accNo || !ifsc) return showMsg(currentLang === "hi" ? "कृपया बैंक खाता संख्या और IFSC कोड दर्ज करें।" : "Please enter Bank Account Number and IFSC Code.", true);
@@ -1333,9 +1309,60 @@
     const phoneVal = "+91" + document.getElementById('custPhone').value.trim();
     const amount = Number(document.getElementById('loan-slider').value);
     const tenure = Number(document.getElementById('tenure-slider').value);
-    const timestamp = firebase.firestore.FieldValue.serverTimestamp();
     const lspRefId = currentLspRefId || ("KKLSP-" + Date.now().toString().slice(-6));
     const refUsed = document.getElementById('appliedRefCode').value.trim().toUpperCase();
+    const uid = activeSession.uid || ("otp_" + phoneVal.replace("+91", ""));
+
+    const leadData = {
+      lspRefId,
+      channel: "LSP",
+      lspStage: "Submitted to LSP",
+      partnerRE: "Unassigned",
+      lenderStatus: "Pending Partner RE Routing",
+      loanProduct: selectedLoanProduct,
+      referredByCode: refUsed || "",
+      department: "Sales",
+      approvalStage: "Staff",
+      verifiedCreditScore: null,
+      uid,
+      email: "",
+      phone: phoneVal,
+      name: document.getElementById('fullName').value.trim(),
+      dob: document.getElementById('dob').value,
+      gender: document.getElementById('gender').value,
+      pan: document.getElementById('pan').value.trim().toUpperCase(),
+      pincode: document.getElementById('pincode').value.trim(),
+      empType: document.getElementById('empType').value,
+      monthlyIncome: Number(document.getElementById('income').value),
+      amount,
+      tenure,
+      aadhaarLast4: document.getElementById('aadhaarLast4').value.trim(),
+      address: document.getElementById('address').value.trim(),
+      city: document.getElementById('city').value.trim(),
+      state: document.getElementById('state').value.trim(),
+      bankName: document.getElementById('bankName').value.trim(),
+      accountNo: accNo,
+      ifsc,
+      docSelfie: uploadedDocs.selfie,
+      docPan: uploadedDocs.pan,
+      docBank: uploadedDocs.bank,
+      consentGiven: true,
+      status: "New",
+      createdAt: db ? firebase.firestore.FieldValue.serverTimestamp() : Date.now()
+    };
+
+    const finishSuccess = () => {
+      btn.disabled = false;
+      applyLanguage();
+      currentTrackedLead = leadData;
+      renderTracker(leadData);
+      showStep(6);
+      showMsg(currentLang === "hi"
+        ? "LSP आवेदन (" + lspRefId + ") सफलतापूर्वक जमा हो गया।"
+        : "LSP Application (" + lspRefId + ") submitted successfully.");
+    };
+
+    if (!db) return finishSuccess();
 
     db.collection("leads").where("phone", "==", phoneVal).get().then((snap) => {
       if (snap.docs.some(d => d.data().status !== "Rejected")) {
@@ -1343,66 +1370,19 @@
         applyLanguage();
         return showMsg(currentLang === "hi" ? "डुप्लिकेट मोबाइल नंबर की अनुमति नहीं है।" : "Duplicate mobile number is not allowed.", true);
       }
-
-      const leadData = {
-        lspRefId,
-        channel: "LSP",
-        lspStage: "Submitted to LSP",
-        partnerRE: "Unassigned",
-        lenderStatus: "Pending Partner RE Routing",
-        loanProduct: selectedLoanProduct,
-        referredByCode: refUsed || "",
-        department: "Sales",
-        approvalStage: "Staff",
-        verifiedCreditScore: null,
-        uid: user.uid,
-        email: user.email || '',
-        phone: phoneVal,
-        name: document.getElementById('fullName').value.trim(),
-        dob: document.getElementById('dob').value,
-        gender: document.getElementById('gender').value,
-        pan: document.getElementById('pan').value.trim().toUpperCase(),
-        pincode: document.getElementById('pincode').value.trim(),
-        empType: document.getElementById('empType').value,
-        monthlyIncome: Number(document.getElementById('income').value),
-        amount,
-        tenure,
-        aadhaarLast4: document.getElementById('aadhaarLast4').value.trim(),
-        address: document.getElementById('address').value.trim(),
-        city: document.getElementById('city').value.trim(),
-        state: document.getElementById('state').value.trim(),
-        bankName: document.getElementById('bankName').value.trim(),
-        accountNo: accNo,
-        ifsc,
-        docSelfie: uploadedDocs.selfie,
-        docPan: uploadedDocs.pan,
-        docBank: uploadedDocs.bank,
-        consentGiven: true,
-        status: "New",
-        createdAt: timestamp
-      };
-
+      const ts = firebase.firestore.FieldValue.serverTimestamp();
       Promise.all([
-        db.collection("leads").add(leadData),
+        db.collection("leads").add({ ...leadData, createdAt: ts }),
         db.collection("consent_logs").add({
-          uid: user.uid,
+          uid,
           phone: phoneVal,
           lspRefId,
           channel: "LSP",
           loanProduct: selectedLoanProduct,
           consentText: "Accepted Kanha Kredit LSP Consent, Privacy Policy, KFS & Terms",
-          acceptedAt: timestamp
+          acceptedAt: ts
         })
-      ]).then(() => {
-        btn.disabled = false;
-        applyLanguage();
-        currentTrackedLead = leadData;
-        renderTracker(leadData);
-        showStep(6);
-        showMsg(currentLang === "hi"
-          ? "LSP आवेदन (" + lspRefId + ") सफलतापूर्वक जमा हो गया।"
-          : "LSP Application (" + lspRefId + ") submitted successfully.");
-      }).catch((err) => {
+      ]).then(finishSuccess).catch((err) => {
         btn.disabled = false;
         applyLanguage();
         showMsg("Submission Error: " + err.message, true);
@@ -1444,8 +1424,10 @@
     w.document.close();
   }
 
+  activeSession = loadStoredSession();
   applyLanguage();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  triggerSplashThenRoute(activeSession);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
