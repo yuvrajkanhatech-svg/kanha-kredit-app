@@ -54,7 +54,6 @@
     th, td { padding: 9px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
     th { background: #f8fafc; color: var(--navy); font-weight: 700; font-size: 11px; text-transform: uppercase; }
     .dept-pill { display: inline-block; background: #e0f2fe; color: #075985; font-weight: 700; font-size: 10.5px; padding: 3px 8px; border-radius: 6px; }
-    .chain-pill { display: inline-block; background: var(--amber-bg); color: var(--amber); font-weight: 700; font-size: 10.5px; padding: 3px 8px; border-radius: 999px; }
     .badge { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .badge-active { background: var(--green-bg); color: var(--green); }
     .badge-inactive { background: var(--red-bg); color: var(--red); }
@@ -188,7 +187,7 @@
       <div><label>Web Leads</label><input type="number" id="sr-web" placeholder="0" /></div>
       <div><label>Ad / Campaign Leads</label><input type="number" id="sr-ads" placeholder="0" /></div>
       <div><label>Referral / Field Leads</label><input type="number" id="sr-field" placeholder="0" /></div>
-      <div><label>Remarks (Pending / Completed)</label><input type="text" id="sr-note" placeholder="Source & follow-up summary" /></div>
+      <div><label>Remarks (Pending / Completed)</label><input type="text" id="sr-note" placeholder="Source &amp; follow-up summary" /></div>
       <div><button type="button" class="btn btn-navy" style="width:100%; padding:10px;" onclick="submitSalesReport()">Submit Sales Report</button></div>
     </div>
 
@@ -213,7 +212,7 @@
         <small style="color:var(--muted);">Operations mein sirf wahi leads/files aati hain jinka file/docs upload ho chuka hai • EOD auto-calculates PL, BL, Total, Pass, Fail, % &amp; Amount</small>
       </div>
       <div class="toolbar-actions">
-        <button id="head-tech-btn-ops" type="button" class="btn btn-amber" onclick="openTechIssueModal('Operations & Credit')">Escalate Issue to Tech</button>
+        <button id="head-tech-btn-ops" type="button" class="btn btn-amber" onclick="openTechIssueModal('Operations &amp; Credit')">Escalate Issue to Tech</button>
         <button type="button" class="btn btn-green" onclick="submitOpsReport()">Submit Ops EOD Report</button>
       </div>
     </div>
@@ -257,7 +256,7 @@
     <div class="toolbar">
       <div>
         <h3 style="margin:0;">Tech &amp; Product — Admin Panel Queries &amp; Tasks</h3>
-        <small style="color:var(--muted);">Kisi bhi user/department ki query yahan aati hai; Tech team solve karke submit karegi toh query karne wale ko Resolved dikhega</small>
+        <small style="color:var(--muted);">Kisi bhi user/department ki query yahan aati hai; Tech team hi decide karke Resolve karegi aur query karne wale ko Resolved dikhega</small>
       </div>
     </div>
     <div class="form-grid">
@@ -354,7 +353,7 @@
         <h3 style="margin:0;">Admin &amp; HR — Employee Onboarding (Pending Super Admin Approval)</h3>
         <small style="color:var(--muted);">Har department ke hisaab se exact post chunein; Super Admin Team section se Approve karega tab UID activate hoga</small>
       </div>
-      <button id="head-tech-btn-hr" type="button" class="btn btn-amber" onclick="openTechIssueModal('Admin & HR')">Escalate Issue to Tech</button>
+      <button id="head-tech-btn-hr" type="button" class="btn btn-amber" onclick="openTechIssueModal('Admin &amp; HR')">Escalate Issue to Tech</button>
     </div>
     <div class="form-grid">
       <div><label>Firebase User UID</label><input type="text" id="hr-uid" placeholder="User UID" /></div>
@@ -540,7 +539,6 @@
   Object.values(DEPT_POST_OPTIONS).forEach(arr => arr.forEach(p => { POST_LABELS[p.key] = p.label; }));
 
   const APPROVAL_CHAIN = ["Staff", "TL", "Manager", "Department Head", "Super Admin Approved"];
-  const PARTNER_LENDERS = ["Unassigned", "IDFC FIRST Bank", "Poonawalla Fincorp", "Tata Capital", "Partner Bank / NBFC"];
   const ADMIN_DAY_KEY = "kk_admin_login_day";
 
   let allLeads = [], techTickets = [], hrRecords = [], teamRoster = [], financeEods = [], attRecords = [], salesReports = [], opsReports = [];
@@ -672,6 +670,31 @@
       lead.fileUploaded === true ||
       ["Docs Verified", "Sent to Lender", "Lender Query", "In Review", "Approved", "Disbursed"].includes(lead.lspStage || lead.status || "")
     );
+  }
+
+  function computeAutoLspStage(lead) {
+    const st = String(lead.status || "").toLowerCase();
+    if (st === "disbursed") return "Disbursed";
+    if (st === "approved") return "Sanctioned";
+    const hasOfferOrPartner = Boolean((lead.partnerRE && lead.partnerRE !== "Unassigned") || lead.offerGenerated || lead.lenderRouted || String(lead.lenderStatus || "").toLowerCase().includes("query") || String(lead.lenderStatus || "").toLowerCase().includes("sent"));
+    if (hasOfferOrPartner) return "Lender Query";
+    const hasVerification = Boolean(hasUploadedFile(lead) || lead.verified || lead.kycVerified || lead.bankVerified || lead.pan);
+    if (hasVerification) return "Verified";
+    return "New Lead";
+  }
+
+  function getAssignedOwnerLabel(lead) {
+    const stage = computeAutoLspStage(lead);
+    if (lead.assignedToName) {
+      return `${lead.department || "Sales"} • ${lead.assignedToName}`;
+    }
+    if (stage === "Lender Query") {
+      return `Operations / Credit • ${lead.partnerRE && lead.partnerRE !== "Unassigned" ? lead.partnerRE : "Partner RE Queue"}`;
+    }
+    if (stage === "Verified") {
+      return "Operations & Credit • Verification Desk";
+    }
+    return "Sales • Lead Sourcing Desk";
   }
 
   function getLeadSourceLabel(lead) {
@@ -1184,7 +1207,11 @@
     });
 
     listenCollectionSafe("leads", (rows) => {
-      allLeads = rows.map(raw => ({ ...raw, department: inferLeadDept(raw) }));
+      allLeads = rows.map(raw => {
+        const dept = inferLeadDept(raw);
+        const autoStage = computeAutoLspStage({ ...raw, department: dept });
+        return { ...raw, department: dept, autoStage };
+      });
       updateAutoFinanceStats();
       syncOpsAutoCalcUI();
       renderLeads();
@@ -1287,7 +1314,8 @@
       const amt = Number(l.amount || l.loanAmount || 0);
       const srcLabel = getLeadSourceLabel(l);
       const formStatus = getLeadFormCompletionLabel(l);
-      tbody.innerHTML += `<tr><td>${dt}</td><td><b>${l.lspRefId || '-'}</b></td><td><b>${l.name || '-'}</b></td><td>${l.phone || '-'}</td><td><span class="dept-pill">${srcLabel}</span></td><td><small>${formStatus}</small></td><td>₹${amt.toLocaleString('en-IN')}</td><td>${l.lspStage || l.status || 'New Lead'}</td><td style="display:flex;gap:5px;"><button type="button" class="btn btn-amber" onclick="sendForApproval('leads','${l.id}','${stage}')">Send Up</button><button type="button" class="btn btn-navy" onclick="viewLead('${l.id}')">View</button></td></tr>`;
+      const autoStage = l.autoStage || computeAutoLspStage(l);
+      tbody.innerHTML += `<tr><td>${dt}</td><td><b>${l.lspRefId || '-'}</b></td><td><b>${l.name || '-'}</b></td><td>${l.phone || '-'}</td><td><span class="dept-pill">${srcLabel}</span></td><td><small>${formStatus}</small></td><td>₹${amt.toLocaleString('en-IN')}</td><td><b>${autoStage}</b></td><td style="display:flex;gap:5px;"><button type="button" class="btn btn-amber" onclick="sendForApproval('leads','${l.id}','${stage}')">Send Up</button><button type="button" class="btn btn-navy" onclick="viewLead('${l.id}')">View</button></td></tr>`;
     });
   }
 
@@ -1300,11 +1328,16 @@
       const amt = Number(l.amount || l.loanAmount || 0);
       const docCount = [l.docSelfie, l.docPan, l.docBank].filter(Boolean).length;
       const docSummary = docCount > 0 ? `${docCount}/3 Docs` : "File Uploaded";
-      tbody.innerHTML += `<tr><td><b>${l.lspRefId || '-'}</b></td><td><b>${l.name || '-'}</b></td><td>${l.loanProduct || 'PL'}</td><td>₹${amt.toLocaleString('en-IN')}</td><td><span class="badge badge-active">${docSummary}</span></td><td>${l.lspStage || l.status || 'Docs Verified'}</td><td><button type="button" class="btn btn-navy" onclick="viewLead('${l.id}')">View</button></td></tr>`;
+      const autoStage = l.autoStage || computeAutoLspStage(l);
+      tbody.innerHTML += `<tr><td><b>${l.lspRefId || '-'}</b></td><td><b>${l.name || '-'}</b></td><td>${l.loanProduct || 'PL'}</td><td>₹${amt.toLocaleString('en-IN')}</td><td><span class="badge badge-active">${docSummary}</span></td><td><b>${autoStage}</b></td><td><button type="button" class="btn btn-navy" onclick="viewLead('${l.id}')">View</button></td></tr>`;
     });
   }
 
   function resolveTechTicket(ticketId) {
+    if (!currentUser || currentUser.department !== "Tech") {
+      alert("Sirf Tech team hi query resolve kar sakti hai.");
+      return;
+    }
     const note = prompt("Tech solution / fix summary likhein (query karne wale ko Resolved dikhega):", "Issue resolved by Tech team.");
     if (note === null) return;
     db.collection("tech_tickets").doc(ticketId).update({
@@ -1316,21 +1349,25 @@
   }
 
   function reopenTechTicket(ticketId) {
+    if (!currentUser || currentUser.department !== "Tech") {
+      alert("Sirf Tech team hi ticket reopen kar sakti hai.");
+      return;
+    }
     db.collection("tech_tickets").doc(ticketId).update({ status: "Open" });
   }
 
   function renderTech() {
     const tbody = document.getElementById('tech-tbody'); tbody.innerHTML = "";
-    const isTechOrSuper = currentUser && (currentUser.isSuper || currentUser.department === "Tech");
+    const isTechTeam = Boolean(currentUser && currentUser.department === "Tech");
     techTickets.forEach(t => {
       const desc = t.title || t.description || "-";
       const isRes = t.status === 'Resolved';
-      const resNote = t.resolutionNote || (isRes ? "Resolved" : "Awaiting Tech fix");
-      const actionBtn = isTechOrSuper
+      const resNote = t.resolutionNote || (isRes ? "Resolved" : "Awaiting Tech team decision");
+      const actionBtn = isTechTeam
         ? (isRes
             ? `<button type="button" class="btn btn-amber" onclick="reopenTechTicket('${t.id}')">Reopen</button>`
             : `<button type="button" class="btn btn-green" onclick="resolveTechTicket('${t.id}')">Resolve &amp; Send</button>`)
-        : `<span style="font-size:11px;color:var(--muted);">${isRes ? 'Returned Resolved' : 'In Tech Queue'}</span>`;
+        : `<span style="font-size:11px;color:var(--muted);">${isRes ? 'Resolved by Tech' : 'Pending Tech Team'}</span>`;
       tbody.innerHTML += `<tr><td><b>${t.module}</b></td><td>${desc}</td><td>${t.createdByName || t.reportedBy || 'Team'}</td><td><small>${resNote}</small></td><td><span class="badge ${isRes?'badge-active':'badge-inactive'}">${t.status}</span></td><td>${actionBtn}</td></tr>`;
     });
   }
@@ -1433,9 +1470,9 @@
   function viewLead(id) {
     const l = allLeads.find(x => x.id === id); if (!l) return;
     activeModalLeadId = id;
-    const currentPartner = PARTNER_LENDERS.includes(l.partnerRE) ? l.partnerRE : "Unassigned";
-    const partnerOptions = PARTNER_LENDERS.map(p => `<option value="${p}" ${currentPartner===p?'selected':''}>${p}</option>`).join("");
-    const currentStage = l.lspStage || "New Lead";
+    const autoStage = computeAutoLspStage(l);
+    const currentHolder = getAssignedOwnerLabel(l);
+    const partnerDisplay = l.partnerRE || "Auto / Partner RE";
 
     document.getElementById('m-title').innerText = `${l.name || 'Customer'} (${l.lspRefId || 'LSP'})`;
     document.getElementById('m-body').innerHTML = `
@@ -1458,19 +1495,12 @@
       <div class="detail-section">
         <div class="detail-grid">
           <div>
-            <label style="margin-top:0;">Partner RE Routing (Lenders Only)</label>
-            <select id="m-partner" onchange="db.collection('leads').doc('${id}').update({partnerRE:this.value})">
-              ${partnerOptions}
-            </select>
+            <label style="margin-top:0;">Current Holder (Read-Only)</label>
+            <input type="text" value="${currentHolder} • ${partnerDisplay}" readonly />
           </div>
           <div>
-            <label style="margin-top:0;">Internal LSP Ops Stage</label>
-            <select id="m-status" onchange="db.collection('leads').doc('${id}').update({lspStage:this.value})">
-              <option value="New Lead" ${currentStage==='New Lead'?'selected':''}>New Lead</option>
-              <option value="Docs Verified" ${currentStage==='Docs Verified'?'selected':''}>Docs Verified</option>
-              <option value="Sent to Lender" ${currentStage==='Sent to Lender'?'selected':''}>Sent to Lender</option>
-              <option value="Lender Query" ${currentStage==='Lender Query'?'selected':''}>Lender Query</option>
-            </select>
+            <label style="margin-top:0;">Auto LSP Stage (Process Driven)</label>
+            <input type="text" value="${autoStage}" readonly />
           </div>
         </div>
       </div>
@@ -1489,6 +1519,8 @@
     const l = allLeads.find(x => x.id === id); if (!l) return;
     const amt = Number(l.amount || l.loanAmount || 0);
     const inc = Number(l.monthlyIncome || 0);
+    const autoStage = computeAutoLspStage(l);
+    const currentHolder = getAssignedOwnerLabel(l);
     const docsHtml = `
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;text-align:center;">
         <div><div style="font-size:11px;font-weight:700;">Selfie</div>${l.docSelfie ? `<img src="${l.docSelfie}" style="width:100%;max-height:140px;object-fit:contain;border:1px solid #cbd5e1;border-radius:6px;margin-top:4px;"/>` : '<div style="padding:20px;border:1px dashed #cbd5e1;">Not Uploaded</div>'}</div>
@@ -1529,8 +1561,8 @@
           <div><b>Account Number:</b> ${l.accountNo || '-'}</div>
           <div><b>IFSC Code:</b> ${l.ifsc || '-'}</div>
           <div><b>Credit Score:</b> ${l.verifiedCreditScore || '--'}</div>
-          <div><b>Partner RE:</b> ${l.partnerRE || 'Unassigned'}</div>
-          <div><b>LSP Stage / Status:</b> ${l.lspStage || l.status || 'New Lead'}</div>
+          <div><b>Current Holder:</b> ${currentHolder}</div>
+          <div><b>Auto LSP Stage:</b> ${autoStage}</div>
         </div>
       </div>
       <div class="box">
@@ -1554,8 +1586,8 @@
   function closeModal() { activeModalLeadId = null; document.getElementById('lead-modal').classList.add('hidden'); }
   function exportLeadsCSV() {
     if (!allLeads.length) return;
-    const rows = allLeads.map(l => `"${l.lspRefId||''}","${l.name||''}","${l.phone||''}","${l.department}","${l.amount||l.loanAmount||0}","${l.partnerRE||'Unassigned'}","${l.lspStage||'New Lead'}"`);
-    const blob = new Blob([["Ref,Name,Phone,Dept,Amount,PartnerRE,LSPStage", ...rows].join("\n")], { type: "text/csv" });
+    const rows = allLeads.map(l => `"${l.lspRefId||''}","${l.name||''}","${l.phone||''}","${l.department}","${l.amount||l.loanAmount||0}","${getAssignedOwnerLabel(l)}","${computeAutoLspStage(l)}"`);
+    const blob = new Blob([["Ref,Name,Phone,Dept,Amount,Holder,AutoLSPStage", ...rows].join("\n")], { type: "text/csv" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Kanha_Kredit_Reports.csv"; a.click();
   }
 </script>
