@@ -34,6 +34,7 @@
     .login-box { max-width: 430px; margin: 65px auto; background: var(--card); padding: 30px 26px; border-radius: 16px; box-shadow: 0 14px 34px rgba(7,19,36,0.12); border-top: 5px solid var(--gold); text-align: center; }
     label { display: block; margin-top: 8px; font-size: 11.5px; font-weight: 700; color: #334155; text-align: left; }
     input, select, textarea { width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; background: #fff; font-family: inherit; }
+    input[readonly] { background: #f1f5f9; color: #334155; font-weight: 700; }
     .msg { margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--green); word-break: break-word; }
     .err { color: var(--red); }
     .container { max-width: 1300px; margin: 18px auto; padding: 0 16px; }
@@ -98,7 +99,7 @@
     <span id="admin-name-display">User</span>
     <span id="admin-post-chip" class="role-chip">POST</span>
     <span id="admin-dept-chip" class="role-chip">DEPT</span>
-    <button id="header-tech-btn" type="button" class="btn btn-amber hidden" onclick="openTechIssueModal('Header / Command')">Escalate to Tech</button>
+    <button id="header-tech-btn" type="button" class="btn btn-amber" onclick="openTechIssueModal('Header / Command')">Escalate to Tech</button>
     <button type="button" class="btn btn-gold" onclick="logout()">Logout</button>
   </div>
 </header>
@@ -144,7 +145,7 @@
     <button type="button" class="tab-btn hidden" id="tab-btn-consents" onclick="switchTab('consents', this)">RBI Consents</button>
   </div>
 
-  <!-- ALL REPORTS & SALES (WITH DONUTS) -->
+  <!-- ALL REPORTS & SALES -->
   <div id="sec-leads" class="card">
     <div id="super-charts" class="charts-row">
       <div class="chart-box">
@@ -163,12 +164,13 @@
 
     <div class="toolbar">
       <div>
-        <h3 style="margin:0;">Sales &amp; All Reports — LSP Pipeline</h3>
-        <small style="color:var(--muted);">Sales: Lead sourcing, eligibility &amp; docs | Operations: KYC check, file quality &amp; lender routing</small>
+        <h3 style="margin:0;">Sales &amp; All Reports — LSP Lead Sourcing</h3>
+        <small style="color:var(--muted);">Sales ka kaam leads lana, app/web/ad source track karna aur form fill-up complete karwa ke file upload tak bhejna hai</small>
       </div>
       <div class="toolbar-actions">
-        <button id="head-tech-btn-leads" type="button" class="btn btn-amber hidden" onclick="openTechIssueModal('Sales & Pipeline')">Escalate Issue to Tech</button>
-        <select id="dept-chooser" style="width:190px; margin:0; padding:8px;" onchange="renderLeads()">
+        <button id="head-tech-btn-leads" type="button" class="btn btn-amber" onclick="openTechIssueModal('Sales & Pipeline')">Escalate Issue to Tech</button>
+        <select id="dept-chooser" style="width:205px; margin:0; padding:8px;" onchange="renderLeads()">
+          <option value="SALES_ONLY">Sales Department Only</option>
           <option value="ALL">All Departments</option>
           <option value="Sales">Sales</option>
           <option value="Operations">Operations</option>
@@ -183,22 +185,22 @@
 
     <div class="form-grid" id="sales-report-form">
       <div><label>App Organic Leads</label><input type="number" id="sr-organic" placeholder="0" /></div>
-      <div><label>Referral Leads</label><input type="number" id="sr-ref" placeholder="0" /></div>
-      <div><label>Field / CRO Leads</label><input type="number" id="sr-field" placeholder="0" /></div>
-      <div><label>Digital / Ads Leads</label><input type="number" id="sr-ads" placeholder="0" /></div>
-      <div><label>Remarks</label><input type="text" id="sr-note" placeholder="Source summary" /></div>
+      <div><label>Web Leads</label><input type="number" id="sr-web" placeholder="0" /></div>
+      <div><label>Ad / Campaign Leads</label><input type="number" id="sr-ads" placeholder="0" /></div>
+      <div><label>Referral / Field Leads</label><input type="number" id="sr-field" placeholder="0" /></div>
+      <div><label>Remarks (Pending / Completed)</label><input type="text" id="sr-note" placeholder="Source & follow-up summary" /></div>
       <div><button type="button" class="btn btn-navy" style="width:100%; padding:10px;" onclick="submitSalesReport()">Submit Sales Report</button></div>
     </div>
 
     <h4 style="margin:14px 0 6px;">Submitted Sales Daily Reports</h4>
     <table>
-      <thead><tr><th>Date</th><th>Submitted By</th><th>Organic</th><th>Referral</th><th>Field / Ads</th><th>Remarks</th></tr></thead>
+      <thead><tr><th>Date</th><th>Submitted By</th><th>App</th><th>Web</th><th>Ad / Field / Ref</th><th>Remarks</th></tr></thead>
       <tbody id="sales-reports-tbody"></tbody>
     </table>
 
-    <h4 style="margin:18px 0 6px;">Leads &amp; Pipeline</h4>
+    <h4 style="margin:18px 0 6px;">Sales Leads (App / Web / Ad Funnel &amp; Form Completion)</h4>
     <table>
-      <thead><tr><th>Date</th><th>LSP Ref</th><th>Customer</th><th>Phone</th><th>Dept</th><th>Amount (₹)</th><th>Approval Chain</th><th>LSP Stage</th><th>Actions</th></tr></thead>
+      <thead><tr><th>Date</th><th>LSP Ref</th><th>Customer</th><th>Phone</th><th>Source / Channel</th><th>Form &amp; File Status</th><th>Amount (₹)</th><th>LSP Stage</th><th>Actions</th></tr></thead>
       <tbody id="leads-tbody"></tbody>
     </table>
   </div>
@@ -207,30 +209,45 @@
   <div id="sec-ops" class="card hidden">
     <div class="toolbar">
       <div>
-        <h3 style="margin:0;">Operations &amp; Credit — Daily Report &amp; KYC</h3>
-        <small style="color:var(--muted);">Operations team verification, eligibility &amp; partner lender submission sambhalti hai (Sales sourcing se alag)</small>
+        <h3 style="margin:0;">Operations &amp; Credit — Uploaded Files &amp; Auto EOD Report</h3>
+        <small style="color:var(--muted);">Operations mein sirf wahi leads/files aati hain jinka file/docs upload ho chuka hai • EOD auto-calculates PL, BL, Total, Pass, Fail, % &amp; Amount</small>
       </div>
-      <button id="head-tech-btn-ops" type="button" class="btn btn-amber hidden" onclick="openTechIssueModal('Operations & Credit')">Escalate Issue to Tech</button>
-    </div>
-    <div class="form-grid">
-      <div><label>PL Count</label><input type="number" id="op-pl" placeholder="0" /></div>
-      <div><label>BL Count</label><input type="number" id="op-bl" placeholder="0" /></div>
-      <div><label>Total Leads</label><input type="number" id="op-total" placeholder="0" /></div>
-      <div><label>Passed / Approved</label><input type="number" id="op-pass" placeholder="0" /></div>
-      <div><label>Rejected</label><input type="number" id="op-rej" placeholder="0" /></div>
-      <div><label>Amount Passed (₹)</label><input type="number" id="op-amt" placeholder="0" /></div>
-      <div><button type="button" class="btn btn-navy" style="width:100%; padding:10px;" onclick="submitOpsReport()">Submit Ops Report</button></div>
+      <div class="toolbar-actions">
+        <button id="head-tech-btn-ops" type="button" class="btn btn-amber" onclick="openTechIssueModal('Operations & Credit')">Escalate Issue to Tech</button>
+        <button type="button" class="btn btn-green" onclick="submitOpsReport()">Submit Ops EOD Report</button>
+      </div>
     </div>
 
-    <h4 style="margin:14px 0 6px;">Submitted Operations Daily Reports</h4>
+    <div class="auto-strip">
+      <span>PL Count: <span id="auto-op-pl">0</span></span>
+      <span>BL Count: <span id="auto-op-bl">0</span></span>
+      <span>Total Uploaded Files: <span id="auto-op-total">0</span></span>
+      <span>Pass: <span id="auto-op-pass" style="color:#15803d;">0</span></span>
+      <span>Fail / Reject: <span id="auto-op-fail" style="color:#b91c1c;">0</span></span>
+      <span>Pass %: <span id="auto-op-pct">0%</span></span>
+      <span>Total Amount: <span id="auto-op-amt">₹0</span></span>
+    </div>
+
+    <div class="form-grid">
+      <div><label>Report Date</label><input type="date" id="op-date" /></div>
+      <div><label>Auto PL Count</label><input type="number" id="op-pl" readonly /></div>
+      <div><label>Auto BL Count</label><input type="number" id="op-bl" readonly /></div>
+      <div><label>Auto Total Files</label><input type="number" id="op-total" readonly /></div>
+      <div><label>Auto Passed</label><input type="number" id="op-pass" readonly /></div>
+      <div><label>Auto Failed / Rejected</label><input type="number" id="op-rej" readonly /></div>
+      <div><label>Auto Pass %</label><input type="text" id="op-pct" readonly /></div>
+      <div><label>Auto Amount (₹)</label><input type="number" id="op-amt" readonly /></div>
+    </div>
+
+    <h4 style="margin:14px 0 6px;">Submitted Operations EOD / Date-Wise Reports</h4>
     <table>
-      <thead><tr><th>Date</th><th>Submitted By</th><th>PL / BL</th><th>Total</th><th>Pass / Reject</th><th>Amount Passed (₹)</th></tr></thead>
+      <thead><tr><th>Date</th><th>Submitted By</th><th>PL / BL</th><th>Total</th><th>Pass / Fail</th><th>Pass %</th><th>Amount (₹)</th></tr></thead>
       <tbody id="ops-reports-tbody"></tbody>
     </table>
 
-    <h4 style="margin:18px 0 6px;">Customer KYC &amp; Loan Queue</h4>
+    <h4 style="margin:18px 0 6px;">File-Uploaded Queue (Operations Verification &amp; Lender Routing)</h4>
     <table>
-      <thead><tr><th>LSP Ref</th><th>Applicant</th><th>Product</th><th>Loan (₹)</th><th>Approval Chain</th><th>LSP Stage</th><th>Actions</th></tr></thead>
+      <thead><tr><th>LSP Ref</th><th>Applicant</th><th>Product</th><th>Loan (₹)</th><th>Docs / File</th><th>LSP Stage</th><th>Actions</th></tr></thead>
       <tbody id="ops-tbody"></tbody>
     </table>
   </div>
@@ -240,30 +257,31 @@
     <div class="toolbar">
       <div>
         <h3 style="margin:0;">Tech &amp; Product — Admin Panel Queries &amp; Tasks</h3>
-        <small style="color:var(--muted);">Super Admin / Department Head ke issues aur queries yahan direct Tech team ko dikhenge</small>
+        <small style="color:var(--muted);">Kisi bhi user/department ki query yahan aati hai; Tech team solve karke submit karegi toh query karne wale ko Resolved dikhega</small>
       </div>
     </div>
     <div class="form-grid">
       <div><label>Module / API</label><select id="tech-module"><option value="admin.html">admin.html</option><option value="index.html">index.html</option><option value="Firebase Firestore">Firebase Firestore</option><option value="Decentro / DigiLocker API">Decentro / DigiLocker API</option></select></div>
       <div><label>Task / Query</label><input type="text" id="tech-title" placeholder="Describe issue or task" /></div>
       <div><label>Priority</label><select id="tech-priority"><option value="Normal">Normal</option><option value="High">High</option><option value="Critical">Critical</option></select></div>
-      <div><button type="button" class="btn btn-navy" style="width:100%; padding:10px;" onclick="addTechTicket()">+ Submit Tech Query</button></div>
+      <div><button id="submit-tech-query-btn" type="button" class="btn btn-navy" style="width:100%; padding:10px;" onclick="addTechTicket()">+ Submit Tech Query</button></div>
     </div>
+    <div id="tech-msg" class="msg"></div>
     <table>
-      <thead><tr><th>Module</th><th>Task / Query</th><th>Raised By</th><th>Approval Chain</th><th>Status</th><th>Actions</th></tr></thead>
+      <thead><tr><th>Module</th><th>Task / Query</th><th>Raised By</th><th>Resolution Note</th><th>Status</th><th>Actions</th></tr></thead>
       <tbody id="tech-tbody"></tbody>
     </table>
   </div>
 
-  <!-- FINANCE & ACCOUNTS EOD (DAILY CASH & BANK BOOK + AUTO API COST) -->
+  <!-- FINANCE & ACCOUNTS EOD (JAGMOHAN ONLY + BACK-DATE CARRYFORWARD) -->
   <div id="sec-finance" class="card hidden">
     <div class="toolbar">
       <div>
-        <h3 style="margin:0;">KANHA YUJALASH PVT. LTD. (KANHA CREDIT) — DAILY CASH &amp; BANK BOOK EOD</h3>
-        <small style="color:var(--muted);">EOD Window: 6:30 PM – 7:30 PM • Active Cycle: <b id="eod-cycle-lbl">--</b></small>
+        <h3 style="margin:0;">KANHA KREDIT (KANHA YUJALASH PVT. LTD.) — DAILY CASH &amp; BANK BOOK EOD</h3>
+        <small style="color:var(--muted);">EOD Window: 6:30 PM – 7:30 PM • Active Cycle: <b id="eod-cycle-lbl">--</b> • EOD Submission: <b>Jagmohan Only</b></small>
       </div>
       <div class="toolbar-actions">
-        <button id="head-tech-btn-fin" type="button" class="btn btn-amber hidden" onclick="openTechIssueModal('Finance EOD')">Escalate Issue to Tech</button>
+        <button id="head-tech-btn-fin" type="button" class="btn btn-amber" onclick="openTechIssueModal('Finance EOD')">Escalate Issue to Tech</button>
         <button type="button" class="btn btn-green" onclick="openEodFormatView()">EOD Format</button>
         <button type="button" class="btn btn-gold" onclick="window.print()">Print / Save PDF</button>
       </div>
@@ -273,14 +291,14 @@
       <span>Total Leads Count (Auto API Hits): <span id="auto-leads-count">0</span></span>
       <span>Per-Hit API Cost (₹): <input type="number" id="api-hit-rate" value="15" min="0" oninput="calcEodClosing()" style="width:75px; display:inline-block; margin:0; padding:3px 6px;" /></span>
       <span>Auto Total API Cost: <span id="auto-api-cost" style="color:#b91c1c;">₹0</span></span>
+      <span>Back-Date Carryforward: <span id="auto-prev-closing">₹0</span></span>
       <span>Auto Disbursed Volume: <span id="auto-disbursed-vol">₹0</span></span>
-      <span>Auto Est. PF (2% + GST): <span id="auto-est-pf">₹0</span></span>
     </div>
 
     <div id="eod-book-panel" class="detail-section" style="margin-top:14px; background:#fff;">
       <div style="text-align:center; margin-bottom:10px;">
-        <div style="font-weight:800; font-size:15px; color:var(--navy);">KANHA YUJALASH PVT. LTD. (KANHA CREDIT)</div>
-        <div style="font-size:12px; color:var(--muted);">DAILY CASH &amp; BANK BOOK — Date: <input type="date" id="eod-book-date" style="width:160px; display:inline-block; margin:0; padding:3px 6px;" /></div>
+        <div style="font-weight:800; font-size:15px; color:var(--navy);">KANHA KREDIT (KANHA YUJALASH PVT. LTD.)</div>
+        <div style="font-size:12px; color:var(--muted);">DAILY CASH &amp; BANK BOOK — Date: <input type="date" id="eod-book-date" onchange="applyBackdateCarryforward()" style="width:160px; display:inline-block; margin:0; padding:3px 6px;" /></div>
       </div>
 
       <table class="book-table">
@@ -288,7 +306,7 @@
           <tr><th>Particulars</th><th>Receipts (₹)</th><th>Payments (₹)</th><th>Mode</th></tr>
         </thead>
         <tbody>
-          <tr class="book-sub"><td colspan="4">1. OPENING BALANCE</td></tr>
+          <tr class="book-sub"><td colspan="4">1. OPENING BALANCE (AUTO-CARRIED FROM PRIOR EOD)</td></tr>
           <tr><td>Cash in Hand</td><td><input type="number" id="eod-cash" placeholder="0" oninput="calcEodClosing()" /></td><td>-</td><td>Opening</td></tr>
           <tr><td>Online / Bank (Current + Nodal)</td><td><input type="number" id="eod-bank" placeholder="0" oninput="calcEodClosing()" /></td><td>-</td><td>Opening</td></tr>
           <tr><td>Cheque in Hand</td><td><input type="number" id="eod-cheque" placeholder="0" oninput="calcEodClosing()" /></td><td>-</td><td>Opening</td></tr>
@@ -298,7 +316,7 @@
           <tr><td>Loan Processing Fee / Payout</td><td><input type="number" id="eod-in" placeholder="0" oninput="calcEodClosing()" /></td><td><input type="number" id="eod-fee-out" placeholder="0" oninput="calcEodClosing()" /></td><td>Online</td></tr>
           <tr><td>Office Expense</td><td>-</td><td><input type="number" id="eod-office-out" placeholder="0" oninput="calcEodClosing()" /></td><td>Cash</td></tr>
           <tr><td>Stationery &amp; Printing</td><td>-</td><td><input type="number" id="eod-stat-out" placeholder="0" oninput="calcEodClosing()" /></td><td>Cash</td></tr>
-          <tr><td>DSA Commission</td><td>-</td><td><input type="number" id="eod-dsa-out" placeholder="0" oninput="calcEodClosing()" /></td><td>Online</td></tr>
+          <tr><td>DSA / Partner Settlement</td><td>-</td><td><input type="number" id="eod-dsa-out" placeholder="0" oninput="calcEodClosing()" /></td><td>Online</td></tr>
           <tr><td>Investor Fund Addition</td><td><input type="number" id="eod-investor-in" placeholder="0" oninput="calcEodClosing()" /></td><td>-</td><td>Online</td></tr>
           <tr><td>API / Verification Expense (Auto Calculated)</td><td>-</td><td id="eod-api-out" style="font-weight:700; color:#b91c1c;">₹0</td><td>Online</td></tr>
 
@@ -311,14 +329,15 @@
       </table>
 
       <div class="sign-grid">
-        <div class="sign-line">Prepared By<br/><input type="text" id="eod-prep-by" placeholder="Name" style="margin-top:4px; text-align:center;" /></div>
+        <div class="sign-line">Prepared By<br/><input type="text" id="eod-prep-by" placeholder="Jagmohan" style="margin-top:4px; text-align:center;" /></div>
         <div class="sign-line">Checked By<br/><input type="text" id="eod-chk-by" placeholder="Name" style="margin-top:4px; text-align:center;" /></div>
         <div class="sign-line">Authorized Signature<br/><input type="text" id="eod-auth-by" placeholder="Authorized Signatory" style="margin-top:4px; text-align:center;" /></div>
       </div>
 
       <div style="margin-top:14px; text-align:right;">
-        <button type="button" class="btn btn-navy" style="padding:10px 18px;" onclick="submitFinanceEod()">Submit &amp; Lock EOD</button>
+        <button id="submit-eod-btn" type="button" class="btn btn-navy" style="padding:10px 18px;" onclick="submitFinanceEod()">Submit &amp; Lock EOD (Jagmohan Only)</button>
       </div>
+      <div id="eod-msg" class="msg" style="text-align:right;"></div>
     </div>
 
     <h4 style="margin:18px 0 6px;">Submitted Finance EOD Logs</h4>
@@ -333,9 +352,9 @@
     <div class="toolbar">
       <div>
         <h3 style="margin:0;">Admin &amp; HR — Employee Onboarding (Pending Super Admin Approval)</h3>
-        <small style="color:var(--muted);">Yahan se form create hoga; Super Admin Team section se Approve karega tab UID activate hoga</small>
+        <small style="color:var(--muted);">Har department ke hisaab se exact post chunein; Super Admin Team section se Approve karega tab UID activate hoga</small>
       </div>
-      <button id="head-tech-btn-hr" type="button" class="btn btn-amber hidden" onclick="openTechIssueModal('Admin & HR')">Escalate Issue to Tech</button>
+      <button id="head-tech-btn-hr" type="button" class="btn btn-amber" onclick="openTechIssueModal('Admin & HR')">Escalate Issue to Tech</button>
     </div>
     <div class="form-grid">
       <div><label>Firebase User UID</label><input type="text" id="hr-uid" placeholder="User UID" /></div>
@@ -344,8 +363,20 @@
       <div><label>Mobile</label><input type="tel" id="hr-phone" placeholder="10-digit mobile" maxlength="10" /></div>
       <div><label>PAN Number</label><input type="text" id="hr-pan" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase;" /></div>
       <div><label>Bank A/c &amp; IFSC</label><input type="text" id="hr-bank" placeholder="Account / IFSC" /></div>
-      <div><label>Department</label><select id="hr-dept"><option value="Sales">Sales</option><option value="Operations">Operations</option><option value="Tech">Tech</option><option value="Accounts">Accounts</option><option value="Admin">Admin</option></select></div>
-      <div><label>Post / Designation</label><select id="hr-post"><option value="sales_head">Sales Head</option><option value="operation_head">Operation Head</option><option value="tech_head">Tech Head</option><option value="accounts_head">Accounts Head</option><option value="admin_head">Admin Head</option><option value="manager">Manager</option><option value="tl">TL</option><option value="staff">Staff</option></select></div>
+      <div>
+        <label>Department</label>
+        <select id="hr-dept" onchange="syncHrPostOptions()">
+          <option value="Sales">Sales</option>
+          <option value="Operations">Operations</option>
+          <option value="Tech">Tech</option>
+          <option value="Accounts">Accounts</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+      <div>
+        <label>Department Post / Designation</label>
+        <select id="hr-post"></select>
+      </div>
       <div><label>Reporting To UID</label><input type="text" id="hr-parent" placeholder="TL / Manager UID" /></div>
       <div><label>Monthly Salary (₹)</label><input type="number" id="hr-salary" placeholder="15000" /></div>
       <div><button type="button" class="btn btn-navy" style="width:100%; padding:10px;" onclick="saveFullEmployee()">Create Pending Record</button></div>
@@ -395,14 +426,42 @@
   </div>
 </div>
 
-<!-- TECH ESCALATION MODAL -->
+<!-- CHANGE DESIGNATION MODAL (DROPDOWN SELECT) -->
+<div id="desig-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeDesigModal()">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-header">
+      <h3 style="margin:0; font-size:15px;">Change Designation (Select)</h3>
+      <button type="button" style="background:transparent; border:none; color:#fff; font-size:22px; cursor:pointer;" onclick="closeDesigModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Member: <b id="desig-member-lbl">--</b></div>
+      <label style="margin-top:0;">Department</label>
+      <select id="desig-dept-select" onchange="populateDesigPostSelect()">
+        <option value="Sales">Sales</option>
+        <option value="Operations">Operations</option>
+        <option value="Tech">Tech</option>
+        <option value="Accounts">Accounts</option>
+        <option value="Admin">Admin</option>
+        <option value="Head Office">Head Office</option>
+      </select>
+      <label>Select Post / Designation</label>
+      <select id="desig-post-select"></select>
+      <div style="margin-top:14px; text-align:right; display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-amber" onclick="closeDesigModal()">Cancel</button>
+        <button type="button" class="btn btn-navy" onclick="saveSelectedDesignation()">Save Designation</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TECH RESOLUTION / ESCALATION MODAL -->
 <div id="tech-issue-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeTechIssueModal()">
   <div class="modal-box" style="max-width:480px;">
     <div class="modal-header">
-      <h3 style="margin:0; font-size:15px;">Escalate Issue to Tech Team</h3>
+      <h3 id="tech-modal-title" style="margin:0; font-size:15px;">Escalate Issue to Tech Team</h3>
       <button type="button" style="background:transparent; border:none; color:#fff; font-size:22px; cursor:pointer;" onclick="closeTechIssueModal()">&times;</button>
     </div>
-    <div class="modal-body">
+    <div class="modal-body" id="tech-modal-body">
       <label style="margin-top:0;">Module</label>
       <input type="text" id="modal-tech-module" />
       <label>Priority</label>
@@ -438,13 +497,79 @@
   const db = firebase.firestore();
 
   const HEAD_ROLE_TO_DEPT = { sales_head: "Sales", operation_head: "Operations", tech_head: "Tech", accounts_head: "Accounts", admin_head: "Admin" };
-  const POST_LABELS = { super_admin: "Super Admin", sales_head: "Sales Head", operation_head: "Operation Head", tech_head: "Tech Head", accounts_head: "Accounts Head", admin_head: "Admin Head", manager: "Manager", tl: "TL", staff: "Staff" };
+  const DEPT_POST_OPTIONS = {
+    Sales: [
+      { key: "sales_staff", label: "Sales Staff" },
+      { key: "ad_sales_staff", label: "Ad Sales Staff" },
+      { key: "app_sales_staff", label: "App Sales Staff" },
+      { key: "web_sales_staff", label: "Web Sales Staff" },
+      { key: "sales_tl", label: "Sales TL" },
+      { key: "sales_manager", label: "Sales Manager" },
+      { key: "sales_head", label: "Sales Head" }
+    ],
+    Operations: [
+      { key: "operations_staff", label: "Operations Staff" },
+      { key: "operations_tl", label: "Operations TL" },
+      { key: "operations_manager", label: "Operations Manager" },
+      { key: "operation_head", label: "Operation Head" }
+    ],
+    Tech: [
+      { key: "tech_staff", label: "Tech Staff" },
+      { key: "tech_tl", label: "Tech TL" },
+      { key: "tech_manager", label: "Tech Manager" },
+      { key: "tech_head", label: "Tech Head" }
+    ],
+    Accounts: [
+      { key: "accounts_staff", label: "Accounts Staff" },
+      { key: "accounts_tl", label: "Accounts TL" },
+      { key: "accounts_manager", label: "Accounts Manager" },
+      { key: "accounts_head", label: "Accounts Head" }
+    ],
+    Admin: [
+      { key: "admin_staff", label: "Admin Staff" },
+      { key: "admin_tl", label: "Admin TL" },
+      { key: "admin_manager", label: "Admin Manager" },
+      { key: "admin_head", label: "Admin Head" }
+    ],
+    "Head Office": [
+      { key: "super_admin", label: "Super Admin" }
+    ]
+  };
+
+  const POST_LABELS = { super_admin: "Super Admin" };
+  Object.values(DEPT_POST_OPTIONS).forEach(arr => arr.forEach(p => { POST_LABELS[p.key] = p.label; }));
+
   const APPROVAL_CHAIN = ["Staff", "TL", "Manager", "Department Head", "Super Admin Approved"];
-  const PARTNER_LENDERS = ["Unassigned", "Ruloans (Ruconnect)", "IDFC FIRST Bank", "Poonawalla Fincorp", "Tata Capital"];
+  const PARTNER_LENDERS = ["Unassigned", "IDFC FIRST Bank", "Poonawalla Fincorp", "Tata Capital", "Partner Bank / NBFC"];
   const ADMIN_DAY_KEY = "kk_admin_login_day";
 
   let allLeads = [], techTickets = [], hrRecords = [], teamRoster = [], financeEods = [], attRecords = [], salesReports = [], opsReports = [];
-  let currentUser = null, activeTabKey = "leads", activeModalLeadId = null, loginInProgress = false, dataLoadedForUid = null;
+  let currentUser = null, activeTabKey = "leads", activeModalLeadId = null, activeDesigUid = null, loginInProgress = false, dataLoadedForUid = null;
+
+  function isJagmohanUser(u) {
+    if (!u) return false;
+    const em = String(u.email || "").toLowerCase();
+    const nm = String(u.name || "").toLowerCase();
+    return em.includes("jagmohan") || nm.includes("jagmohan");
+  }
+
+  function formatDeptPost(dept, role, designation) {
+    if (role === "super_admin") return "Super Admin";
+    const dName = resolveDeptDisplay(dept, role);
+    if (designation && designation.toLowerCase().startsWith(dName.toLowerCase())) return designation;
+    const base = designation || POST_LABELS[role] || role || "Staff";
+    const cleanBase = base.replace(/^(Sales|Operations|Tech|Accounts|Admin)\s+/i, "").trim();
+    if (dName === "Operations" && /head/i.test(cleanBase)) return "Operation Head";
+    return `${dName} ${cleanBase}`.trim();
+  }
+
+  function syncHrPostOptions(selectedPost) {
+    const dept = document.getElementById('hr-dept').value || "Sales";
+    const postSel = document.getElementById('hr-post');
+    const list = DEPT_POST_OPTIONS[dept] || DEPT_POST_OPTIONS.Sales;
+    postSel.innerHTML = list.map(o => `<option value="${o.key}">${o.label}</option>`).join("");
+    if (selectedPost && list.some(o => o.key === selectedPost)) postSel.value = selectedPost;
+  }
 
   function getBusinessCycleDate() {
     const now = new Date();
@@ -541,6 +666,30 @@
     return "Sales";
   }
 
+  function hasUploadedFile(lead) {
+    return Boolean(
+      lead.docSelfie || lead.docPan || lead.docBank ||
+      lead.fileUploaded === true ||
+      ["Docs Verified", "Sent to Lender", "Lender Query", "In Review", "Approved", "Disbursed"].includes(lead.lspStage || lead.status || "")
+    );
+  }
+
+  function getLeadSourceLabel(lead) {
+    const src = String(lead.source || lead.leadSource || lead.channel || "").toLowerCase();
+    if (src.includes("ad") || src.includes("meta") || src.includes("google") || lead.campaign) return "Ad / Campaign";
+    if (src.includes("web") || lead.website) return "Web";
+    if (lead.referredByCode) return "Referral (" + lead.referredByCode + ")";
+    return "App";
+  }
+
+  function getLeadFormCompletionLabel(lead) {
+    const fileOk = hasUploadedFile(lead);
+    const hasCore = Boolean(lead.name && lead.phone && (lead.pan || lead.monthlyIncome || lead.amount));
+    if (fileOk && hasCore) return "Form Done + File Uploaded";
+    if (hasCore) return "Form Filled (Pending File)";
+    return "Logged / Incomplete Form";
+  }
+
   function canUserSeeRecord(rec) {
     if (!currentUser) return false;
     if (currentUser.isSuper) return true;
@@ -562,16 +711,32 @@
     db.collection(colName).doc(docId).update({ approvalStage: nextApprovalStage(curStage), lastEscalatedBy: currentUser?.name || "Team" });
   }
 
+  function applyBackdateCarryforward() {
+    const targetDate = document.getElementById('eod-book-date').value || getBusinessCycleDate();
+    const prior = financeEods
+      .filter(e => (e.cycleDate || e.date || "") <= targetDate)
+      .sort((a, b) => String(b.cycleDate || b.date || "").localeCompare(String(a.cycleDate || a.date || "")))[0];
+    const prevClosing = prior ? Number(prior.closing || 0) : 0;
+    document.getElementById('auto-prev-closing').innerText = "₹" + prevClosing.toLocaleString('en-IN');
+    if (prior) {
+      if (prior.closeCash !== undefined) document.getElementById('eod-cash').value = Number(prior.closeCash || 0);
+      if (prior.closeOnline !== undefined) document.getElementById('eod-bank').value = Number(prior.closeOnline || 0);
+      if (prior.closeCheque !== undefined) document.getElementById('eod-cheque').value = Number(prior.closeCheque || 0);
+      if (prior.closeCash === undefined && prior.closeOnline === undefined) {
+        document.getElementById('eod-bank').value = prevClosing;
+      }
+    }
+    calcEodClosing();
+  }
+
   function updateAutoFinanceStats() {
     let disbVol = 0;
     allLeads.forEach(l => {
       if ((l.status || "").toLowerCase() === "disbursed") {
-        disbVol += Number(l.amount || 0);
+        disbVol += Number(l.amount || l.loanAmount || 0);
       }
     });
-    const estPf = Math.round(disbVol * 0.02 * 1.18);
     document.getElementById('auto-disbursed-vol').innerText = "₹" + disbVol.toLocaleString('en-IN');
-    document.getElementById('auto-est-pf').innerText = "₹" + estPf.toLocaleString('en-IN');
     document.getElementById('auto-leads-count').innerText = allLeads.length;
     calcEodClosing();
   }
@@ -581,7 +746,7 @@
     const isSuper = (role === "super_admin");
     const isHeadOrSuper = isSuper || role.endsWith("_head");
     const dept = resolveDeptDisplay(d.department, role);
-    const postLabel = d.designation || POST_LABELS[role] || role.toUpperCase();
+    const postLabel = formatDeptPost(dept, role, d.designation);
 
     currentUser = { uid: user.uid, ...d, name: d.name || user.displayName || user.email || "User", role, department: dept, postLabel, isSuper, isHeadOrSuper };
     loginInProgress = false;
@@ -593,12 +758,22 @@
     document.getElementById('stat-dept-val').innerText = isSuper ? "HEAD OFFICE" : dept;
     document.getElementById('eod-cycle-lbl').innerText = getBusinessCycleDate();
     document.getElementById('eod-book-date').value = getBusinessCycleDate();
+    document.getElementById('op-date').value = todayStr();
     document.getElementById('att-date-lbl').innerText = todayStr();
 
-    ['header-tech-btn', 'head-tech-btn-leads', 'head-tech-btn-ops', 'head-tech-btn-fin', 'head-tech-btn-hr'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle('hidden', !isHeadOrSuper);
-    });
+    const canSubmitEod = isJagmohanUser(currentUser);
+    const eodBtn = document.getElementById('submit-eod-btn');
+    if (eodBtn) {
+      eodBtn.disabled = !canSubmitEod;
+      eodBtn.title = canSubmitEod ? "Submit EOD" : "Only Jagmohan can submit Finance EOD";
+    }
+    const eodMsg = document.getElementById('eod-msg');
+    if (eodMsg) {
+      eodMsg.innerText = canSubmitEod ? "" : "Note: Finance EOD lock/submit sirf Jagmohan ke account se active hai.";
+      eodMsg.className = canSubmitEod ? "msg" : "msg err";
+    }
+
+    syncHrPostOptions();
 
     document.getElementById('login-view').classList.add('hidden');
     document.getElementById('dashboard-view').classList.remove('hidden');
@@ -684,7 +859,6 @@
     document.getElementById('sec-' + tabKey).classList.remove('hidden');
   }
 
-  // ATTENDANCE LOGIC
   function markAttendanceIn() {
     if (!currentUser || currentUser.isSuper) return;
     const now = new Date();
@@ -719,11 +893,10 @@
     db.collection("attendance_logs").doc(docId).update({ status: "Present (Head Approved)", regRequested: false });
   }
 
-  // FINANCE EOD (CASH & BANK BOOK + AUTO API COST)
   function openEodFormatView() {
     document.getElementById('eod-book-date').value = getBusinessCycleDate();
+    applyBackdateCarryforward();
     document.getElementById('eod-book-panel').scrollIntoView({ behavior: "smooth" });
-    calcEodClosing();
   }
 
   function calcEodClosing() {
@@ -758,7 +931,10 @@
   }
 
   function submitFinanceEod() {
-    if (!currentUser) return;
+    if (!isJagmohanUser(currentUser)) {
+      alert("Finance EOD sirf Jagmohan ke account se submit/lock ho sakta hai.");
+      return;
+    }
     const vals = calcEodClosing();
     db.collection("finance_eod").add({
       cycleDate: document.getElementById('eod-book-date').value || getBusinessCycleDate(),
@@ -768,25 +944,28 @@
       checkedBy: document.getElementById('eod-chk-by').value.trim() || "-",
       authorizedBy: document.getElementById('eod-auth-by').value.trim() || "-",
       openingTotal: vals.totalOpen, cash: vals.c, bank: vals.b, cheque: vals.ch,
+      closeCash: vals.closeCash, closeOnline: vals.closeOnline, closeCheque: vals.closeCheque,
       inflow: vals.inn + vals.invIn,
       outflow: vals.feeOut + vals.officeOut + vals.statOut + vals.dsaOut + vals.apiCost,
       apiCost: vals.apiCost, closing: vals.closing,
       status: "Submitted", createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => alert("Finance EOD Submitted & Locked!"));
+    }).then(() => alert("Finance EOD Submitted & Locked by Jagmohan!")).catch(e => alert("EOD Error: " + e.message));
   }
 
-  // SALES & OPS DAILY REPORTS
   function submitSalesReport() {
     if (!currentUser) return;
+    const fieldAndRef = Number(document.getElementById('sr-field').value || 0);
+    const adsVal = Number(document.getElementById('sr-ads').value || 0);
     db.collection("sales_reports").add({
       date: todayStr(), department: "Sales", submittedBy: currentUser.name,
       organic: Number(document.getElementById('sr-organic').value || 0),
-      referral: Number(document.getElementById('sr-ref').value || 0),
-      field: Number(document.getElementById('sr-field').value || 0),
-      ads: Number(document.getElementById('sr-ads').value || 0),
+      web: Number(document.getElementById('sr-web').value || 0),
+      referral: fieldAndRef,
+      field: fieldAndRef,
+      ads: adsVal,
       note: document.getElementById('sr-note').value.trim(),
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => alert("Sales Report Submitted!"));
+    }).then(() => alert("Sales Report Submitted!")).catch(e => alert("Sales Report Error: " + e.message));
   }
 
   function renderSalesReports() {
@@ -794,22 +973,59 @@
     if (!tbody) return;
     tbody.innerHTML = "";
     salesReports.forEach(r => {
-      tbody.innerHTML += `<tr><td>${r.date || '-'}</td><td><b>${r.submittedBy || '-'}</b></td><td>${r.organic || 0}</td><td>${r.referral || 0}</td><td>${(r.field || 0) + (r.ads || 0)}</td><td>${r.note || '-'}</td></tr>`;
+      const combinedOther = (r.ads || 0) + (r.field || r.referral || 0);
+      tbody.innerHTML += `<tr><td>${r.date || '-'}</td><td><b>${r.submittedBy || '-'}</b></td><td>${r.organic || 0}</td><td>${r.web || 0}</td><td>${combinedOther}</td><td>${r.note || '-'}</td></tr>`;
     });
+  }
+
+  function computeOpsMetrics() {
+    const opsQueue = allLeads.filter(l => hasUploadedFile(l));
+    let pl = 0, bl = 0, pass = 0, fail = 0, amt = 0;
+    opsQueue.forEach(l => {
+      const prod = String(l.loanProduct || "PL").toLowerCase();
+      if (prod.includes("business") || prod.includes("bl")) bl++;
+      else pl++;
+      const st = String(l.status || l.lspStage || "").toLowerCase();
+      if (st.includes("reject") || st.includes("fail")) fail++;
+      else pass++;
+      amt += Number(l.amount || l.loanAmount || 0);
+    });
+    const total = opsQueue.length;
+    const pct = total > 0 ? Math.round((pass / total) * 100) : 0;
+    return { opsQueue, pl, bl, total, pass, fail, pct, amt };
+  }
+
+  function syncOpsAutoCalcUI() {
+    const m = computeOpsMetrics();
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    setTxt('auto-op-pl', m.pl);
+    setTxt('auto-op-bl', m.bl);
+    setTxt('auto-op-total', m.total);
+    setTxt('auto-op-pass', m.pass);
+    setTxt('auto-op-fail', m.fail);
+    setTxt('auto-op-pct', m.pct + "%");
+    setTxt('auto-op-amt', "₹" + m.amt.toLocaleString('en-IN'));
+
+    setVal('op-pl', m.pl);
+    setVal('op-bl', m.bl);
+    setVal('op-total', m.total);
+    setVal('op-pass', m.pass);
+    setVal('op-rej', m.fail);
+    setVal('op-pct', m.pct + "%");
+    setVal('op-amt', m.amt);
   }
 
   function submitOpsReport() {
     if (!currentUser) return;
+    const m = computeOpsMetrics();
+    const rDate = document.getElementById('op-date').value || todayStr();
     db.collection("ops_reports").add({
-      date: todayStr(), department: "Operations", submittedBy: currentUser.name,
-      pl: Number(document.getElementById('op-pl').value || 0),
-      bl: Number(document.getElementById('op-bl').value || 0),
-      total: Number(document.getElementById('op-total').value || 0),
-      passed: Number(document.getElementById('op-pass').value || 0),
-      rejected: Number(document.getElementById('op-rej').value || 0),
-      amount: Number(document.getElementById('op-amt').value || 0),
+      date: rDate, department: "Operations", submittedBy: currentUser.name,
+      pl: m.pl, bl: m.bl, total: m.total, passed: m.pass, rejected: m.fail,
+      passPercent: m.pct, amount: m.amt,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => alert("Operations Report Submitted!"));
+    }).then(() => alert("Operations EOD Report Submitted with Auto Calculations!")).catch(e => alert("Ops Report Error: " + e.message));
   }
 
   function renderOpsReports() {
@@ -817,11 +1033,13 @@
     if (!tbody) return;
     tbody.innerHTML = "";
     opsReports.forEach(r => {
-      tbody.innerHTML += `<tr><td>${r.date || '-'}</td><td><b>${r.submittedBy || '-'}</b></td><td>PL: ${r.pl || 0} / BL: ${r.bl || 0}</td><td>${r.total || 0}</td><td>Pass: ${r.passed || 0} / Rej: ${r.rejected || 0}</td><td><b>₹${Number(r.amount || 0).toLocaleString('en-IN')}</b></td></tr>`;
+      const tot = Number(r.total || ((r.passed || 0) + (r.rejected || 0)) || 0);
+      const passCnt = Number(r.passed || 0);
+      const pctVal = r.passPercent !== undefined ? r.passPercent : (tot > 0 ? Math.round((passCnt / tot) * 100) : 0);
+      tbody.innerHTML += `<tr><td>${r.date || '-'}</td><td><b>${r.submittedBy || '-'}</b></td><td>PL: ${r.pl || 0} / BL: ${r.bl || 0}</td><td>${tot}</td><td>Pass: ${passCnt} / Fail: ${r.rejected || 0}</td><td><b>${pctVal}%</b></td><td><b>₹${Number(r.amount || 0).toLocaleString('en-IN')}</b></td></tr>`;
     });
   }
 
-  // HR PENDING FORM + SUPER ADMIN TEAM APPROVAL & DESIGNATION CHANGE
   function saveFullEmployee() {
     const uid = document.getElementById('hr-uid').value.trim();
     const name = document.getElementById('hr-name').value.trim();
@@ -831,6 +1049,7 @@
     const bank = document.getElementById('hr-bank').value.trim();
     const role = document.getElementById('hr-post').value;
     const dept = resolveDeptDisplay(document.getElementById('hr-dept').value, role);
+    const desTitle = formatDeptPost(dept, role, POST_LABELS[role] || role);
     const parentUid = document.getElementById('hr-parent').value.trim();
     const salary = Number(document.getElementById('hr-salary').value || 0);
     const msg = document.getElementById('hr-msg');
@@ -839,16 +1058,16 @@
 
     Promise.all([
       db.collection("users_team").doc(uid).set({
-        name, email, role, designation: POST_LABELS[role] || role, department: dept, parentUid,
+        name, email, role, designation: desTitle, department: dept, parentUid,
         status: "pending", addedAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true }),
       db.collection("hr_records").doc(uid).set({
         uid, name, email, phone, pan, bank, department: dept, post: role,
-        designation: POST_LABELS[role] || role, parentUid, salary, status: "pending",
+        designation: desTitle, parentUid, salary, status: "pending",
         approvalStage: "Pending Super Admin", createdByUid: currentUser?.uid || ""
       }, { merge: true })
     ]).then(() => {
-      msg.innerText = `${name} ka record Pending status mein ban gaya. Super Admin Team tab se Approve karega tab UID active hoga.`;
+      msg.innerText = `${name} (${desTitle}) ka record Pending status mein ban gaya. Super Admin Team tab se Approve karega tab UID active hoga.`;
       msg.className = "msg";
     }).catch(e => { msg.innerText = "Error: " + e.message; msg.className = "msg err"; });
   }
@@ -861,35 +1080,61 @@
     ]);
   }
 
-  function changeTeamDesignation(uid, currentRole) {
+  function changeTeamDesignation(uid, currentDept, currentRole) {
     if (!currentUser || !currentUser.isSuper) return;
-    const nextRole = prompt("New Role/Designation key likhein (super_admin, sales_head, operation_head, tech_head, accounts_head, admin_head, manager, tl, staff):", currentRole || "staff");
-    if (!nextRole) return;
-    const cleanRole = nextRole.trim();
-    const label = POST_LABELS[cleanRole] || cleanRole;
+    const member = teamRoster.find(m => m.uid === uid);
+    activeDesigUid = uid;
+    document.getElementById('desig-member-lbl').innerText = `${member?.name || uid} (${uid})`;
+    const dSel = document.getElementById('desig-dept-select');
+    const cleanDept = resolveDeptDisplay(currentDept, currentRole);
+    dSel.value = DEPT_POST_OPTIONS[cleanDept] ? cleanDept : "Sales";
+    populateDesigPostSelect(currentRole);
+    document.getElementById('desig-modal').classList.remove('hidden');
+  }
+
+  function populateDesigPostSelect(preselectRole) {
+    const dept = document.getElementById('desig-dept-select').value;
+    const pSel = document.getElementById('desig-post-select');
+    const opts = DEPT_POST_OPTIONS[dept] || DEPT_POST_OPTIONS.Sales;
+    pSel.innerHTML = opts.map(o => `<option value="${o.key}">${o.label}</option>`).join("");
+    if (preselectRole && opts.some(o => o.key === preselectRole)) pSel.value = preselectRole;
+  }
+
+  function closeDesigModal() {
+    activeDesigUid = null;
+    document.getElementById('desig-modal').classList.add('hidden');
+  }
+
+  function saveSelectedDesignation() {
+    if (!currentUser || !currentUser.isSuper || !activeDesigUid) return;
+    const uid = activeDesigUid;
+    const selDept = document.getElementById('desig-dept-select').value;
+    const nextRole = document.getElementById('desig-post-select').value;
+    const nextDept = resolveDeptDisplay(selDept, nextRole);
+    const label = formatDeptPost(nextDept, nextRole, POST_LABELS[nextRole] || nextRole);
     Promise.all([
-      db.collection("users_team").doc(uid).update({ role: cleanRole, designation: label }),
-      db.collection("hr_records").doc(uid).update({ post: cleanRole, designation: label })
-    ]);
+      db.collection("users_team").doc(uid).update({ role: nextRole, department: nextDept, designation: label }),
+      db.collection("hr_records").doc(uid).update({ post: nextRole, department: nextDept, designation: label })
+    ]).then(() => closeDesigModal());
   }
 
   function renderSuperCharts() {
-    if (!currentUser || !currentUser.isSuper) return;
-    const sOrg = salesReports.reduce((a, b) => a + (b.organic || 0), 0) || allLeads.filter(l => !l.referredByCode).length;
-    const sRef = salesReports.reduce((a, b) => a + (b.referral || 0), 0) || allLeads.filter(l => !!l.referredByCode).length;
+    const sOrg = salesReports.reduce((a, b) => a + (b.organic || 0), 0) || allLeads.filter(l => !l.referredByCode && !l.campaign).length;
+    const sRef = salesReports.reduce((a, b) => a + (b.referral || 0) + (b.web || 0), 0) || allLeads.filter(l => !!l.referredByCode).length;
     const sFld = salesReports.reduce((a, b) => a + (b.field || 0) + (b.ads || 0), 0);
     const sTot = Math.max(1, sOrg + sRef + sFld);
     const p1 = Math.round((sOrg / sTot) * 100), p2 = Math.round(((sOrg + sRef) / sTot) * 100);
     document.getElementById('chart-sales').style.background = `conic-gradient(#16a34a 0% ${p1}%, #eab308 ${p1}% ${p2}%, #2563eb ${p2}% 100%)`;
-    document.getElementById('legend-sales').innerHTML = `<div><span class="dot" style="background:#16a34a"></span>Organic: <b>${sOrg}</b></div><div><span class="dot" style="background:#eab308"></span>Referral: <b>${sRef}</b></div><div><span class="dot" style="background:#2563eb"></span>Field/Ads: <b>${sFld}</b></div>`;
+    document.getElementById('legend-sales').innerHTML = `<div><span class="dot" style="background:#16a34a"></span>App/Organic: <b>${sOrg}</b></div><div><span class="dot" style="background:#eab308"></span>Web/Ref: <b>${sRef}</b></div><div><span class="dot" style="background:#2563eb"></span>Ad/Field: <b>${sFld}</b></div>`;
 
-    const oPass = allLeads.filter(l => ['Approved', 'Disbursed'].includes(l.status)).length;
-    const oRej = allLeads.filter(l => l.status === 'Rejected').length;
-    const oRev = allLeads.length - oPass - oRej;
-    const oTot = Math.max(1, allLeads.length);
+    const opsM = computeOpsMetrics();
+    const oPass = opsM.pass;
+    const oRej = opsM.fail;
+    const oRev = Math.max(0, opsM.total - oPass - oRej);
+    const oTot = Math.max(1, opsM.total);
     const op1 = Math.round((oPass / oTot) * 100), op2 = Math.round(((oPass + oRev) / oTot) * 100);
     document.getElementById('chart-ops').style.background = `conic-gradient(#16a34a 0% ${op1}%, #f59e0b ${op1}% ${op2}%, #dc2626 ${op2}% 100%)`;
-    document.getElementById('legend-ops').innerHTML = `<div><span class="dot" style="background:#16a34a"></span>Passed: <b>${oPass}</b></div><div><span class="dot" style="background:#f59e0b"></span>In Review: <b>${oRev}</b></div><div><span class="dot" style="background:#dc2626"></span>Rejected: <b>${oRej}</b></div>`;
+    document.getElementById('legend-ops').innerHTML = `<div><span class="dot" style="background:#16a34a"></span>Passed: <b>${oPass}</b></div><div><span class="dot" style="background:#f59e0b"></span>In Review: <b>${oRev}</b></div><div><span class="dot" style="background:#dc2626"></span>Failed: <b>${oRej}</b></div>`;
 
     const latest = financeEods[0] || { cash: 0, bank: 0, nodal: 0, cheque: 0 };
     const fCash = latest.cash || 0, fBank = (latest.bank || 0) + (latest.nodal || 0), fChq = latest.cheque || 0;
@@ -899,64 +1144,87 @@
     document.getElementById('legend-fin').innerHTML = `<div><span class="dot" style="background:#0f766e"></span>Cash: <b>₹${fCash.toLocaleString('en-IN')}</b></div><div><span class="dot" style="background:#1d4ed8"></span>Bank/Nodal: <b>₹${fBank.toLocaleString('en-IN')}</b></div><div><span class="dot" style="background:#9333ea"></span>Cheque: <b>₹${fChq.toLocaleString('en-IN')}</b></div>`;
   }
 
+  function listenCollectionSafe(colName, onRows) {
+    db.collection(colName).onSnapshot((snap) => {
+      const rows = [];
+      snap.forEach(doc => rows.push({ id: doc.id, ...doc.data() }));
+      rows.sort((a, b) => {
+        const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : (a.acceptedAt && a.acceptedAt.toMillis ? a.acceptedAt.toMillis() : 0);
+        const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : (b.acceptedAt && b.acceptedAt.toMillis ? b.acceptedAt.toMillis() : 0);
+        return tb - ta;
+      });
+      onRows(rows);
+    }, (err) => {
+      console.error("Firestore read error on " + colName + ":", err);
+    });
+  }
+
   function loadData(isSuper, dept) {
-    db.collection("users_team").onSnapshot((snap) => {
-      teamRoster = []; let activeCount = 0;
-      const tbody = document.getElementById('team-tbody'); tbody.innerHTML = "";
-      snap.forEach(doc => {
-        const d = doc.data(); teamRoster.push({ uid: doc.id, ...d });
-        if (String(d.status || '').toLowerCase() === 'active') activeCount++;
+    listenCollectionSafe("users_team", (rows) => {
+      teamRoster = rows;
+      let activeCount = 0;
+      const tbody = document.getElementById('team-tbody');
+      tbody.innerHTML = "";
+      rows.forEach(d => {
         const isAct = String(d.status || '').toLowerCase() === 'active';
+        if (isAct) activeCount++;
         const nextSt = isAct ? 'inactive' : 'active';
-        const desTitle = d.designation || POST_LABELS[d.role] || d.role;
+        const resolvedDept = resolveDeptDisplay(d.department, d.role);
+        const desTitle = formatDeptPost(resolvedDept, d.role, d.designation);
         const superBtns = isSuper
           ? `<div style="display:flex;gap:5px;flex-wrap:wrap;">
-              ${!isAct ? `<button type="button" class="btn btn-green" onclick="approveTeamUid('${doc.id}')">Approve UID</button>` : ''}
-              <button type="button" class="btn btn-navy" onclick="changeTeamDesignation('${doc.id}','${d.role || 'staff'}')">Change Designation</button>
-              <button type="button" class="btn ${isAct?'btn-red':'btn-amber'}" onclick="db.collection('users_team').doc('${doc.id}').update({status:'${nextSt}'})">${isAct?'Disable':'Activate'}</button>
+              ${!isAct ? `<button type="button" class="btn btn-green" onclick="approveTeamUid('${d.id}')">Approve UID</button>` : ''}
+              <button type="button" class="btn btn-navy" onclick="changeTeamDesignation('${d.id}','${resolvedDept}','${d.role || 'sales_staff'}')">Change Designation</button>
+              <button type="button" class="btn ${isAct?'btn-red':'btn-amber'}" onclick="db.collection('users_team').doc('${d.id}').update({status:'${nextSt}'})">${isAct?'Disable':'Activate'}</button>
             </div>`
           : '-';
-        tbody.innerHTML += `<tr><td><b>${d.name || '-'}</b></td><td style="font-size:11px;color:#64748b;">${doc.id}</td><td><span class="dept-pill">${resolveDeptDisplay(d.department, d.role)}</span></td><td><b>${desTitle}</b></td><td><span class="badge ${isAct?'badge-active':'badge-inactive'}">${d.status}</span></td><td>${superBtns}</td></tr>`;
+        tbody.innerHTML += `<tr><td><b>${d.name || '-'}</b></td><td style="font-size:11px;color:#64748b;">${d.id}</td><td><span class="dept-pill">${resolvedDept}</span></td><td><b>${desTitle}</b></td><td><span class="badge ${isAct?'badge-active':'badge-inactive'}">${d.status}</span></td><td>${superBtns}</td></tr>`;
       });
       document.getElementById('stat-team-val').innerText = activeCount;
     });
 
-    db.collection("leads").orderBy("createdAt", "desc").onSnapshot((snap) => {
-      allLeads = [];
-      snap.forEach(doc => { const raw = doc.data(); allLeads.push({ id: doc.id, ...raw, department: inferLeadDept(raw) }); });
+    listenCollectionSafe("leads", (rows) => {
+      allLeads = rows.map(raw => ({ ...raw, department: inferLeadDept(raw) }));
       updateAutoFinanceStats();
-      renderLeads(); renderOps(); renderSuperCharts();
+      syncOpsAutoCalcUI();
+      renderLeads();
+      renderOps();
+      renderSuperCharts();
     });
 
-    db.collection("tech_tickets").orderBy("createdAt", "desc").onSnapshot((snap) => {
-      techTickets = []; snap.forEach(doc => techTickets.push({ id: doc.id, department: "Tech", ...doc.data() }));
+    listenCollectionSafe("tech_tickets", (rows) => {
+      techTickets = rows.map(r => ({ department: "Tech", ...r }));
       renderTech();
     });
 
-    db.collection("finance_eod").orderBy("createdAt", "desc").onSnapshot((snap) => {
-      financeEods = [];
-      const tbody = document.getElementById('finance-eod-tbody'); tbody.innerHTML = "";
-      snap.forEach(doc => {
-        const d = doc.data(); financeEods.push(d);
-        tbody.innerHTML += `<tr><td><b>${d.cycleDate}</b></td><td>${d.submittedBy}</td><td>₹${Number(d.openingTotal||((d.cash||0)+(d.bank||0)+(d.cheque||0))).toLocaleString('en-IN')}</td><td>₹${Number(d.apiCost||0).toLocaleString('en-IN')}</td><td><b>₹${Number(d.closing||0).toLocaleString('en-IN')}</b></td><td><span class="badge badge-active">${d.status}</span></td></tr>`;
+    listenCollectionSafe("finance_eod", (rows) => {
+      financeEods = rows;
+      applyBackdateCarryforward();
+      const tbody = document.getElementById('finance-eod-tbody');
+      tbody.innerHTML = "";
+      rows.forEach(d => {
+        tbody.innerHTML += `<tr><td><b>${d.cycleDate || d.date || '-'}</b></td><td>${d.submittedBy || '-'}</td><td>₹${Number(d.openingTotal||((d.cash||0)+(d.bank||0)+(d.cheque||0))).toLocaleString('en-IN')}</td><td>₹${Number(d.apiCost||0).toLocaleString('en-IN')}</td><td><b>₹${Number(d.closing||0).toLocaleString('en-IN')}</b></td><td><span class="badge badge-active">${d.status || 'Submitted'}</span></td></tr>`;
       });
       renderSuperCharts();
     });
 
-    db.collection("hr_records").onSnapshot((snap) => {
-      hrRecords = []; const tbody = document.getElementById('hr-tbody'); tbody.innerHTML = "";
-      snap.forEach(doc => {
-        const r = doc.data(); hrRecords.push(r);
+    listenCollectionSafe("hr_records", (rows) => {
+      hrRecords = rows;
+      const tbody = document.getElementById('hr-tbody');
+      tbody.innerHTML = "";
+      rows.forEach(r => {
         const stage = r.approvalStage || "Pending Super Admin";
         const st = r.status || "pending";
-        tbody.innerHTML += `<tr><td><b>${r.name}</b></td><td style="font-size:11px;">${r.uid || doc.id}</td><td><span class="dept-pill">${r.department}</span> <b>${r.designation || POST_LABELS[r.post] || r.post}</b></td><td>${r.phone || '-'}<br/><small>${r.pan || '-'}</small></td><td>₹${Number(r.salary||0).toLocaleString('en-IN')}</td><td><span class="badge ${st==='active'?'badge-active':'badge-late'}">${st}</span></td><td><button type="button" class="btn btn-amber" onclick="sendForApproval('hr_records','${doc.id}','${stage}')">Send Up</button></td></tr>`;
+        const desTitle = formatDeptPost(r.department, r.post, r.designation);
+        tbody.innerHTML += `<tr><td><b>${r.name || '-'}</b></td><td style="font-size:11px;">${r.uid || r.id}</td><td><span class="dept-pill">${r.department || '-'}</span> <b>${desTitle}</b></td><td>${r.phone || '-'}<br/><small>${r.pan || '-'}</small></td><td>₹${Number(r.salary||0).toLocaleString('en-IN')}</td><td><span class="badge ${st==='active'?'badge-active':'badge-late'}">${st}</span></td><td><button type="button" class="btn btn-amber" onclick="sendForApproval('hr_records','${r.id}','${stage}')">Send Up</button></td></tr>`;
       });
     });
 
-    db.collection("attendance_logs").onSnapshot((snap) => {
-      attRecords = []; const tbody = document.getElementById('att-tbody'); tbody.innerHTML = "";
-      snap.forEach(doc => {
-        const a = doc.data(); attRecords.push({ id: doc.id, ...a });
+    listenCollectionSafe("attendance_logs", (rows) => {
+      attRecords = rows;
+      const tbody = document.getElementById('att-tbody');
+      tbody.innerHTML = "";
+      rows.forEach(a => {
         if (currentUser && a.uid === currentUser.uid && a.date === todayStr()) {
           const pill = document.getElementById('att-status-pill');
           pill.innerText = `${a.status} (In: ${a.checkIn || '-'} | Out: ${a.checkOut || '-'})`;
@@ -964,25 +1232,27 @@
           document.getElementById('req-reg-btn').classList.toggle('hidden', a.status !== 'Absent' || a.regRequested);
         }
         const canApprove = currentUser && (currentUser.isSuper || currentUser.role.endsWith("_head"));
-        tbody.innerHTML += `<tr><td>${a.date}</td><td><b>${a.name}</b></td><td>${a.department}</td><td>${a.checkIn || '-'} / ${a.checkOut || '-'}</td><td><span class="badge ${a.status.includes('Present')?'badge-active':'badge-inactive'}">${a.status}</span></td><td>${a.regRequested && canApprove ? `<button type="button" class="btn btn-green" onclick="approveAttendance('${doc.id}')">Approve</button>` : (a.regRequested ? 'Pending Head' : '-')}</td></tr>`;
+        tbody.innerHTML += `<tr><td>${a.date}</td><td><b>${a.name}</b></td><td>${a.department}</td><td>${a.checkIn || '-'} / ${a.checkOut || '-'}</td><td><span class="badge ${a.status.includes('Present')?'badge-active':'badge-inactive'}">${a.status}</span></td><td>${a.regRequested && canApprove ? `<button type="button" class="btn btn-green" onclick="approveAttendance('${a.id}')">Approve</button>` : (a.regRequested ? 'Pending Head' : '-')}</td></tr>`;
       });
     });
 
-    db.collection("sales_reports").orderBy("createdAt", "desc").onSnapshot((snap) => {
-      salesReports = []; snap.forEach(d => salesReports.push(d.data()));
-      renderSalesReports(); renderSuperCharts();
+    listenCollectionSafe("sales_reports", (rows) => {
+      salesReports = rows;
+      renderSalesReports();
+      renderSuperCharts();
     });
 
-    db.collection("ops_reports").orderBy("createdAt", "desc").onSnapshot((snap) => {
-      opsReports = []; snap.forEach(d => opsReports.push(d.data()));
+    listenCollectionSafe("ops_reports", (rows) => {
+      opsReports = rows;
       renderOpsReports();
     });
 
     if (isSuper) {
-      db.collection("consent_logs").orderBy("acceptedAt", "desc").onSnapshot((snap) => {
-        const tbody = document.getElementById('consents-tbody'); tbody.innerHTML = "";
-        snap.forEach(doc => {
-          const d = doc.data(); const dt = d.acceptedAt ? d.acceptedAt.toDate().toLocaleString('en-IN') : '-';
+      listenCollectionSafe("consent_logs", (rows) => {
+        const tbody = document.getElementById('consents-tbody');
+        tbody.innerHTML = "";
+        rows.forEach(d => {
+          const dt = d.acceptedAt && d.acceptedAt.toDate ? d.acceptedAt.toDate().toLocaleString('en-IN') : (d.date || '-');
           tbody.innerHTML += `<tr><td>${dt}</td><td><b>${d.lspRefId || '-'}</b></td><td>${d.phone || '-'}</td><td>${d.loanProduct || 'Personal Loan'}</td><td>${d.consentText || '-'}</td></tr>`;
         });
       });
@@ -992,49 +1262,134 @@
   function renderLeads() {
     if (!currentUser) return;
     const isSuper = currentUser.isSuper;
-    const chosenDept = isSuper ? document.getElementById('dept-chooser').value : "Sales";
+    const chosenDept = isSuper ? document.getElementById('dept-chooser').value : "SALES_ONLY";
     const q = document.getElementById('lead-search').value.toLowerCase();
-    const list = allLeads.filter(l => canUserSeeRecord(l) && (isSuper ? (chosenDept === "ALL" || l.department === chosenDept) : l.department === "Sales") && ((l.name || '').toLowerCase().includes(q) || (l.phone || '').toLowerCase().includes(q) || (l.lspRefId || '').toLowerCase().includes(q)));
-    let vol = 0; list.forEach(l => vol += Number(l.amount || 0));
+
+    const list = allLeads.filter(l => {
+      if (!canUserSeeRecord(l)) return false;
+      if (isSuper) {
+        if (chosenDept === "SALES_ONLY" && l.department !== "Sales") return false;
+        if (chosenDept !== "SALES_ONLY" && chosenDept !== "ALL" && l.department !== chosenDept) return false;
+      } else if (currentUser.department === "Sales") {
+        if (l.department !== "Sales") return false;
+      }
+      return (l.name || '').toLowerCase().includes(q) || (l.phone || '').toLowerCase().includes(q) || (l.lspRefId || '').toLowerCase().includes(q);
+    });
+
+    let vol = 0; list.forEach(l => vol += Number(l.amount || l.loanAmount || 0));
     document.getElementById('stat-1-val').innerText = list.length;
     document.getElementById('stat-2-val').innerText = "₹" + vol.toLocaleString('en-IN');
 
     const tbody = document.getElementById('leads-tbody'); tbody.innerHTML = "";
     list.forEach(l => {
-      const dt = l.createdAt ? l.createdAt.toDate().toLocaleDateString('en-IN') : '-';
+      const dt = l.createdAt && l.createdAt.toDate ? l.createdAt.toDate().toLocaleDateString('en-IN') : (l.date || '-');
       const stage = l.approvalStage || "Staff";
-      tbody.innerHTML += `<tr><td>${dt}</td><td><b>${l.lspRefId || '-'}</b></td><td><b>${l.name || '-'}</b></td><td>${l.phone || '-'}</td><td><span class="dept-pill">${l.department}</span></td><td>₹${Number(l.amount||0).toLocaleString('en-IN')}</td><td><span class="chain-pill">${stage}</span></td><td>${l.lspStage || l.status || 'New Lead'}</td><td style="display:flex;gap:5px;"><button type="button" class="btn btn-amber" onclick="sendForApproval('leads','${l.id}','${stage}')">Send Up</button><button type="button" class="btn btn-navy" onclick="viewLead('${l.id}')">View</button></td></tr>`;
+      const amt = Number(l.amount || l.loanAmount || 0);
+      const srcLabel = getLeadSourceLabel(l);
+      const formStatus = getLeadFormCompletionLabel(l);
+      tbody.innerHTML += `<tr><td>${dt}</td><td><b>${l.lspRefId || '-'}</b></td><td><b>${l.name || '-'}</b></td><td>${l.phone || '-'}</td><td><span class="dept-pill">${srcLabel}</span></td><td><small>${formStatus}</small></td><td>₹${amt.toLocaleString('en-IN')}</td><td>${l.lspStage || l.status || 'New Lead'}</td><td style="display:flex;gap:5px;"><button type="button" class="btn btn-amber" onclick="sendForApproval('leads','${l.id}','${stage}')">Send Up</button><button type="button" class="btn btn-navy" onclick="viewLead('${l.id}')">View</button></td></tr>`;
     });
   }
 
   function renderOps() {
     if (!currentUser) return;
-    const list = allLeads.filter(l => canUserSeeRecord(l) && (currentUser.isSuper || l.department === "Operations"));
+    syncOpsAutoCalcUI();
+    const list = allLeads.filter(l => hasUploadedFile(l) && (currentUser.isSuper || currentUser.department === "Operations" || canUserSeeRecord(l)));
     const tbody = document.getElementById('ops-tbody'); tbody.innerHTML = "";
     list.forEach(l => {
-      const stage = l.approvalStage || "Staff";
-      tbody.innerHTML += `<tr><td><b>${l.lspRefId || '-'}</b></td><td><b>${l.name || '-'}</b></td><td>${l.loanProduct || 'PL'}</td><td>₹${Number(l.amount||0).toLocaleString('en-IN')}</td><td><span class="chain-pill">${stage}</span></td><td>${l.lspStage || l.status || 'Docs Verified'}</td><td><button type="button" class="btn btn-navy" onclick="viewLead('${l.id}')">View</button></td></tr>`;
+      const amt = Number(l.amount || l.loanAmount || 0);
+      const docCount = [l.docSelfie, l.docPan, l.docBank].filter(Boolean).length;
+      const docSummary = docCount > 0 ? `${docCount}/3 Docs` : "File Uploaded";
+      tbody.innerHTML += `<tr><td><b>${l.lspRefId || '-'}</b></td><td><b>${l.name || '-'}</b></td><td>${l.loanProduct || 'PL'}</td><td>₹${amt.toLocaleString('en-IN')}</td><td><span class="badge badge-active">${docSummary}</span></td><td>${l.lspStage || l.status || 'Docs Verified'}</td><td><button type="button" class="btn btn-navy" onclick="viewLead('${l.id}')">View</button></td></tr>`;
     });
+  }
+
+  function resolveTechTicket(ticketId) {
+    const note = prompt("Tech solution / fix summary likhein (query karne wale ko Resolved dikhega):", "Issue resolved by Tech team.");
+    if (note === null) return;
+    db.collection("tech_tickets").doc(ticketId).update({
+      status: "Resolved",
+      resolutionNote: note.trim() || "Resolved by Tech team",
+      resolvedBy: currentUser?.name || "Tech Team",
+      resolvedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }
+
+  function reopenTechTicket(ticketId) {
+    db.collection("tech_tickets").doc(ticketId).update({ status: "Open" });
   }
 
   function renderTech() {
     const tbody = document.getElementById('tech-tbody'); tbody.innerHTML = "";
+    const isTechOrSuper = currentUser && (currentUser.isSuper || currentUser.department === "Tech");
     techTickets.forEach(t => {
-      const stage = t.approvalStage || "Staff";
       const desc = t.title || t.description || "-";
-      tbody.innerHTML += `<tr><td><b>${t.module}</b></td><td>${desc}</td><td>${t.createdByName || t.reportedBy || 'Team'}</td><td><span class="chain-pill">${stage}</span></td><td><span class="badge ${t.status==='Resolved'?'badge-active':'badge-inactive'}">${t.status}</span></td><td><button type="button" class="btn btn-green" onclick="db.collection('tech_tickets').doc('${t.id}').update({status:'${t.status==='Resolved'?'Open':'Resolved'}'})">${t.status==='Resolved'?'Reopen':'Resolve'}</button></td></tr>`;
+      const isRes = t.status === 'Resolved';
+      const resNote = t.resolutionNote || (isRes ? "Resolved" : "Awaiting Tech fix");
+      const actionBtn = isTechOrSuper
+        ? (isRes
+            ? `<button type="button" class="btn btn-amber" onclick="reopenTechTicket('${t.id}')">Reopen</button>`
+            : `<button type="button" class="btn btn-green" onclick="resolveTechTicket('${t.id}')">Resolve &amp; Send</button>`)
+        : `<span style="font-size:11px;color:var(--muted);">${isRes ? 'Returned Resolved' : 'In Tech Queue'}</span>`;
+      tbody.innerHTML += `<tr><td><b>${t.module}</b></td><td>${desc}</td><td>${t.createdByName || t.reportedBy || 'Team'}</td><td><small>${resNote}</small></td><td><span class="badge ${isRes?'badge-active':'badge-inactive'}">${t.status}</span></td><td>${actionBtn}</td></tr>`;
     });
   }
 
+  function setTechMsg(text, isErr = false) {
+    const el = document.getElementById('tech-msg');
+    if (!el) return;
+    el.innerText = text;
+    el.className = isErr ? 'msg err' : 'msg';
+  }
+
   function addTechTicket() {
-    const title = document.getElementById('tech-title').value.trim();
-    if (!title || !currentUser) return;
+    const titleEl = document.getElementById('tech-title');
+    const btnEl = document.getElementById('submit-tech-query-btn');
+    const title = titleEl ? titleEl.value.trim() : "";
+
+    if (!title) {
+      setTechMsg("Pehle Task / Query box mein issue likhein.", true);
+      if (titleEl) titleEl.focus();
+      return;
+    }
+
+    const senderName = (currentUser && (currentUser.name || currentUser.email)) || auth.currentUser?.email || "Team Member";
+    const senderUid = (currentUser && currentUser.uid) || auth.currentUser?.uid || "";
+
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.innerText = "Submitting...";
+    }
+    setTechMsg("Tech query submit ho rahi hai...");
+
     db.collection("tech_tickets").add({
-      module: document.getElementById('tech-module').value, title, priority: document.getElementById('tech-priority').value,
-      department: "Tech", createdByUid: currentUser.uid, createdByName: currentUser.name,
-      approvalStage: currentUser.isSuper ? "Super Admin Approved" : "Staff", status: "Open",
+      module: document.getElementById('tech-module').value,
+      title: title,
+      description: title,
+      priority: document.getElementById('tech-priority').value,
+      department: "Tech",
+      createdByUid: senderUid,
+      createdByName: senderName,
+      reportedBy: senderName,
+      approvalStage: (currentUser && currentUser.isSuper) ? "Super Admin Approved" : "Staff",
+      status: "Open",
+      resolutionNote: "",
+      date: new Date().toLocaleDateString('en-IN'),
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => { document.getElementById('tech-title').value = ""; });
+    }).then(() => {
+      if (titleEl) titleEl.value = "";
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.innerText = "+ Submit Tech Query";
+      }
+      setTechMsg("Tech query submit ho gayi! Tech team ke resolve karte hi yahan Resolved status dikhega.");
+    }).catch((err) => {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.innerText = "+ Submit Tech Query";
+      }
+      setTechMsg("Submit fail: " + err.message, true);
+    });
   }
 
   function openTechIssueModal(modName) {
@@ -1049,21 +1404,30 @@
 
   function submitModalTechIssue() {
     const desc = document.getElementById('modal-tech-desc').value.trim();
-    if (!desc || !currentUser) return;
+    if (!desc) {
+      alert("Issue details likhein.");
+      return;
+    }
+    const senderName = (currentUser && (currentUser.name || currentUser.email)) || auth.currentUser?.email || "Admin";
+    const senderUid = (currentUser && currentUser.uid) || auth.currentUser?.uid || "";
     db.collection("tech_tickets").add({
       module: document.getElementById('modal-tech-module').value.trim() || "admin.html",
       title: desc,
+      description: desc,
       priority: document.getElementById('modal-tech-priority').value,
       department: "Tech",
-      createdByUid: currentUser.uid,
-      createdByName: currentUser.name,
-      approvalStage: currentUser.isSuper ? "Super Admin Approved" : "Department Head",
+      createdByUid: senderUid,
+      createdByName: senderName,
+      reportedBy: senderName,
+      approvalStage: (currentUser && currentUser.isSuper) ? "Super Admin Approved" : "Department Head",
       status: "Open",
+      resolutionNote: "",
+      date: new Date().toLocaleDateString('en-IN'),
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     }).then(() => {
       closeTechIssueModal();
       alert("Issue Tech & Product queue mein bhej diya gaya hai!");
-    });
+    }).catch((e) => alert("Error: " + e.message));
   }
 
   function viewLead(id) {
@@ -1082,9 +1446,9 @@
           <div><b>Email:</b> ${l.email || '-'}</div>
           <div><b>PAN:</b> ${l.pan || '-'}</div>
           <div><b>DOB / Age:</b> ${l.dob || l.age || '-'}</div>
-          <div><b>Employment / Income:</b> ${l.employmentType || '-'} / ${l.monthlyIncome ? '₹' + Number(l.monthlyIncome).toLocaleString('en-IN') : '-'}</div>
+          <div><b>Employment / Income:</b> ${l.employmentType || l.empType || '-'} / ${l.monthlyIncome ? '₹' + Number(l.monthlyIncome).toLocaleString('en-IN') : '-'}</div>
           <div><b>Address:</b> ${l.address || l.city || '-'}</div>
-          <div><b>Product &amp; Amount:</b> ${l.loanProduct || 'Personal Loan'} — ₹${Number(l.amount||0).toLocaleString('en-IN')} (${l.tenure || 12}M)</div>
+          <div><b>Product &amp; Amount:</b> ${l.loanProduct || 'Personal Loan'} — ₹${Number(l.amount||l.loanAmount||0).toLocaleString('en-IN')} (${l.tenure || 12}M)</div>
           <div><b>Bank &amp; IFSC:</b> ${l.bankName || '-'} (${l.ifsc || '-'})</div>
           <div><b>Account No:</b> ${l.accountNo || '-'}</div>
           <div><b>Verified Credit Score:</b> ${l.verifiedCreditScore || '--'}</div>
@@ -1123,15 +1487,74 @@
 
   function printLeadById(id) {
     const l = allLeads.find(x => x.id === id); if (!l) return;
+    const amt = Number(l.amount || l.loanAmount || 0);
+    const inc = Number(l.monthlyIncome || 0);
+    const docsHtml = `
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;text-align:center;">
+        <div><div style="font-size:11px;font-weight:700;">Selfie</div>${l.docSelfie ? `<img src="${l.docSelfie}" style="width:100%;max-height:140px;object-fit:contain;border:1px solid #cbd5e1;border-radius:6px;margin-top:4px;"/>` : '<div style="padding:20px;border:1px dashed #cbd5e1;">Not Uploaded</div>'}</div>
+        <div><div style="font-size:11px;font-weight:700;">PAN Card</div>${l.docPan ? `<img src="${l.docPan}" style="width:100%;max-height:140px;object-fit:contain;border:1px solid #cbd5e1;border-radius:6px;margin-top:4px;"/>` : '<div style="padding:20px;border:1px dashed #cbd5e1;">Not Uploaded</div>'}</div>
+        <div><div style="font-size:11px;font-weight:700;">Bank Proof</div>${l.docBank ? `<img src="${l.docBank}" style="width:100%;max-height:140px;object-fit:contain;border:1px solid #cbd5e1;border-radius:6px;margin-top:4px;"/>` : '<div style="padding:20px;border:1px dashed #cbd5e1;">Not Uploaded</div>'}</div>
+      </div>`;
+
+    const htmlDoc = `<!DOCTYPE html><html><head><title>Kanha Kredit - Customer File (${l.lspRefId || l.id})</title><style>
+      body{font-family:'Segoe UI',Arial,sans-serif;padding:24px;color:#0f172a;background:#fff;}
+      .hdr{border-bottom:3px solid #eab308;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+      .hdr h2{margin:0;color:#071324;}
+      .box{border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-bottom:14px;background:#f8fafc;}
+      .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:13px;}
+      .ftr{margin-top:24px;font-size:11.5px;color:#475569;border-top:1px solid #cbd5e1;padding-top:10px;}
+    </style></head><body>
+      <div class="hdr">
+        <div><h2>KANHA KREDIT — CUSTOMER APPLICATION FILE</h2><div style="font-size:12px;color:#475569;">Kanha Yujalash Pvt. Ltd. • Lending Service Provider (LSP)</div></div>
+        <div style="text-align:right;font-size:12px;"><b>Ref:</b> ${l.lspRefId || l.id}<br/><b>Date:</b> ${l.date || new Date().toLocaleDateString('en-IN')}</div>
+      </div>
+      <div class="box">
+        <div style="font-weight:800;margin-bottom:8px;color:#071324;">1. APPLICANT &amp; LOAN DETAILS</div>
+        <div class="grid">
+          <div><b>Customer Name:</b> ${l.name || '-'}</div>
+          <div><b>Mobile Number:</b> ${l.phone || '-'}</div>
+          <div><b>Email:</b> ${l.email || '-'}</div>
+          <div><b>PAN Number:</b> ${l.pan || '-'}</div>
+          <div><b>DOB / Gender:</b> ${l.dob || '-'} / ${l.gender || '-'}</div>
+          <div><b>Employment &amp; Income:</b> ${l.employmentType || l.empType || '-'} / ${inc ? '₹' + inc.toLocaleString('en-IN') : '-'}</div>
+          <div><b>Loan Product:</b> ${l.loanProduct || 'Personal Loan'}</div>
+          <div><b>Requested Amount &amp; Tenure:</b> ₹${amt.toLocaleString('en-IN')} (${l.tenure || 12} Months)</div>
+          <div style="grid-column:1/-1;"><b>Address:</b> ${l.address || '-'}, ${l.city || ''}, ${l.state || ''} ${l.pincode || ''}</div>
+        </div>
+      </div>
+      <div class="box">
+        <div style="font-weight:800;margin-bottom:8px;color:#071324;">2. BANK &amp; LSP ROUTING STATUS</div>
+        <div class="grid">
+          <div><b>Bank Name:</b> ${l.bankName || '-'}</div>
+          <div><b>Account Number:</b> ${l.accountNo || '-'}</div>
+          <div><b>IFSC Code:</b> ${l.ifsc || '-'}</div>
+          <div><b>Credit Score:</b> ${l.verifiedCreditScore || '--'}</div>
+          <div><b>Partner RE:</b> ${l.partnerRE || 'Unassigned'}</div>
+          <div><b>LSP Stage / Status:</b> ${l.lspStage || l.status || 'New Lead'}</div>
+        </div>
+      </div>
+      <div class="box">
+        <div style="font-weight:800;color:#071324;">3. UPLOADED DOCUMENTS</div>
+        ${docsHtml}
+      </div>
+      <div class="ftr">Generated from Kanha Kredit LSP Command Center • Kanha Yujalash Pvt. Ltd.</div>
+      <script>window.onload=function(){setTimeout(function(){window.print();},200);};<\/script>
+    </body></html>`;
+
     const w = window.open("", "_blank");
-    w.document.write(`<html><body><h2>KANHA KREDIT - FILE SUMMARY</h2><p>Ref: ${l.lspRefId || '-'} | Name: ${l.name || '-'} | Phone: ${l.phone || '-'} | Amount: ₹${Number(l.amount||0).toLocaleString('en-IN')} | Partner RE: ${l.partnerRE || 'Unassigned'} | LSP Stage: ${l.lspStage || 'New Lead'}</p><script>window.onload=function(){window.print();}<\/script></body></html>`);
-    w.document.close();
+    if (w) {
+      w.document.open();
+      w.document.write(htmlDoc);
+      w.document.close();
+    } else {
+      alert("Pop-up blocked hai—browser mein pop-up allow karke Print/Save PDF dabayein.");
+    }
   }
 
   function closeModal() { activeModalLeadId = null; document.getElementById('lead-modal').classList.add('hidden'); }
   function exportLeadsCSV() {
     if (!allLeads.length) return;
-    const rows = allLeads.map(l => `"${l.lspRefId||''}","${l.name||''}","${l.phone||''}","${l.department}","${l.amount||0}","${l.partnerRE||'Unassigned'}","${l.lspStage||'New Lead'}"`);
+    const rows = allLeads.map(l => `"${l.lspRefId||''}","${l.name||''}","${l.phone||''}","${l.department}","${l.amount||l.loanAmount||0}","${l.partnerRE||'Unassigned'}","${l.lspStage||'New Lead'}"`);
     const blob = new Blob([["Ref,Name,Phone,Dept,Amount,PartnerRE,LSPStage", ...rows].join("\n")], { type: "text/csv" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Kanha_Kredit_Reports.csv"; a.click();
   }
