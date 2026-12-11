@@ -363,7 +363,7 @@
     <div class="toolbar">
       <div>
         <h3 style="margin:0;">Admin &amp; HR — Employee Records, Salary &amp; Attendance Approvals</h3>
-        <small style="color:var(--muted);">Admin &amp; HR is one unified department • All attendance approvals, ID status (Active/Inactive), name/details &amp; salary updates are handled by HR / Admin Head (and Super Admin)</small>
+        <small style="color:var(--muted);">Admin &amp; HR is one unified department • All attendance approvals, ID status (Active/Inactive), name/email/details &amp; salary/bank/IFSC updates are handled by HR / Admin Head (and Super Admin)</small>
       </div>
       <div class="toolbar-actions">
         <button id="head-tech-btn-hr" type="button" class="btn btn-amber" onclick="openTechIssueModal('Admin & HR')">Escalate Issue to Tech</button>
@@ -376,7 +376,7 @@
       <div><label>Email</label><input type="email" id="hr-email" placeholder="email@domain.com" /></div>
       <div><label>Mobile</label><input type="tel" id="hr-phone" placeholder="10-digit mobile" maxlength="10" /></div>
       <div><label>PAN Number</label><input type="text" id="hr-pan" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase;" /></div>
-      <div><label>Bank A/c &amp; IFSC</label><input type="text" id="hr-bank" placeholder="Account / IFSC" /></div>
+      <div><label>Bank A/c &amp; IFSC</label><input type="text" id="hr-bank" placeholder="Account No | IFSC: CODE" /></div>
       <div>
         <label>Department</label>
         <select id="hr-dept" onchange="syncHrPostOptions()">
@@ -399,7 +399,7 @@
 
     <h4 style="margin:18px 0 6px;">Employee Directory, ID Status &amp; Salary Management</h4>
     <table>
-      <thead><tr><th>Name &amp; Details</th><th>UID</th><th>Dept &amp; Post</th><th>Mobile / PAN / Bank</th><th>Salary (₹)</th><th>ID Status</th><th>HR / Admin Head Actions</th></tr></thead>
+      <thead><tr><th>Name &amp; Email</th><th>UID</th><th>Dept &amp; Post</th><th>Mobile / PAN / Bank &amp; IFSC</th><th>Salary (₹)</th><th>ID Status</th><th>HR / Admin Head Actions</th></tr></thead>
       <tbody id="hr-tbody"></tbody>
     </table>
 
@@ -600,6 +600,21 @@
       .replace(/'/g, "\\'");
   }
 
+  function setTodaySessionDay() {
+    const d = todayStr();
+    try {
+      sessionStorage.setItem(ADMIN_DAY_KEY, d);
+      localStorage.setItem(ADMIN_DAY_KEY, d);
+    } catch (e) {}
+  }
+
+  function clearSessionDay() {
+    try {
+      sessionStorage.removeItem(ADMIN_DAY_KEY);
+      localStorage.removeItem(ADMIN_DAY_KEY);
+    } catch (e) {}
+  }
+
   function setLoginButtonLoading(isLoading, label = "Sign in with Google") {
     const btn = document.getElementById('google-login-btn');
     const txt = document.getElementById('google-login-text');
@@ -616,16 +631,18 @@
 
   function enforceDailyAdminSession(user) {
     if (!user) return false;
-    const savedDay = sessionStorage.getItem(ADMIN_DAY_KEY);
+    const today = todayStr();
+    const savedDay = sessionStorage.getItem(ADMIN_DAY_KEY) || localStorage.getItem(ADMIN_DAY_KEY);
     if (!savedDay) {
-      sessionStorage.setItem(ADMIN_DAY_KEY, todayStr());
+      setTodaySessionDay();
       return true;
     }
-    if (savedDay !== todayStr()) {
-      sessionStorage.removeItem(ADMIN_DAY_KEY);
+    if (savedDay !== today) {
+      clearSessionDay();
       auth.signOut();
       return false;
     }
+    setTodaySessionDay();
     return true;
   }
 
@@ -650,7 +667,7 @@
     loginInProgress = true;
     setLoginButtonLoading(true, "Signing in...");
     showLoginMsg("");
-    sessionStorage.setItem(ADMIN_DAY_KEY, todayStr());
+    setTodaySessionDay();
 
     const provider = new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
@@ -658,7 +675,7 @@
     auth.signInWithPopup(provider)
       .then((res) => {
         if (res && res.user) {
-          sessionStorage.setItem(ADMIN_DAY_KEY, todayStr());
+          setTodaySessionDay();
         }
       })
       .catch((err) => {
@@ -669,7 +686,7 @@
   }
 
   function logout() {
-    sessionStorage.removeItem(ADMIN_DAY_KEY);
+    clearSessionDay();
     dataLoadedForUid = null;
     auth.signOut();
   }
@@ -890,7 +907,7 @@
     const dept = resolveDeptDisplay(d.department, role);
     const postLabel = formatDeptPost(dept, role, d.designation);
 
-    currentUser = { uid: user.uid, ...d, name: d.name || user.displayName || user.email || "User", role, department: dept, postLabel, isSuper, isHeadOrSuper };
+    currentUser = { uid: user.uid, ...d, name: d.name || user.displayName || user.email || "User", email: d.email || user.email || "", role, department: dept, postLabel, isSuper, isHeadOrSuper };
     loginInProgress = false;
     setLoginButtonLoading(false);
 
@@ -939,6 +956,7 @@
 
   function runSixThirtyAutoSubmissionIfDue() {
     if (!currentUser) return;
+    if (!enforceDailyAdminSession(auth.currentUser)) return;
     const now = new Date();
     const mins = now.getHours() * 60 + now.getMinutes();
     if (mins < 18 * 60 + 30) return;
@@ -1132,14 +1150,14 @@
             loginInProgress = false;
             setLoginButtonLoading(false);
             showLoginMsg(`Access Denied / Pending Approval. Share your UID with HR / Admin Head or Super Admin:<br/><code style="background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#0f172a;display:inline-block;margin-top:4px;">${escapeHtml(user.uid)}</code>`, true);
-            sessionStorage.removeItem(ADMIN_DAY_KEY);
+            clearSessionDay();
             auth.signOut();
           }
         }).catch(() => {
           loginInProgress = false;
           setLoginButtonLoading(false);
           showLoginMsg(`Access Denied. Your UID:<br/><code style="background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#0f172a;display:inline-block;margin-top:4px;">${escapeHtml(user.uid)}</code>`, true);
-          sessionStorage.removeItem(ADMIN_DAY_KEY);
+          clearSessionDay();
           auth.signOut();
         });
       }
@@ -1147,7 +1165,7 @@
       loginInProgress = false;
       setLoginButtonLoading(false);
       showLoginMsg("Error: " + escapeHtml(err.message), true);
-      sessionStorage.removeItem(ADMIN_DAY_KEY);
+      clearSessionDay();
       auth.signOut();
     });
   }
@@ -1436,7 +1454,7 @@
 
     Promise.all([
       db.collection("users_team").doc(uid).set({
-        name, email, role, designation: desTitle, department: dept, parentUid, salary,
+        name, email, phone, pan, bank, role, designation: desTitle, department: dept, parentUid, salary,
         status: nextStatus,
         updatedBy: currentUser.name,
         addedAt: existing && existing.addedAt ? existing.addedAt : firebase.firestore.FieldValue.serverTimestamp()
@@ -1482,36 +1500,57 @@
     const rec = hrRecords.find(r => (r.uid || r.id) === uid) || teamRoster.find(m => (m.uid || m.id) === uid);
     const nextName = prompt("Employee Full Name:", rec?.name || "");
     if (nextName === null || !nextName.trim()) return;
+
+    const nextEmail = prompt("Employee Email:", rec?.email || "");
+    if (nextEmail === null) return;
+
     const nextSalaryStr = prompt("Monthly Salary (₹):", String(rec?.salary ?? 0));
     if (nextSalaryStr === null) return;
     const nextSalary = Math.max(0, Number(nextSalaryStr || 0));
+
     const nextPhone = prompt("Mobile Number:", rec?.phone || "");
     if (nextPhone === null) return;
+
     const nextPan = prompt("PAN Number:", rec?.pan || "");
     if (nextPan === null) return;
-    const nextBank = prompt("Bank A/c & IFSC:", rec?.bank || "");
-    if (nextBank === null) return;
+
+    const existingBankStr = String(rec?.bank || "");
+    const parts = existingBankStr.split("|");
+    const defaultAcc = (parts[0] || "").trim();
+    const defaultIfsc = (parts[1] || "").replace(/^IFSC:\s*/i, "").trim();
+
+    const nextAcc = prompt("Bank Account Number:", defaultAcc);
+    if (nextAcc === null) return;
+
+    const nextIfsc = prompt("IFSC Code:", defaultIfsc);
+    if (nextIfsc === null) return;
+
+    const combinedBank = nextAcc.trim()
+      ? (nextIfsc.trim() ? `${nextAcc.trim()} | IFSC: ${nextIfsc.trim().toUpperCase()}` : nextAcc.trim())
+      : "";
 
     Promise.all([
       db.collection("users_team").doc(uid).set({
         name: nextName.trim(),
+        email: nextEmail.trim(),
         salary: nextSalary,
         phone: nextPhone.trim(),
         pan: nextPan.trim().toUpperCase(),
-        bank: nextBank.trim(),
+        bank: combinedBank,
         updatedBy: currentUser.name
       }, { merge: true }),
       db.collection("hr_records").doc(uid).set({
         uid,
         name: nextName.trim(),
+        email: nextEmail.trim(),
         salary: nextSalary,
         phone: nextPhone.trim(),
         pan: nextPan.trim().toUpperCase(),
-        bank: nextBank.trim(),
+        bank: combinedBank,
         approvalStage: "Approved by HR / Admin Head",
         updatedBy: currentUser.name
       }, { merge: true })
-    ]).then(() => alert("Employee details & salary updated."));
+    ]).then(() => alert("Employee email, bank account, IFSC & salary updated."));
   }
 
   function approveTeamUid(uid) {
@@ -1678,7 +1717,7 @@
               <button type="button" class="btn btn-amber" onclick="sendForApproval('hr_records','${safeDocId}','${safeStage}')">Send Up</button>
             </div>`
           : `<button type="button" class="btn btn-amber" onclick="sendForApproval('hr_records','${safeDocId}','${safeStage}')">Send Up</button>`;
-        tbody.innerHTML += `<tr><td><b>${escapeHtml(r.name || '-')}</b><br/><small>${escapeHtml(r.email || '-')}</small></td><td style="font-size:11px;">${escapeHtml(r.uid || r.id)}</td><td><span class="dept-pill">${escapeHtml(r.department || '-')}</span> <b>${escapeHtml(desTitle)}</b></td><td>${escapeHtml(r.phone || '-')}<br/><small>${escapeHtml(r.pan || '-')} • ${escapeHtml(r.bank || '-')}</small></td><td><b>₹${Number(r.salary||0).toLocaleString('en-IN')}</b></td><td><span class="badge ${isAct?'badge-active':'badge-inactive'}">${isAct?'Active':'Inactive'}</span></td><td>${actionCell}</td></tr>`;
+        tbody.innerHTML += `<tr><td><b>${escapeHtml(r.name || '-')}</b><br/><small>${escapeHtml(r.email || 'No Email')}</small></td><td style="font-size:11px;">${escapeHtml(r.uid || r.id)}</td><td><span class="dept-pill">${escapeHtml(r.department || '-')}</span> <b>${escapeHtml(desTitle)}</b></td><td>${escapeHtml(r.phone || '-')}<br/><small>${escapeHtml(r.pan || '-')} • ${escapeHtml(r.bank || '-')}</small></td><td><b>₹${Number(r.salary||0).toLocaleString('en-IN')}</b></td><td><span class="badge ${isAct?'badge-active':'badge-inactive'}">${isAct?'Active':'Inactive'}</span></td><td>${actionCell}</td></tr>`;
       });
     });
 
