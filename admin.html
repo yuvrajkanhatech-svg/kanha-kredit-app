@@ -91,7 +91,7 @@
     <img src="/logo.png" alt="Kanha Kredit" class="header-logo" />
     <div>
       <h1>Kanha Kredit Admin</h1>
-      <span class="brand-sub">Kanha Yujalash Pvt. Ltd. • Head Office</span>
+      <span class="brand-sub">Kanha Yujalash Pvt. Ltd. • Head Office • Auto Report &amp; EOD: 6:30 PM</span>
     </div>
   </div>
   <div id="header-user" class="user-info hidden">
@@ -118,12 +118,12 @@
     <div>
       <b>Today's Attendance (<span id="att-date-lbl">--</span>):</b>
       <span id="att-status-pill" class="badge badge-inactive" style="margin-left:6px;">Not Checked In</span>
-      <small id="att-time-info" style="display:block; color:var(--muted); margin-top:3px;">In: Before 9:00 AM (Present) | 9:00–9:30 AM (Late) | After 9:30 AM (Absent) • Out: After 6:15 PM</small>
+      <small id="att-time-info" style="display:block; color:var(--muted); margin-top:3px;">In: Before 9:00 AM (Present) | 9:00–9:30 AM (Late) | After 9:30 AM (Absent) • Out: After 6:15 PM • Approvals: HR / Admin Head</small>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <button type="button" class="btn btn-green" onclick="markAttendanceIn()">Check In</button>
       <button type="button" class="btn btn-navy" onclick="markAttendanceOut()">Check Out</button>
-      <button type="button" class="btn btn-amber hidden" id="req-reg-btn" onclick="requestAbsentRemoval()">Request Head Approval</button>
+      <button type="button" class="btn btn-amber hidden" id="req-reg-btn" onclick="requestAbsentRemoval()">Request HR / Admin Head Approval</button>
     </div>
   </div>
 
@@ -164,42 +164,49 @@
     <div class="toolbar">
       <div>
         <h3 style="margin:0;">Sales &amp; All Reports — LSP Lead Sourcing</h3>
-        <small style="color:var(--muted);">Sales ka kaam leads lana, app/web/ad source track karna aur form fill-up complete karwa ke file upload tak bhejna hai</small>
+        <small style="color:var(--muted);">Automatic lead feed &amp; source counts • Daily auto report &amp; EOD at 6:30 PM • Department Head can submit issue override if any issue occurs</small>
       </div>
       <div class="toolbar-actions">
         <button id="head-tech-btn-leads" type="button" class="btn btn-amber" onclick="openTechIssueModal('Sales & Pipeline')">Escalate Issue to Tech</button>
-        <select id="dept-chooser" style="width:205px; margin:0; padding:8px;" onchange="renderLeads()">
-          <option value="SALES_ONLY">Sales Department Only</option>
-          <option value="ALL">All Departments</option>
-          <option value="Sales">Sales</option>
-          <option value="Operations">Operations</option>
-          <option value="Tech">Tech</option>
-          <option value="Accounts">Accounts</option>
-          <option value="Admin">Admin</option>
+        <button id="dept-head-issue-leads-btn" type="button" class="btn btn-navy hidden" onclick="openDeptIssueModal('Sales')">Dept Head Issue Submit</button>
+        <select id="resource-chooser" style="width:205px; margin:0; padding:8px;" onchange="renderLeads()">
+          <option value="ALL">All Resources</option>
+          <option value="App Organic">App Organic</option>
+          <option value="Web">Web</option>
+          <option value="Ad / Campaign">Ad / Campaign</option>
+          <option value="Referral / Field">Referral / Field</option>
         </select>
-        <input type="text" id="lead-search" placeholder="Search Ref, Name, Phone..." style="width:200px; margin:0; padding:8px;" oninput="renderLeads()" />
-        <button id="export-csv-btn" type="button" class="btn btn-green hidden" style="padding:8px 13px;" onclick="exportLeadsCSV()">⬇ Export CSV</button>
+        <input type="text" id="lead-search" placeholder="Search Ref, Name, Phone, Source..." style="width:210px; margin:0; padding:8px;" oninput="renderLeads()" />
+        <button id="export-csv-btn" type="button" class="btn btn-green hidden" style="padding:8px 13px;" onclick="exportLeadsCSV()">Export CSV</button>
       </div>
     </div>
 
-    <div class="form-grid" id="sales-report-form">
-      <div><label>App Organic Leads</label><input type="number" id="sr-organic" placeholder="0" /></div>
-      <div><label>Web Leads</label><input type="number" id="sr-web" placeholder="0" /></div>
-      <div><label>Ad / Campaign Leads</label><input type="number" id="sr-ads" placeholder="0" /></div>
-      <div><label>Referral / Field Leads</label><input type="number" id="sr-field" placeholder="0" /></div>
-      <div><label>Remarks (Pending / Completed)</label><input type="text" id="sr-note" placeholder="Source &amp; follow-up summary" /></div>
-      <div><button type="button" class="btn btn-navy" style="width:100%; padding:10px;" onclick="submitSalesReport()">Submit Sales Report</button></div>
+    <div class="auto-strip">
+      <span>Auto App Organic: <b id="auto-src-organic">0</b></span>
+      <span>Auto Web: <b id="auto-src-web">0</b></span>
+      <span>Auto Ad / Campaign: <b id="auto-src-ads">0</b></span>
+      <span>Auto Referral / Field: <b id="auto-src-field">0</b></span>
+      <span>Auto Report / EOD Schedule: <b>Daily 6:30 PM</b></span>
     </div>
 
-    <h4 style="margin:14px 0 6px;">Submitted Sales Daily Reports</h4>
+    <div class="form-grid" id="sales-report-form">
+      <div><label>App Organic Leads (Auto)</label><input type="number" id="sr-organic" placeholder="0" readonly /></div>
+      <div><label>Web Leads (Auto)</label><input type="number" id="sr-web" placeholder="0" readonly /></div>
+      <div><label>Ad / Campaign Leads (Auto)</label><input type="number" id="sr-ads" placeholder="0" readonly /></div>
+      <div><label>Referral / Field Leads (Auto)</label><input type="number" id="sr-field" placeholder="0" readonly /></div>
+      <div><label>Remarks (Pending / Completed)</label><input type="text" id="sr-note" placeholder="Source &amp; follow-up summary" /></div>
+      <div><button type="button" class="btn btn-navy" style="width:100%; padding:10px;" onclick="submitSalesReport(false)">Submit Sales Report</button></div>
+    </div>
+
+    <h4 style="margin:14px 0 6px;">Submitted Sales Daily Reports &amp; Department Head Issue Logs</h4>
     <table>
-      <thead><tr><th>Date</th><th>Submitted By</th><th>App</th><th>Web</th><th>Ad / Field / Ref</th><th>Remarks</th></tr></thead>
+      <thead><tr><th>Date</th><th>Submitted By</th><th>App</th><th>Web</th><th>Ad / Campaign</th><th>Ref / Field</th><th>Type / Remarks</th></tr></thead>
       <tbody id="sales-reports-tbody"></tbody>
     </table>
 
-    <h4 style="margin:18px 0 6px;">Sales Leads (App / Web / Ad Funnel &amp; Form Completion)</h4>
+    <h4 style="margin:18px 0 6px;">Sales Leads (Automatic Feed — App / Web / Ad / Referral &amp; Form Completion)</h4>
     <table>
-      <thead><tr><th>Date</th><th>LSP Ref</th><th>Customer</th><th>Phone</th><th>Source / Channel</th><th>Form &amp; File Status</th><th>Amount (₹)</th><th>LSP Stage</th><th>Actions</th></tr></thead>
+      <thead><tr><th>Date</th><th>LSP Ref</th><th>Customer</th><th>Phone</th><th>Resource / Source</th><th>Form &amp; File Status</th><th>Amount (₹)</th><th>LSP Stage</th><th>Actions</th></tr></thead>
       <tbody id="leads-tbody"></tbody>
     </table>
   </div>
@@ -209,11 +216,12 @@
     <div class="toolbar">
       <div>
         <h3 style="margin:0;">Operations &amp; Credit — Uploaded Files &amp; Auto EOD Report</h3>
-        <small style="color:var(--muted);">Operations mein sirf wahi leads/files aati hain jinka file/docs upload ho chuka hai • EOD auto-calculates PL, BL, Total, Pass, Fail, % &amp; Amount</small>
+        <small style="color:var(--muted);">Operations queue shows leads with uploaded files • Auto EOD submits daily at 6:30 PM • Department Head can submit issue override</small>
       </div>
       <div class="toolbar-actions">
-        <button id="head-tech-btn-ops" type="button" class="btn btn-amber" onclick="openTechIssueModal('Operations &amp; Credit')">Escalate Issue to Tech</button>
-        <button type="button" class="btn btn-green" onclick="submitOpsReport()">Submit Ops EOD Report</button>
+        <button id="head-tech-btn-ops" type="button" class="btn btn-amber" onclick="openTechIssueModal('Operations & Credit')">Escalate Issue to Tech</button>
+        <button id="dept-head-issue-ops-btn" type="button" class="btn btn-navy hidden" onclick="openDeptIssueModal('Operations')">Dept Head Issue Submit</button>
+        <button type="button" class="btn btn-green" onclick="submitOpsReport(false)">Submit Ops EOD Report</button>
       </div>
     </div>
 
@@ -256,7 +264,10 @@
     <div class="toolbar">
       <div>
         <h3 style="margin:0;">Tech &amp; Product — Admin Panel Queries &amp; Tasks</h3>
-        <small style="color:var(--muted);">Kisi bhi user/department ki query yahan aati hai; Tech team hi decide karke Resolve karegi aur query karne wale ko Resolved dikhega</small>
+        <small style="color:var(--muted);">Queries from departments are tracked here; Tech team resolves and updates status • Auto EOD runs daily at 6:30 PM</small>
+      </div>
+      <div class="toolbar-actions">
+        <button id="dept-head-issue-tech-btn" type="button" class="btn btn-navy hidden" onclick="openDeptIssueModal('Tech')">Dept Head Issue Submit</button>
       </div>
     </div>
     <div class="form-grid">
@@ -272,15 +283,16 @@
     </table>
   </div>
 
-  <!-- FINANCE & ACCOUNTS EOD (JAGMOHAN ONLY + BACK-DATE CARRYFORWARD) -->
+  <!-- FINANCE & ACCOUNTS EOD (JAGMOHAN ONLY + BACK-DATE CARRYFORWARD + 6:30 PM AUTO EOD) -->
   <div id="sec-finance" class="card hidden">
     <div class="toolbar">
       <div>
         <h3 style="margin:0;">KANHA KREDIT (KANHA YUJALASH PVT. LTD.) — DAILY CASH &amp; BANK BOOK EOD</h3>
-        <small style="color:var(--muted);">EOD Window: 6:30 PM – 7:30 PM • Active Cycle: <b id="eod-cycle-lbl">--</b> • EOD Submission: <b>Jagmohan Only</b></small>
+        <small style="color:var(--muted);">Auto EOD: Daily 6:30 PM • Active Cycle: <b id="eod-cycle-lbl">--</b> • Manual EOD Lock: <b>Jagmohan Only</b> • Dept Head Issue Override Supported</small>
       </div>
       <div class="toolbar-actions">
         <button id="head-tech-btn-fin" type="button" class="btn btn-amber" onclick="openTechIssueModal('Finance EOD')">Escalate Issue to Tech</button>
+        <button id="dept-head-issue-fin-btn" type="button" class="btn btn-navy hidden" onclick="openDeptIssueModal('Accounts')">Dept Head Issue Submit</button>
         <button type="button" class="btn btn-green" onclick="openEodFormatView()">EOD Format</button>
         <button type="button" class="btn btn-gold" onclick="window.print()">Print / Save PDF</button>
       </div>
@@ -334,26 +346,29 @@
       </div>
 
       <div style="margin-top:14px; text-align:right;">
-        <button id="submit-eod-btn" type="button" class="btn btn-navy" style="padding:10px 18px;" onclick="submitFinanceEod()">Submit &amp; Lock EOD (Jagmohan Only)</button>
+        <button id="submit-eod-btn" type="button" class="btn btn-navy" style="padding:10px 18px;" onclick="submitFinanceEod(false)">Submit &amp; Lock EOD (Jagmohan Only)</button>
       </div>
       <div id="eod-msg" class="msg" style="text-align:right;"></div>
     </div>
 
-    <h4 style="margin:18px 0 6px;">Submitted Finance EOD Logs</h4>
+    <h4 style="margin:18px 0 6px;">Submitted Finance EOD Logs &amp; Department Head Issue Overrides</h4>
     <table>
-      <thead><tr><th>Cycle Date</th><th>Submitted By</th><th>Opening</th><th>API Cost</th><th>Closing (₹)</th><th>Status</th></tr></thead>
+      <thead><tr><th>Cycle Date</th><th>Submitted By</th><th>Opening</th><th>API Cost</th><th>Closing (₹)</th><th>Status / Note</th></tr></thead>
       <tbody id="finance-eod-tbody"></tbody>
     </table>
   </div>
 
-  <!-- ADMIN & HR -->
+  <!-- ADMIN & HR (UNIFIED DEPARTMENT: ATTENDANCE, ID ACTIVE/INACTIVE, NAME/DETAILS & SALARY APPROVALS BY HR / ADMIN HEAD) -->
   <div id="sec-hr" class="card hidden">
     <div class="toolbar">
       <div>
-        <h3 style="margin:0;">Admin &amp; HR — Employee Onboarding (Pending Super Admin Approval)</h3>
-        <small style="color:var(--muted);">Har department ke hisaab se exact post chunein; Super Admin Team section se Approve karega tab UID activate hoga</small>
+        <h3 style="margin:0;">Admin &amp; HR — Employee Records, Salary &amp; Attendance Approvals</h3>
+        <small style="color:var(--muted);">Admin &amp; HR is one unified department • All attendance approvals, ID status (Active/Inactive), name/details &amp; salary updates are handled by HR / Admin Head (and Super Admin)</small>
       </div>
-      <button id="head-tech-btn-hr" type="button" class="btn btn-amber" onclick="openTechIssueModal('Admin &amp; HR')">Escalate Issue to Tech</button>
+      <div class="toolbar-actions">
+        <button id="head-tech-btn-hr" type="button" class="btn btn-amber" onclick="openTechIssueModal('Admin & HR')">Escalate Issue to Tech</button>
+        <button id="dept-head-issue-hr-btn" type="button" class="btn btn-navy hidden" onclick="openDeptIssueModal('Admin')">HR / Admin Head Issue Submit</button>
+      </div>
     </div>
     <div class="form-grid">
       <div><label>Firebase User UID</label><input type="text" id="hr-uid" placeholder="User UID" /></div>
@@ -378,19 +393,19 @@
       </div>
       <div><label>Reporting To UID</label><input type="text" id="hr-parent" placeholder="TL / Manager UID" /></div>
       <div><label>Monthly Salary (₹)</label><input type="number" id="hr-salary" placeholder="15000" /></div>
-      <div><button type="button" class="btn btn-navy" style="width:100%; padding:10px;" onclick="saveFullEmployee()">Create Pending Record</button></div>
+      <div><button type="button" class="btn btn-navy" style="width:100%; padding:10px;" onclick="saveFullEmployee()">Save Employee Record</button></div>
     </div>
     <div id="hr-msg" class="msg"></div>
 
-    <h4 style="margin:18px 0 6px;">Employee Directory &amp; Salary</h4>
+    <h4 style="margin:18px 0 6px;">Employee Directory, ID Status &amp; Salary Management</h4>
     <table>
-      <thead><tr><th>Name</th><th>UID</th><th>Dept &amp; Post</th><th>Mobile / PAN</th><th>Salary (₹)</th><th>Status</th><th>Action</th></tr></thead>
+      <thead><tr><th>Name &amp; Details</th><th>UID</th><th>Dept &amp; Post</th><th>Mobile / PAN / Bank</th><th>Salary (₹)</th><th>ID Status</th><th>HR / Admin Head Actions</th></tr></thead>
       <tbody id="hr-tbody"></tbody>
     </table>
 
-    <h4 style="margin:18px 0 6px;">Department-Wise Attendance &amp; Absent Regularization</h4>
+    <h4 style="margin:18px 0 6px;">Department-Wise Attendance &amp; HR / Admin Head Approvals</h4>
     <table>
-      <thead><tr><th>Date</th><th>Employee</th><th>Dept</th><th>In / Out</th><th>Status</th><th>Head Approval</th></tr></thead>
+      <thead><tr><th>Date</th><th>Employee</th><th>Dept</th><th>In / Out</th><th>Status</th><th>HR / Admin Head Approval</th></tr></thead>
       <tbody id="att-tbody"></tbody>
     </table>
   </div>
@@ -399,7 +414,7 @@
   <div id="sec-team" class="card hidden">
     <h3 style="margin-top:0;">Team Hierarchy Roster (Super Admin → Head → Manager → TL → Staff)</h3>
     <table>
-      <thead><tr><th>Name</th><th>UID</th><th>Department</th><th>Designation / Post</th><th>Status</th><th>Super Admin Controls</th></tr></thead>
+      <thead><tr><th>Name</th><th>UID</th><th>Department</th><th>Designation / Post</th><th>ID Status</th><th>HR / Admin Head &amp; Super Admin Controls</th></tr></thead>
       <tbody id="team-tbody"></tbody>
     </table>
   </div>
@@ -448,6 +463,26 @@
       <div style="margin-top:14px; text-align:right; display:flex; gap:8px; justify-content:flex-end;">
         <button type="button" class="btn btn-amber" onclick="closeDesigModal()">Cancel</button>
         <button type="button" class="btn btn-navy" onclick="saveSelectedDesignation()">Save Designation</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEPARTMENT HEAD ISSUE / EXCEPTION SUBMISSION MODAL -->
+<div id="dept-issue-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeDeptIssueModal()">
+  <div class="modal-box" style="max-width:480px;">
+    <div class="modal-header">
+      <h3 id="dept-issue-title" style="margin:0; font-size:15px;">Department Head Issue / Exception Report</h3>
+      <button type="button" style="background:transparent; border:none; color:#fff; font-size:22px; cursor:pointer;" onclick="closeDeptIssueModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <label style="margin-top:0;">Department</label>
+      <input type="text" id="dept-issue-dept" readonly />
+      <label>Issue / Exception Summary</label>
+      <textarea id="dept-issue-note" rows="3" placeholder="Describe the daily report / EOD issue or exception..."></textarea>
+      <div style="margin-top:14px; text-align:right; display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-amber" onclick="closeDeptIssueModal()">Cancel</button>
+        <button type="button" class="btn btn-navy" onclick="submitDeptHeadIssue()">Submit Issue Report</button>
       </div>
     </div>
   </div>
@@ -538,17 +573,35 @@
   const POST_LABELS = { super_admin: "Super Admin" };
   Object.values(DEPT_POST_OPTIONS).forEach(arr => arr.forEach(p => { POST_LABELS[p.key] = p.label; }));
 
-  const APPROVAL_CHAIN = ["Staff", "TL", "Manager", "Department Head", "Super Admin Approved"];
+  const APPROVAL_CHAIN = ["Staff", "TL", "Manager", "HR / Admin Head", "Super Admin Approved"];
   const ADMIN_DAY_KEY = "kk_admin_login_day";
 
   let allLeads = [], techTickets = [], hrRecords = [], teamRoster = [], financeEods = [], attRecords = [], salesReports = [], opsReports = [];
   let currentUser = null, activeTabKey = "leads", activeModalLeadId = null, activeDesigUid = null, loginInProgress = false, dataLoadedForUid = null;
+  let autoScheduleTimer = null;
 
   function isJagmohanUser(u) {
     if (!u) return false;
     const em = String(u.email || "").toLowerCase();
     const nm = String(u.name || "").toLowerCase();
     return em.includes("jagmohan") || nm.includes("jagmohan");
+  }
+
+  function isHrOrAdminHead(u) {
+    if (!u) return false;
+    return Boolean(u.isSuper || u.role === "admin_head" || (u.department === "Admin" && String(u.role || "").endsWith("_head")));
+  }
+
+  function canManageHrAndEmployeeRecords(u) {
+    if (!u) return false;
+    return Boolean(u.isSuper || isHrOrAdminHead(u) || u.department === "Admin");
+  }
+
+  function isDeptHeadFor(u, targetDept) {
+    if (!u) return false;
+    if (u.isSuper) return true;
+    const headDept = HEAD_ROLE_TO_DEPT[u.role] || (String(u.role || "").endsWith("_head") ? u.department : "");
+    return Boolean(String(u.role || "").endsWith("_head") && headDept === targetDept);
   }
 
   function formatDeptPost(dept, role, designation) {
@@ -628,13 +681,13 @@
     if (loginInProgress) return;
     loginInProgress = true;
     setLoginButtonLoading(true);
-    showLoginMsg("Google sign-in window khul rahi hai...");
+    showLoginMsg("Opening Google sign-in window...");
     sessionStorage.setItem(ADMIN_DAY_KEY, todayStr());
     auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
       .then((res) => {
         if (res && res.user) {
           sessionStorage.setItem(ADMIN_DAY_KEY, todayStr());
-          showLoginMsg("Login verified, workspace load ho raha hai...");
+          showLoginMsg("Login verified, loading workspace...");
         }
       })
       .catch((err) => {
@@ -697,12 +750,18 @@
     return "Sales • Lead Sourcing Desk";
   }
 
+  function getLeadResourceCategory(lead) {
+    const src = String(lead.source || lead.leadSource || lead.channel || lead.resource || "").toLowerCase();
+    if (src.includes("ad") || src.includes("meta") || src.includes("google") || src.includes("campaign") || lead.campaign) return "Ad / Campaign";
+    if (src.includes("web") || src.includes("website") || lead.website) return "Web";
+    if (src.includes("ref") || src.includes("field") || lead.referredByCode) return "Referral / Field";
+    return "App Organic";
+  }
+
   function getLeadSourceLabel(lead) {
-    const src = String(lead.source || lead.leadSource || lead.channel || "").toLowerCase();
-    if (src.includes("ad") || src.includes("meta") || src.includes("google") || lead.campaign) return "Ad / Campaign";
-    if (src.includes("web") || lead.website) return "Web";
-    if (lead.referredByCode) return "Referral (" + lead.referredByCode + ")";
-    return "App";
+    const cat = getLeadResourceCategory(lead);
+    if (cat === "Referral / Field" && lead.referredByCode) return "Referral (" + lead.referredByCode + ")";
+    return cat;
   }
 
   function getLeadFormCompletionLabel(lead) {
@@ -711,6 +770,28 @@
     if (fileOk && hasCore) return "Form Done + File Uploaded";
     if (hasCore) return "Form Filled (Pending File)";
     return "Logged / Incomplete Form";
+  }
+
+  function syncSalesAutoCountsUI() {
+    let org = 0, web = 0, ads = 0, field = 0;
+    allLeads.forEach(l => {
+      const cat = getLeadResourceCategory(l);
+      if (cat === "App Organic") org++;
+      else if (cat === "Web") web++;
+      else if (cat === "Ad / Campaign") ads++;
+      else if (cat === "Referral / Field") field++;
+    });
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    setTxt('auto-src-organic', org);
+    setTxt('auto-src-web', web);
+    setTxt('auto-src-ads', ads);
+    setTxt('auto-src-field', field);
+
+    setVal('sr-organic', org);
+    setVal('sr-web', web);
+    setVal('sr-ads', ads);
+    setVal('sr-field', field);
   }
 
   function canUserSeeRecord(rec) {
@@ -764,6 +845,21 @@
     calcEodClosing();
   }
 
+  function configureDeptHeadIssueButtons() {
+    const deptButtons = [
+      { id: "dept-head-issue-leads-btn", dept: "Sales" },
+      { id: "dept-head-issue-ops-btn", dept: "Operations" },
+      { id: "dept-head-issue-tech-btn", dept: "Tech" },
+      { id: "dept-head-issue-fin-btn", dept: "Accounts" },
+      { id: "dept-head-issue-hr-btn", dept: "Admin" }
+    ];
+    deptButtons.forEach(item => {
+      const btn = document.getElementById(item.id);
+      if (!btn) return;
+      btn.classList.toggle('hidden', !isDeptHeadFor(currentUser, item.dept));
+    });
+  }
+
   function openWorkspaceWithData(user, d) {
     const role = d.role || "staff";
     const isSuper = (role === "super_admin");
@@ -788,14 +884,15 @@
     const eodBtn = document.getElementById('submit-eod-btn');
     if (eodBtn) {
       eodBtn.disabled = !canSubmitEod;
-      eodBtn.title = canSubmitEod ? "Submit EOD" : "Only Jagmohan can submit Finance EOD";
+      eodBtn.title = canSubmitEod ? "Submit EOD" : "Only Jagmohan can lock/submit Finance EOD";
     }
     const eodMsg = document.getElementById('eod-msg');
     if (eodMsg) {
-      eodMsg.innerText = canSubmitEod ? "" : "Note: Finance EOD lock/submit sirf Jagmohan ke account se active hai.";
+      eodMsg.innerText = canSubmitEod ? "" : "Notice: Finance EOD manual lock/submit is restricted to Jagmohan (Auto EOD runs daily at 6:30 PM).";
       eodMsg.className = canSubmitEod ? "msg" : "msg err";
     }
 
+    configureDeptHeadIssueButtons();
     syncHrPostOptions();
 
     document.getElementById('login-view').classList.add('hidden');
@@ -804,10 +901,200 @@
     document.getElementById('attendance-bar').classList.toggle('hidden', isSuper);
 
     configureTabs(isSuper, dept);
+    startDailySixThirtyAutoRunner();
     if (dataLoadedForUid !== user.uid) {
       dataLoadedForUid = user.uid;
       loadData(isSuper, dept);
     }
+  }
+
+  function startDailySixThirtyAutoRunner() {
+    if (autoScheduleTimer) clearInterval(autoScheduleTimer);
+    runSixThirtyAutoSubmissionIfDue();
+    autoScheduleTimer = setInterval(runSixThirtyAutoSubmissionIfDue, 60000);
+  }
+
+  function runSixThirtyAutoSubmissionIfDue() {
+    if (!currentUser) return;
+    const now = new Date();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    if (mins < 18 * 60 + 30) return;
+
+    const dStr = todayStr();
+    const cycleStr = getBusinessCycleDate();
+
+    if (currentUser.isSuper || currentUser.department === "Sales") {
+      const autoSalesId = `auto_sales_${dStr}`;
+      const alreadySales = salesReports.some(r => r.id === autoSalesId || (r.date === dStr && r.autoSubmitted === true));
+      if (!alreadySales) {
+        let org = 0, web = 0, ads = 0, field = 0;
+        allLeads.forEach(l => {
+          const cat = getLeadResourceCategory(l);
+          if (cat === "App Organic") org++;
+          else if (cat === "Web") web++;
+          else if (cat === "Ad / Campaign") ads++;
+          else if (cat === "Referral / Field") field++;
+        });
+        db.collection("sales_reports").doc(autoSalesId).set({
+          date: dStr,
+          department: "Sales",
+          submittedBy: `Auto Schedule (6:30 PM) • ${currentUser.name}`,
+          organic: org,
+          web: web,
+          ads: ads,
+          referral: field,
+          field: field,
+          autoSubmitted: true,
+          note: "Auto-submitted daily at 6:30 PM",
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true }).catch(() => {});
+      }
+    }
+
+    if (currentUser.isSuper || currentUser.department === "Operations") {
+      const autoOpsId = `auto_ops_${dStr}`;
+      const alreadyOps = opsReports.some(r => r.id === autoOpsId || (r.date === dStr && r.autoSubmitted === true));
+      if (!alreadyOps) {
+        const m = computeOpsMetrics();
+        db.collection("ops_reports").doc(autoOpsId).set({
+          date: dStr,
+          department: "Operations",
+          submittedBy: `Auto Schedule (6:30 PM) • ${currentUser.name}`,
+          pl: m.pl,
+          bl: m.bl,
+          total: m.total,
+          passed: m.pass,
+          rejected: m.fail,
+          passPercent: m.pct,
+          amount: m.amt,
+          autoSubmitted: true,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true }).catch(() => {});
+      }
+    }
+
+    if (currentUser.isSuper || isJagmohanUser(currentUser) || currentUser.department === "Accounts") {
+      const autoFinId = `auto_eod_${cycleStr}`;
+      const alreadyFin = financeEods.some(e => e.id === autoFinId || ((e.cycleDate || e.date) === cycleStr && e.autoSubmitted === true));
+      if (!alreadyFin) {
+        const vals = calcEodClosing();
+        db.collection("finance_eod").doc(autoFinId).set({
+          cycleDate: cycleStr,
+          department: "Accounts",
+          submittedBy: `Auto EOD (6:30 PM) • ${currentUser.name}`,
+          createdByUid: currentUser.uid,
+          preparedBy: vals.closeCash !== undefined ? "Auto 6:30 PM EOD" : currentUser.name,
+          checkedBy: "System Auto EOD",
+          authorizedBy: "Kanha Kredit Auto EOD",
+          openingTotal: vals.totalOpen,
+          cash: vals.c,
+          bank: vals.b,
+          cheque: vals.ch,
+          closeCash: vals.closeCash,
+          closeOnline: vals.closeOnline,
+          closeCheque: vals.closeCheque,
+          inflow: vals.inn + vals.invIn,
+          outflow: vals.feeOut + vals.officeOut + vals.statOut + vals.dsaOut + vals.apiCost,
+          apiCost: vals.apiCost,
+          closing: vals.closing,
+          autoSubmitted: true,
+          status: "Auto Submitted (6:30 PM)",
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true }).catch(() => {});
+      }
+    }
+  }
+
+  function openDeptIssueModal(deptName) {
+    if (!isDeptHeadFor(currentUser, deptName)) {
+      alert("Only the Department Head (or Super Admin) can submit a department issue report.");
+      return;
+    }
+    document.getElementById('dept-issue-dept').value = deptName;
+    document.getElementById('dept-issue-note').value = "";
+    document.getElementById('dept-issue-modal').classList.remove('hidden');
+  }
+
+  function closeDeptIssueModal() {
+    document.getElementById('dept-issue-modal').classList.add('hidden');
+  }
+
+  function submitDeptHeadIssue() {
+    const deptName = document.getElementById('dept-issue-dept').value;
+    const note = document.getElementById('dept-issue-note').value.trim();
+    if (!isDeptHeadFor(currentUser, deptName)) {
+      alert("Only the Department Head can submit this issue.");
+      return;
+    }
+    if (!note) {
+      alert("Please enter the issue / exception summary.");
+      return;
+    }
+
+    const dStr = todayStr();
+    const cycleStr = getBusinessCycleDate();
+    let promise;
+
+    if (deptName === "Sales") {
+      promise = db.collection("sales_reports").add({
+        date: dStr,
+        department: "Sales",
+        submittedBy: `${currentUser.name} (Dept Head Issue)`,
+        organic: Number(document.getElementById('sr-organic').value || 0),
+        web: Number(document.getElementById('sr-web').value || 0),
+        ads: Number(document.getElementById('sr-ads').value || 0),
+        referral: Number(document.getElementById('sr-field').value || 0),
+        field: Number(document.getElementById('sr-field').value || 0),
+        isIssueOverride: true,
+        note: `[HEAD ISSUE] ${note}`,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    } else if (deptName === "Accounts") {
+      const vals = calcEodClosing();
+      promise = db.collection("finance_eod").add({
+        cycleDate: cycleStr,
+        department: "Accounts",
+        submittedBy: `${currentUser.name} (Accounts Head Issue)`,
+        createdByUid: currentUser.uid,
+        openingTotal: vals.totalOpen,
+        cash: vals.c,
+        bank: vals.b,
+        cheque: vals.ch,
+        closeCash: vals.closeCash,
+        closeOnline: vals.closeOnline,
+        closeCheque: vals.closeCheque,
+        inflow: vals.inn + vals.invIn,
+        outflow: vals.feeOut + vals.officeOut + vals.statOut + vals.dsaOut + vals.apiCost,
+        apiCost: vals.apiCost,
+        closing: vals.closing,
+        isIssueOverride: true,
+        issueNote: note,
+        status: `Issue Reported: ${note}`,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    } else {
+      promise = db.collection("tech_tickets").add({
+        module: `${deptName} Department (Head Issue)`,
+        title: `[HEAD ISSUE] ${note}`,
+        description: note,
+        priority: "High",
+        department: "Tech",
+        sourceDepartment: deptName,
+        createdByUid: currentUser.uid,
+        createdByName: `${currentUser.name} (${deptName} Head)`,
+        reportedBy: `${currentUser.name} (${deptName} Head)`,
+        approvalStage: "Department Head",
+        status: "Open",
+        resolutionNote: "",
+        date: new Date().toLocaleDateString('en-IN'),
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    promise.then(() => {
+      closeDeptIssueModal();
+      alert("Department Head issue report submitted.");
+    }).catch(e => alert("Submit Error: " + e.message));
   }
 
   function checkTeamAccess(user) {
@@ -821,14 +1108,14 @@
           } else {
             loginInProgress = false;
             setLoginButtonLoading(false);
-            showLoginMsg(`Access Denied / Pending Approval. Apna UID HR/Super Admin ko bhejein:<br/><code style="background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#0f172a;display:inline-block;margin-top:4px;">${user.uid}</code>`, true);
+            showLoginMsg(`Access Denied / Pending Approval. Share your UID with HR / Admin Head or Super Admin:<br/><code style="background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#0f172a;display:inline-block;margin-top:4px;">${user.uid}</code>`, true);
             sessionStorage.removeItem(ADMIN_DAY_KEY);
             auth.signOut();
           }
         }).catch(() => {
           loginInProgress = false;
           setLoginButtonLoading(false);
-          showLoginMsg(`Access Denied. Apna UID:<br/><code style="background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#0f172a;display:inline-block;margin-top:4px;">${user.uid}</code>`, true);
+          showLoginMsg(`Access Denied. Your UID:<br/><code style="background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#0f172a;display:inline-block;margin-top:4px;">${user.uid}</code>`, true);
           sessionStorage.removeItem(ADMIN_DAY_KEY);
           auth.signOut();
         });
@@ -849,19 +1136,19 @@
   function configureTabs(isSuper, dept) {
     hideAllSections();
     document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.classList.add('hidden'); });
-    const deptChooser = document.getElementById('dept-chooser');
+    const resourceChooser = document.getElementById('resource-chooser');
     const exportBtn = document.getElementById('export-csv-btn');
     document.getElementById('super-charts').classList.toggle('hidden', !isSuper);
 
     if (isSuper) {
       ['tab-btn-leads', 'tab-btn-ops', 'tab-btn-tech', 'tab-btn-finance', 'tab-btn-hr', 'tab-btn-team', 'tab-btn-consents'].forEach(id => document.getElementById(id).classList.remove('hidden'));
-      deptChooser.classList.remove('hidden');
+      resourceChooser.classList.remove('hidden');
       exportBtn.classList.remove('hidden');
       activeTabKey = "leads";
       document.getElementById('tab-btn-leads').classList.add('active');
       document.getElementById('sec-leads').classList.remove('hidden');
     } else {
-      deptChooser.classList.add('hidden');
+      resourceChooser.classList.toggle('hidden', dept !== "Sales");
       exportBtn.classList.add('hidden');
       const mapTab = { Sales: "tab-btn-leads", Operations: "tab-btn-ops", Tech: "tab-btn-tech", Accounts: "tab-btn-finance", Admin: "tab-btn-hr" };
       const mapSec = { Sales: "sec-leads", Operations: "sec-ops", Tech: "sec-tech", Accounts: "sec-finance", Admin: "sec-hr" };
@@ -913,7 +1200,15 @@
   }
 
   function approveAttendance(docId) {
-    db.collection("attendance_logs").doc(docId).update({ status: "Present (Head Approved)", regRequested: false });
+    if (!isHrOrAdminHead(currentUser)) {
+      alert("Only HR / Admin Head or Super Admin can approve attendance.");
+      return;
+    }
+    db.collection("attendance_logs").doc(docId).update({
+      status: "Present (HR / Admin Head Approved)",
+      regRequested: false,
+      approvedBy: currentUser.name
+    });
   }
 
   function openEodFormatView() {
@@ -953,16 +1248,17 @@
     return { totalOpen, c, b, ch, inn, invIn, feeOut, officeOut, statOut, dsaOut, apiCost, closeCash, closeOnline, closeCheque, closing };
   }
 
-  function submitFinanceEod() {
-    if (!isJagmohanUser(currentUser)) {
-      alert("Finance EOD sirf Jagmohan ke account se submit/lock ho sakta hai.");
+  function submitFinanceEod(isAuto = false) {
+    if (!isAuto && !isJagmohanUser(currentUser)) {
+      alert("Finance EOD manual lock/submit is restricted to Jagmohan.");
       return;
     }
     const vals = calcEodClosing();
     db.collection("finance_eod").add({
       cycleDate: document.getElementById('eod-book-date').value || getBusinessCycleDate(),
       department: "Accounts",
-      submittedBy: currentUser.name, createdByUid: currentUser.uid,
+      submittedBy: isAuto ? `Auto EOD (6:30 PM) • ${currentUser.name}` : currentUser.name,
+      createdByUid: currentUser.uid,
       preparedBy: document.getElementById('eod-prep-by').value.trim() || currentUser.name,
       checkedBy: document.getElementById('eod-chk-by').value.trim() || "-",
       authorizedBy: document.getElementById('eod-auth-by').value.trim() || "-",
@@ -971,24 +1267,42 @@
       inflow: vals.inn + vals.invIn,
       outflow: vals.feeOut + vals.officeOut + vals.statOut + vals.dsaOut + vals.apiCost,
       apiCost: vals.apiCost, closing: vals.closing,
-      status: "Submitted", createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => alert("Finance EOD Submitted & Locked by Jagmohan!")).catch(e => alert("EOD Error: " + e.message));
+      autoSubmitted: isAuto,
+      status: isAuto ? "Auto Submitted (6:30 PM)" : "Submitted & Locked",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(() => {
+      if (!isAuto) alert("Finance EOD Submitted & Locked by Jagmohan.");
+    }).catch(e => {
+      if (!isAuto) alert("EOD Error: " + e.message);
+    });
   }
 
-  function submitSalesReport() {
+  function submitSalesReport(isAuto = false) {
     if (!currentUser) return;
+    syncSalesAutoCountsUI();
     const fieldAndRef = Number(document.getElementById('sr-field').value || 0);
     const adsVal = Number(document.getElementById('sr-ads').value || 0);
+    const webVal = Number(document.getElementById('sr-web').value || 0);
+    const orgVal = Number(document.getElementById('sr-organic').value || 0);
+    const noteVal = document.getElementById('sr-note').value.trim();
+
     db.collection("sales_reports").add({
-      date: todayStr(), department: "Sales", submittedBy: currentUser.name,
-      organic: Number(document.getElementById('sr-organic').value || 0),
-      web: Number(document.getElementById('sr-web').value || 0),
+      date: todayStr(),
+      department: "Sales",
+      submittedBy: isAuto ? `Auto Schedule (6:30 PM) • ${currentUser.name}` : currentUser.name,
+      organic: orgVal,
+      web: webVal,
+      ads: adsVal,
       referral: fieldAndRef,
       field: fieldAndRef,
-      ads: adsVal,
-      note: document.getElementById('sr-note').value.trim(),
+      autoSubmitted: isAuto,
+      note: noteVal || (isAuto ? "Auto-submitted daily at 6:30 PM" : "Sales report submitted"),
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => alert("Sales Report Submitted!")).catch(e => alert("Sales Report Error: " + e.message));
+    }).then(() => {
+      if (!isAuto) alert("Sales Report Submitted.");
+    }).catch(e => {
+      if (!isAuto) alert("Sales Report Error: " + e.message);
+    });
   }
 
   function renderSalesReports() {
@@ -996,8 +1310,11 @@
     if (!tbody) return;
     tbody.innerHTML = "";
     salesReports.forEach(r => {
-      const combinedOther = (r.ads || 0) + (r.field || r.referral || 0);
-      tbody.innerHTML += `<tr><td>${r.date || '-'}</td><td><b>${r.submittedBy || '-'}</b></td><td>${r.organic || 0}</td><td>${r.web || 0}</td><td>${combinedOther}</td><td>${r.note || '-'}</td></tr>`;
+      const refField = r.field !== undefined ? r.field : (r.referral || 0);
+      const badgeHtml = r.isIssueOverride
+        ? `<span class="badge badge-late">Head Issue</span> `
+        : (r.autoSubmitted ? `<span class="badge badge-active">6:30 PM Auto</span> ` : ``);
+      tbody.innerHTML += `<tr><td>${r.date || '-'}</td><td><b>${r.submittedBy || '-'}</b></td><td>${r.organic || 0}</td><td>${r.web || 0}</td><td>${r.ads || 0}</td><td>${refField}</td><td>${badgeHtml}${r.note || '-'}</td></tr>`;
     });
   }
 
@@ -1039,16 +1356,23 @@
     setVal('op-amt', m.amt);
   }
 
-  function submitOpsReport() {
+  function submitOpsReport(isAuto = false) {
     if (!currentUser) return;
     const m = computeOpsMetrics();
     const rDate = document.getElementById('op-date').value || todayStr();
     db.collection("ops_reports").add({
-      date: rDate, department: "Operations", submittedBy: currentUser.name,
+      date: rDate,
+      department: "Operations",
+      submittedBy: isAuto ? `Auto Schedule (6:30 PM) • ${currentUser.name}` : currentUser.name,
       pl: m.pl, bl: m.bl, total: m.total, passed: m.pass, rejected: m.fail,
       passPercent: m.pct, amount: m.amt,
+      autoSubmitted: isAuto,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => alert("Operations EOD Report Submitted with Auto Calculations!")).catch(e => alert("Ops Report Error: " + e.message));
+    }).then(() => {
+      if (!isAuto) alert("Operations EOD Report Submitted.");
+    }).catch(e => {
+      if (!isAuto) alert("Ops Report Error: " + e.message);
+    });
   }
 
   function renderOpsReports() {
@@ -1059,11 +1383,16 @@
       const tot = Number(r.total || ((r.passed || 0) + (r.rejected || 0)) || 0);
       const passCnt = Number(r.passed || 0);
       const pctVal = r.passPercent !== undefined ? r.passPercent : (tot > 0 ? Math.round((passCnt / tot) * 100) : 0);
-      tbody.innerHTML += `<tr><td>${r.date || '-'}</td><td><b>${r.submittedBy || '-'}</b></td><td>PL: ${r.pl || 0} / BL: ${r.bl || 0}</td><td>${tot}</td><td>Pass: ${passCnt} / Fail: ${r.rejected || 0}</td><td><b>${pctVal}%</b></td><td><b>₹${Number(r.amount || 0).toLocaleString('en-IN')}</b></td></tr>`;
+      const autoTag = r.autoSubmitted ? ` <span class="badge badge-active">6:30 PM Auto</span>` : "";
+      tbody.innerHTML += `<tr><td>${r.date || '-'}</td><td><b>${r.submittedBy || '-'}</b>${autoTag}</td><td>PL: ${r.pl || 0} / BL: ${r.bl || 0}</td><td>${tot}</td><td>Pass: ${passCnt} / Fail: ${r.rejected || 0}</td><td><b>${pctVal}%</b></td><td><b>₹${Number(r.amount || 0).toLocaleString('en-IN')}</b></td></tr>`;
     });
   }
 
   function saveFullEmployee() {
+    if (!canManageHrAndEmployeeRecords(currentUser)) {
+      alert("Only Admin & HR team or Super Admin can manage employee records.");
+      return;
+    }
     const uid = document.getElementById('hr-uid').value.trim();
     const name = document.getElementById('hr-name').value.trim();
     const email = document.getElementById('hr-email').value.trim();
@@ -1077,34 +1406,100 @@
     const salary = Number(document.getElementById('hr-salary').value || 0);
     const msg = document.getElementById('hr-msg');
 
-    if (!uid || !name) { msg.innerText = "User UID aur Full Name zaroori hai."; msg.className = "msg err"; return; }
+    if (!uid || !name) { msg.innerText = "User UID and Full Name are required."; msg.className = "msg err"; return; }
+
+    const existing = teamRoster.find(m => m.uid === uid || m.id === uid);
+    const nextStatus = existing && existing.status ? existing.status : "pending";
 
     Promise.all([
       db.collection("users_team").doc(uid).set({
-        name, email, role, designation: desTitle, department: dept, parentUid,
-        status: "pending", addedAt: firebase.firestore.FieldValue.serverTimestamp()
+        name, email, role, designation: desTitle, department: dept, parentUid, salary,
+        status: nextStatus,
+        updatedBy: currentUser.name,
+        addedAt: existing && existing.addedAt ? existing.addedAt : firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true }),
       db.collection("hr_records").doc(uid).set({
         uid, name, email, phone, pan, bank, department: dept, post: role,
-        designation: desTitle, parentUid, salary, status: "pending",
-        approvalStage: "Pending Super Admin", createdByUid: currentUser?.uid || ""
+        designation: desTitle, parentUid, salary, status: nextStatus,
+        approvalStage: nextStatus === "active" ? "Active (HR / Admin Head)" : "Pending HR / Admin Head",
+        createdByUid: currentUser?.uid || "",
+        updatedBy: currentUser.name
       }, { merge: true })
     ]).then(() => {
-      msg.innerText = `${name} (${desTitle}) ka record Pending status mein ban gaya. Super Admin Team tab se Approve karega tab UID active hoga.`;
+      msg.innerText = `Employee record saved for ${name} (${desTitle}) • Salary: ₹${salary.toLocaleString('en-IN')}.`;
       msg.className = "msg";
     }).catch(e => { msg.innerText = "Error: " + e.message; msg.className = "msg err"; });
   }
 
-  function approveTeamUid(uid) {
-    if (!currentUser || !currentUser.isSuper) return;
+  function updateEmployeeIdStatus(uid, nextStatus) {
+    if (!canManageHrAndEmployeeRecords(currentUser)) {
+      alert("Only HR / Admin Head or Super Admin can change employee ID status.");
+      return;
+    }
+    const cleanSt = String(nextStatus || "").toLowerCase() === "active" ? "active" : "inactive";
     Promise.all([
-      db.collection("users_team").doc(uid).update({ status: "active", approvedBy: currentUser.name }),
-      db.collection("hr_records").doc(uid).update({ status: "active", approvalStage: "Super Admin Approved" })
+      db.collection("users_team").doc(uid).set({
+        status: cleanSt,
+        statusUpdatedBy: currentUser.name,
+        approvedBy: cleanSt === "active" ? currentUser.name : ""
+      }, { merge: true }),
+      db.collection("hr_records").doc(uid).set({
+        status: cleanSt,
+        approvalStage: cleanSt === "active" ? "Active (HR / Admin Head)" : "Inactive (HR / Admin Head)",
+        statusUpdatedBy: currentUser.name
+      }, { merge: true })
     ]);
   }
 
+  function editEmployeeSalaryAndDetails(uid) {
+    if (!canManageHrAndEmployeeRecords(currentUser)) {
+      alert("Only HR / Admin Head or Super Admin can edit employee details or salary.");
+      return;
+    }
+    const rec = hrRecords.find(r => (r.uid || r.id) === uid) || teamRoster.find(m => (m.uid || m.id) === uid);
+    const nextName = prompt("Employee Full Name:", rec?.name || "");
+    if (nextName === null || !nextName.trim()) return;
+    const nextSalaryStr = prompt("Monthly Salary (₹):", String(rec?.salary ?? 0));
+    if (nextSalaryStr === null) return;
+    const nextSalary = Math.max(0, Number(nextSalaryStr || 0));
+    const nextPhone = prompt("Mobile Number:", rec?.phone || "");
+    if (nextPhone === null) return;
+    const nextPan = prompt("PAN Number:", rec?.pan || "");
+    if (nextPan === null) return;
+    const nextBank = prompt("Bank A/c & IFSC:", rec?.bank || "");
+    if (nextBank === null) return;
+
+    Promise.all([
+      db.collection("users_team").doc(uid).set({
+        name: nextName.trim(),
+        salary: nextSalary,
+        phone: nextPhone.trim(),
+        pan: nextPan.trim().toUpperCase(),
+        bank: nextBank.trim(),
+        updatedBy: currentUser.name
+      }, { merge: true }),
+      db.collection("hr_records").doc(uid).set({
+        uid,
+        name: nextName.trim(),
+        salary: nextSalary,
+        phone: nextPhone.trim(),
+        pan: nextPan.trim().toUpperCase(),
+        bank: nextBank.trim(),
+        approvalStage: "Approved by HR / Admin Head",
+        updatedBy: currentUser.name
+      }, { merge: true })
+    ]).then(() => alert("Employee details & salary updated."));
+  }
+
+  function approveTeamUid(uid) {
+    updateEmployeeIdStatus(uid, "active");
+  }
+
   function changeTeamDesignation(uid, currentDept, currentRole) {
-    if (!currentUser || !currentUser.isSuper) return;
+    if (!canManageHrAndEmployeeRecords(currentUser)) {
+      alert("Only HR / Admin Head or Super Admin can change designation.");
+      return;
+    }
     const member = teamRoster.find(m => m.uid === uid);
     activeDesigUid = uid;
     document.getElementById('desig-member-lbl').innerText = `${member?.name || uid} (${uid})`;
@@ -1129,26 +1524,26 @@
   }
 
   function saveSelectedDesignation() {
-    if (!currentUser || !currentUser.isSuper || !activeDesigUid) return;
+    if (!canManageHrAndEmployeeRecords(currentUser) || !activeDesigUid) return;
     const uid = activeDesigUid;
     const selDept = document.getElementById('desig-dept-select').value;
     const nextRole = document.getElementById('desig-post-select').value;
     const nextDept = resolveDeptDisplay(selDept, nextRole);
     const label = formatDeptPost(nextDept, nextRole, POST_LABELS[nextRole] || nextRole);
     Promise.all([
-      db.collection("users_team").doc(uid).update({ role: nextRole, department: nextDept, designation: label }),
-      db.collection("hr_records").doc(uid).update({ post: nextRole, department: nextDept, designation: label })
+      db.collection("users_team").doc(uid).set({ role: nextRole, department: nextDept, designation: label, updatedBy: currentUser.name }, { merge: true }),
+      db.collection("hr_records").doc(uid).set({ uid, post: nextRole, department: nextDept, designation: label, updatedBy: currentUser.name }, { merge: true })
     ]).then(() => closeDesigModal());
   }
 
   function renderSuperCharts() {
-    const sOrg = salesReports.reduce((a, b) => a + (b.organic || 0), 0) || allLeads.filter(l => !l.referredByCode && !l.campaign).length;
-    const sRef = salesReports.reduce((a, b) => a + (b.referral || 0) + (b.web || 0), 0) || allLeads.filter(l => !!l.referredByCode).length;
-    const sFld = salesReports.reduce((a, b) => a + (b.field || 0) + (b.ads || 0), 0);
+    const sOrg = salesReports.reduce((a, b) => a + (b.organic || 0), 0) || allLeads.filter(l => getLeadResourceCategory(l) === "App Organic").length;
+    const sRef = salesReports.reduce((a, b) => a + (b.referral || 0) + (b.web || 0), 0) || allLeads.filter(l => ["Web", "Referral / Field"].includes(getLeadResourceCategory(l))).length;
+    const sFld = salesReports.reduce((a, b) => a + (b.field || 0) + (b.ads || 0), 0) || allLeads.filter(l => getLeadResourceCategory(l) === "Ad / Campaign").length;
     const sTot = Math.max(1, sOrg + sRef + sFld);
     const p1 = Math.round((sOrg / sTot) * 100), p2 = Math.round(((sOrg + sRef) / sTot) * 100);
     document.getElementById('chart-sales').style.background = `conic-gradient(#16a34a 0% ${p1}%, #eab308 ${p1}% ${p2}%, #2563eb ${p2}% 100%)`;
-    document.getElementById('legend-sales').innerHTML = `<div><span class="dot" style="background:#16a34a"></span>App/Organic: <b>${sOrg}</b></div><div><span class="dot" style="background:#eab308"></span>Web/Ref: <b>${sRef}</b></div><div><span class="dot" style="background:#2563eb"></span>Ad/Field: <b>${sFld}</b></div>`;
+    document.getElementById('legend-sales').innerHTML = `<div><span class="dot" style="background:#16a34a"></span>App Organic: <b>${sOrg}</b></div><div><span class="dot" style="background:#eab308"></span>Web / Ref: <b>${sRef}</b></div><div><span class="dot" style="background:#2563eb"></span>Ad / Field: <b>${sFld}</b></div>`;
 
     const opsM = computeOpsMetrics();
     const oPass = opsM.pass;
@@ -1188,20 +1583,21 @@
       let activeCount = 0;
       const tbody = document.getElementById('team-tbody');
       tbody.innerHTML = "";
+      const canEditRoster = canManageHrAndEmployeeRecords(currentUser);
       rows.forEach(d => {
         const isAct = String(d.status || '').toLowerCase() === 'active';
         if (isAct) activeCount++;
         const nextSt = isAct ? 'inactive' : 'active';
         const resolvedDept = resolveDeptDisplay(d.department, d.role);
         const desTitle = formatDeptPost(resolvedDept, d.role, d.designation);
-        const superBtns = isSuper
+        const ctrlBtns = canEditRoster
           ? `<div style="display:flex;gap:5px;flex-wrap:wrap;">
-              ${!isAct ? `<button type="button" class="btn btn-green" onclick="approveTeamUid('${d.id}')">Approve UID</button>` : ''}
+              ${!isAct ? `<button type="button" class="btn btn-green" onclick="updateEmployeeIdStatus('${d.id}','active')">Approve / Activate</button>` : ''}
               <button type="button" class="btn btn-navy" onclick="changeTeamDesignation('${d.id}','${resolvedDept}','${d.role || 'sales_staff'}')">Change Designation</button>
-              <button type="button" class="btn ${isAct?'btn-red':'btn-amber'}" onclick="db.collection('users_team').doc('${d.id}').update({status:'${nextSt}'})">${isAct?'Disable':'Activate'}</button>
+              <button type="button" class="btn ${isAct?'btn-red':'btn-amber'}" onclick="updateEmployeeIdStatus('${d.id}','${nextSt}')">${isAct?'Set Inactive':'Set Active'}</button>
             </div>`
           : '-';
-        tbody.innerHTML += `<tr><td><b>${d.name || '-'}</b></td><td style="font-size:11px;color:#64748b;">${d.id}</td><td><span class="dept-pill">${resolvedDept}</span></td><td><b>${desTitle}</b></td><td><span class="badge ${isAct?'badge-active':'badge-inactive'}">${d.status}</span></td><td>${superBtns}</td></tr>`;
+        tbody.innerHTML += `<tr><td><b>${d.name || '-'}</b></td><td style="font-size:11px;color:#64748b;">${d.id}</td><td><span class="dept-pill">${resolvedDept}</span></td><td><b>${desTitle}</b></td><td><span class="badge ${isAct?'badge-active':'badge-inactive'}">${isAct?'Active':'Inactive'}</span></td><td>${ctrlBtns}</td></tr>`;
       });
       document.getElementById('stat-team-val').innerText = activeCount;
     });
@@ -1212,6 +1608,7 @@
         const autoStage = computeAutoLspStage({ ...raw, department: dept });
         return { ...raw, department: dept, autoStage };
       });
+      syncSalesAutoCountsUI();
       updateAutoFinanceStats();
       syncOpsAutoCalcUI();
       renderLeads();
@@ -1239,11 +1636,20 @@
       hrRecords = rows;
       const tbody = document.getElementById('hr-tbody');
       tbody.innerHTML = "";
+      const canHrManage = canManageHrAndEmployeeRecords(currentUser);
       rows.forEach(r => {
-        const stage = r.approvalStage || "Pending Super Admin";
-        const st = r.status || "pending";
+        const stage = r.approvalStage || "Pending HR / Admin Head";
+        const isAct = String(r.status || "pending").toLowerCase() === "active";
+        const nextSt = isAct ? "inactive" : "active";
         const desTitle = formatDeptPost(r.department, r.post, r.designation);
-        tbody.innerHTML += `<tr><td><b>${r.name || '-'}</b></td><td style="font-size:11px;">${r.uid || r.id}</td><td><span class="dept-pill">${r.department || '-'}</span> <b>${desTitle}</b></td><td>${r.phone || '-'}<br/><small>${r.pan || '-'}</small></td><td>₹${Number(r.salary||0).toLocaleString('en-IN')}</td><td><span class="badge ${st==='active'?'badge-active':'badge-late'}">${st}</span></td><td><button type="button" class="btn btn-amber" onclick="sendForApproval('hr_records','${r.id}','${stage}')">Send Up</button></td></tr>`;
+        const actionCell = canHrManage
+          ? `<div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-navy" onclick="editEmployeeSalaryAndDetails('${r.uid || r.id}')">Edit Details / Salary</button>
+              <button type="button" class="btn ${isAct?'btn-red':'btn-green'}" onclick="updateEmployeeIdStatus('${r.uid || r.id}','${nextSt}')">${isAct?'Deactivate ID':'Activate ID'}</button>
+              <button type="button" class="btn btn-amber" onclick="sendForApproval('hr_records','${r.id}','${stage}')">Send Up</button>
+            </div>`
+          : `<button type="button" class="btn btn-amber" onclick="sendForApproval('hr_records','${r.id}','${stage}')">Send Up</button>`;
+        tbody.innerHTML += `<tr><td><b>${r.name || '-'}</b><br/><small>${r.email || '-'}</small></td><td style="font-size:11px;">${r.uid || r.id}</td><td><span class="dept-pill">${r.department || '-'}</span> <b>${desTitle}</b></td><td>${r.phone || '-'}<br/><small>${r.pan || '-'} • ${r.bank || '-'}</small></td><td><b>₹${Number(r.salary||0).toLocaleString('en-IN')}</b></td><td><span class="badge ${isAct?'badge-active':'badge-inactive'}">${isAct?'Active':'Inactive'}</span></td><td>${actionCell}</td></tr>`;
       });
     });
 
@@ -1258,8 +1664,8 @@
           pill.className = `badge ${a.status.includes('Present')?'badge-active':(a.status==='Late'?'badge-late':'badge-inactive')}`;
           document.getElementById('req-reg-btn').classList.toggle('hidden', a.status !== 'Absent' || a.regRequested);
         }
-        const canApprove = currentUser && (currentUser.isSuper || currentUser.role.endsWith("_head"));
-        tbody.innerHTML += `<tr><td>${a.date}</td><td><b>${a.name}</b></td><td>${a.department}</td><td>${a.checkIn || '-'} / ${a.checkOut || '-'}</td><td><span class="badge ${a.status.includes('Present')?'badge-active':'badge-inactive'}">${a.status}</span></td><td>${a.regRequested && canApprove ? `<button type="button" class="btn btn-green" onclick="approveAttendance('${a.id}')">Approve</button>` : (a.regRequested ? 'Pending Head' : '-')}</td></tr>`;
+        const canApprove = isHrOrAdminHead(currentUser);
+        tbody.innerHTML += `<tr><td>${a.date}</td><td><b>${a.name}</b></td><td>${a.department}</td><td>${a.checkIn || '-'} / ${a.checkOut || '-'}</td><td><span class="badge ${a.status.includes('Present')?'badge-active':'badge-inactive'}">${a.status}</span></td><td>${a.regRequested && canApprove ? `<button type="button" class="btn btn-green" onclick="approveAttendance('${a.id}')">Approve (HR / Admin Head)</button>` : (a.regRequested ? 'Pending HR / Admin Head' : '-')}</td></tr>`;
       });
     });
 
@@ -1288,19 +1694,21 @@
 
   function renderLeads() {
     if (!currentUser) return;
+    syncSalesAutoCountsUI();
     const isSuper = currentUser.isSuper;
-    const chosenDept = isSuper ? document.getElementById('dept-chooser').value : "SALES_ONLY";
+    const chosenResource = document.getElementById('resource-chooser') ? document.getElementById('resource-chooser').value : "ALL";
     const q = document.getElementById('lead-search').value.toLowerCase();
 
     const list = allLeads.filter(l => {
       if (!canUserSeeRecord(l)) return false;
-      if (isSuper) {
-        if (chosenDept === "SALES_ONLY" && l.department !== "Sales") return false;
-        if (chosenDept !== "SALES_ONLY" && chosenDept !== "ALL" && l.department !== chosenDept) return false;
-      } else if (currentUser.department === "Sales") {
-        if (l.department !== "Sales") return false;
-      }
-      return (l.name || '').toLowerCase().includes(q) || (l.phone || '').toLowerCase().includes(q) || (l.lspRefId || '').toLowerCase().includes(q);
+      if (!isSuper && currentUser.department === "Sales" && l.department !== "Sales") return false;
+      const resCat = getLeadResourceCategory(l);
+      if (chosenResource && chosenResource !== "ALL" && resCat !== chosenResource) return false;
+      const srcFull = getLeadSourceLabel(l).toLowerCase();
+      return (l.name || '').toLowerCase().includes(q)
+        || (l.phone || '').toLowerCase().includes(q)
+        || (l.lspRefId || '').toLowerCase().includes(q)
+        || srcFull.includes(q);
     });
 
     let vol = 0; list.forEach(l => vol += Number(l.amount || l.loanAmount || 0));
@@ -1315,281 +1723,4 @@
       const srcLabel = getLeadSourceLabel(l);
       const formStatus = getLeadFormCompletionLabel(l);
       const autoStage = l.autoStage || computeAutoLspStage(l);
-      tbody.innerHTML += `<tr><td>${dt}</td><td><b>${l.lspRefId || '-'}</b></td><td><b>${l.name || '-'}</b></td><td>${l.phone || '-'}</td><td><span class="dept-pill">${srcLabel}</span></td><td><small>${formStatus}</small></td><td>₹${amt.toLocaleString('en-IN')}</td><td><b>${autoStage}</b></td><td style="display:flex;gap:5px;"><button type="button" class="btn btn-amber" onclick="sendForApproval('leads','${l.id}','${stage}')">Send Up</button><button type="button" class="btn btn-navy" onclick="viewLead('${l.id}')">View</button></td></tr>`;
-    });
-  }
-
-  function renderOps() {
-    if (!currentUser) return;
-    syncOpsAutoCalcUI();
-    const list = allLeads.filter(l => hasUploadedFile(l) && (currentUser.isSuper || currentUser.department === "Operations" || canUserSeeRecord(l)));
-    const tbody = document.getElementById('ops-tbody'); tbody.innerHTML = "";
-    list.forEach(l => {
-      const amt = Number(l.amount || l.loanAmount || 0);
-      const docCount = [l.docSelfie, l.docPan, l.docBank].filter(Boolean).length;
-      const docSummary = docCount > 0 ? `${docCount}/3 Docs` : "File Uploaded";
-      const autoStage = l.autoStage || computeAutoLspStage(l);
-      tbody.innerHTML += `<tr><td><b>${l.lspRefId || '-'}</b></td><td><b>${l.name || '-'}</b></td><td>${l.loanProduct || 'PL'}</td><td>₹${amt.toLocaleString('en-IN')}</td><td><span class="badge badge-active">${docSummary}</span></td><td><b>${autoStage}</b></td><td><button type="button" class="btn btn-navy" onclick="viewLead('${l.id}')">View</button></td></tr>`;
-    });
-  }
-
-  function resolveTechTicket(ticketId) {
-    if (!currentUser || currentUser.department !== "Tech") {
-      alert("Sirf Tech team hi query resolve kar sakti hai.");
-      return;
-    }
-    const note = prompt("Tech solution / fix summary likhein (query karne wale ko Resolved dikhega):", "Issue resolved by Tech team.");
-    if (note === null) return;
-    db.collection("tech_tickets").doc(ticketId).update({
-      status: "Resolved",
-      resolutionNote: note.trim() || "Resolved by Tech team",
-      resolvedBy: currentUser?.name || "Tech Team",
-      resolvedAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-  }
-
-  function reopenTechTicket(ticketId) {
-    if (!currentUser || currentUser.department !== "Tech") {
-      alert("Sirf Tech team hi ticket reopen kar sakti hai.");
-      return;
-    }
-    db.collection("tech_tickets").doc(ticketId).update({ status: "Open" });
-  }
-
-  function renderTech() {
-    const tbody = document.getElementById('tech-tbody'); tbody.innerHTML = "";
-    const isTechTeam = Boolean(currentUser && currentUser.department === "Tech");
-    techTickets.forEach(t => {
-      const desc = t.title || t.description || "-";
-      const isRes = t.status === 'Resolved';
-      const resNote = t.resolutionNote || (isRes ? "Resolved" : "Awaiting Tech team decision");
-      const actionBtn = isTechTeam
-        ? (isRes
-            ? `<button type="button" class="btn btn-amber" onclick="reopenTechTicket('${t.id}')">Reopen</button>`
-            : `<button type="button" class="btn btn-green" onclick="resolveTechTicket('${t.id}')">Resolve &amp; Send</button>`)
-        : `<span style="font-size:11px;color:var(--muted);">${isRes ? 'Resolved by Tech' : 'Pending Tech Team'}</span>`;
-      tbody.innerHTML += `<tr><td><b>${t.module}</b></td><td>${desc}</td><td>${t.createdByName || t.reportedBy || 'Team'}</td><td><small>${resNote}</small></td><td><span class="badge ${isRes?'badge-active':'badge-inactive'}">${t.status}</span></td><td>${actionBtn}</td></tr>`;
-    });
-  }
-
-  function setTechMsg(text, isErr = false) {
-    const el = document.getElementById('tech-msg');
-    if (!el) return;
-    el.innerText = text;
-    el.className = isErr ? 'msg err' : 'msg';
-  }
-
-  function addTechTicket() {
-    const titleEl = document.getElementById('tech-title');
-    const btnEl = document.getElementById('submit-tech-query-btn');
-    const title = titleEl ? titleEl.value.trim() : "";
-
-    if (!title) {
-      setTechMsg("Pehle Task / Query box mein issue likhein.", true);
-      if (titleEl) titleEl.focus();
-      return;
-    }
-
-    const senderName = (currentUser && (currentUser.name || currentUser.email)) || auth.currentUser?.email || "Team Member";
-    const senderUid = (currentUser && currentUser.uid) || auth.currentUser?.uid || "";
-
-    if (btnEl) {
-      btnEl.disabled = true;
-      btnEl.innerText = "Submitting...";
-    }
-    setTechMsg("Tech query submit ho rahi hai...");
-
-    db.collection("tech_tickets").add({
-      module: document.getElementById('tech-module').value,
-      title: title,
-      description: title,
-      priority: document.getElementById('tech-priority').value,
-      department: "Tech",
-      createdByUid: senderUid,
-      createdByName: senderName,
-      reportedBy: senderName,
-      approvalStage: (currentUser && currentUser.isSuper) ? "Super Admin Approved" : "Staff",
-      status: "Open",
-      resolutionNote: "",
-      date: new Date().toLocaleDateString('en-IN'),
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => {
-      if (titleEl) titleEl.value = "";
-      if (btnEl) {
-        btnEl.disabled = false;
-        btnEl.innerText = "+ Submit Tech Query";
-      }
-      setTechMsg("Tech query submit ho gayi! Tech team ke resolve karte hi yahan Resolved status dikhega.");
-    }).catch((err) => {
-      if (btnEl) {
-        btnEl.disabled = false;
-        btnEl.innerText = "+ Submit Tech Query";
-      }
-      setTechMsg("Submit fail: " + err.message, true);
-    });
-  }
-
-  function openTechIssueModal(modName) {
-    document.getElementById('modal-tech-module').value = modName || "admin.html";
-    document.getElementById('modal-tech-desc').value = "";
-    document.getElementById('tech-issue-modal').classList.remove('hidden');
-  }
-
-  function closeTechIssueModal() {
-    document.getElementById('tech-issue-modal').classList.add('hidden');
-  }
-
-  function submitModalTechIssue() {
-    const desc = document.getElementById('modal-tech-desc').value.trim();
-    if (!desc) {
-      alert("Issue details likhein.");
-      return;
-    }
-    const senderName = (currentUser && (currentUser.name || currentUser.email)) || auth.currentUser?.email || "Admin";
-    const senderUid = (currentUser && currentUser.uid) || auth.currentUser?.uid || "";
-    db.collection("tech_tickets").add({
-      module: document.getElementById('modal-tech-module').value.trim() || "admin.html",
-      title: desc,
-      description: desc,
-      priority: document.getElementById('modal-tech-priority').value,
-      department: "Tech",
-      createdByUid: senderUid,
-      createdByName: senderName,
-      reportedBy: senderName,
-      approvalStage: (currentUser && currentUser.isSuper) ? "Super Admin Approved" : "Department Head",
-      status: "Open",
-      resolutionNote: "",
-      date: new Date().toLocaleDateString('en-IN'),
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(() => {
-      closeTechIssueModal();
-      alert("Issue Tech & Product queue mein bhej diya gaya hai!");
-    }).catch((e) => alert("Error: " + e.message));
-  }
-
-  function viewLead(id) {
-    const l = allLeads.find(x => x.id === id); if (!l) return;
-    activeModalLeadId = id;
-    const autoStage = computeAutoLspStage(l);
-    const currentHolder = getAssignedOwnerLabel(l);
-    const partnerDisplay = l.partnerRE || "Auto / Partner RE";
-
-    document.getElementById('m-title').innerText = `${l.name || 'Customer'} (${l.lspRefId || 'LSP'})`;
-    document.getElementById('m-body').innerHTML = `
-      <div class="detail-section">
-        <div class="detail-grid">
-          <div><b>Full Name:</b> ${l.name || '-'}</div>
-          <div><b>Phone:</b> ${l.phone || '-'}</div>
-          <div><b>Email:</b> ${l.email || '-'}</div>
-          <div><b>PAN:</b> ${l.pan || '-'}</div>
-          <div><b>DOB / Age:</b> ${l.dob || l.age || '-'}</div>
-          <div><b>Employment / Income:</b> ${l.employmentType || l.empType || '-'} / ${l.monthlyIncome ? '₹' + Number(l.monthlyIncome).toLocaleString('en-IN') : '-'}</div>
-          <div><b>Address:</b> ${l.address || l.city || '-'}</div>
-          <div><b>Product &amp; Amount:</b> ${l.loanProduct || 'Personal Loan'} — ₹${Number(l.amount||l.loanAmount||0).toLocaleString('en-IN')} (${l.tenure || 12}M)</div>
-          <div><b>Bank &amp; IFSC:</b> ${l.bankName || '-'} (${l.ifsc || '-'})</div>
-          <div><b>Account No:</b> ${l.accountNo || '-'}</div>
-          <div><b>Verified Credit Score:</b> ${l.verifiedCreditScore || '--'}</div>
-          <div><b>Lender Status (Synced):</b> ${l.lenderStatus || 'Pending Lender Sync'}</div>
-        </div>
-      </div>
-      <div class="detail-section">
-        <div class="detail-grid">
-          <div>
-            <label style="margin-top:0;">Current Holder (Read-Only)</label>
-            <input type="text" value="${currentHolder} • ${partnerDisplay}" readonly />
-          </div>
-          <div>
-            <label style="margin-top:0;">Auto LSP Stage (Process Driven)</label>
-            <input type="text" value="${autoStage}" readonly />
-          </div>
-        </div>
-      </div>
-      <div class="doc-grid">
-        <div><small>Selfie</small><br/>${l.docSelfie?`<img src="${l.docSelfie}" class="doc-thumb"/>`:'-'}</div>
-        <div><small>PAN</small><br/>${l.docPan?`<img src="${l.docPan}" class="doc-thumb"/>`:'-'}</div>
-        <div><small>Bank</small><br/>${l.docBank?`<img src="${l.docBank}" class="doc-thumb"/>`:'-'}</div>
-      </div>
-      <div style="margin-top:14px; text-align:right;">
-        <button type="button" class="btn btn-gold" onclick="printLeadById('${id}')">🖨 Print / Save PDF</button>
-      </div>`;
-    document.getElementById('lead-modal').classList.remove('hidden');
-  }
-
-  function printLeadById(id) {
-    const l = allLeads.find(x => x.id === id); if (!l) return;
-    const amt = Number(l.amount || l.loanAmount || 0);
-    const inc = Number(l.monthlyIncome || 0);
-    const autoStage = computeAutoLspStage(l);
-    const currentHolder = getAssignedOwnerLabel(l);
-    const docsHtml = `
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;text-align:center;">
-        <div><div style="font-size:11px;font-weight:700;">Selfie</div>${l.docSelfie ? `<img src="${l.docSelfie}" style="width:100%;max-height:140px;object-fit:contain;border:1px solid #cbd5e1;border-radius:6px;margin-top:4px;"/>` : '<div style="padding:20px;border:1px dashed #cbd5e1;">Not Uploaded</div>'}</div>
-        <div><div style="font-size:11px;font-weight:700;">PAN Card</div>${l.docPan ? `<img src="${l.docPan}" style="width:100%;max-height:140px;object-fit:contain;border:1px solid #cbd5e1;border-radius:6px;margin-top:4px;"/>` : '<div style="padding:20px;border:1px dashed #cbd5e1;">Not Uploaded</div>'}</div>
-        <div><div style="font-size:11px;font-weight:700;">Bank Proof</div>${l.docBank ? `<img src="${l.docBank}" style="width:100%;max-height:140px;object-fit:contain;border:1px solid #cbd5e1;border-radius:6px;margin-top:4px;"/>` : '<div style="padding:20px;border:1px dashed #cbd5e1;">Not Uploaded</div>'}</div>
-      </div>`;
-
-    const htmlDoc = `<!DOCTYPE html><html><head><title>Kanha Kredit - Customer File (${l.lspRefId || l.id})</title><style>
-      body{font-family:'Segoe UI',Arial,sans-serif;padding:24px;color:#0f172a;background:#fff;}
-      .hdr{border-bottom:3px solid #eab308;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
-      .hdr h2{margin:0;color:#071324;}
-      .box{border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-bottom:14px;background:#f8fafc;}
-      .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:13px;}
-      .ftr{margin-top:24px;font-size:11.5px;color:#475569;border-top:1px solid #cbd5e1;padding-top:10px;}
-    </style></head><body>
-      <div class="hdr">
-        <div><h2>KANHA KREDIT — CUSTOMER APPLICATION FILE</h2><div style="font-size:12px;color:#475569;">Kanha Yujalash Pvt. Ltd. • Lending Service Provider (LSP)</div></div>
-        <div style="text-align:right;font-size:12px;"><b>Ref:</b> ${l.lspRefId || l.id}<br/><b>Date:</b> ${l.date || new Date().toLocaleDateString('en-IN')}</div>
-      </div>
-      <div class="box">
-        <div style="font-weight:800;margin-bottom:8px;color:#071324;">1. APPLICANT &amp; LOAN DETAILS</div>
-        <div class="grid">
-          <div><b>Customer Name:</b> ${l.name || '-'}</div>
-          <div><b>Mobile Number:</b> ${l.phone || '-'}</div>
-          <div><b>Email:</b> ${l.email || '-'}</div>
-          <div><b>PAN Number:</b> ${l.pan || '-'}</div>
-          <div><b>DOB / Gender:</b> ${l.dob || '-'} / ${l.gender || '-'}</div>
-          <div><b>Employment &amp; Income:</b> ${l.employmentType || l.empType || '-'} / ${inc ? '₹' + inc.toLocaleString('en-IN') : '-'}</div>
-          <div><b>Loan Product:</b> ${l.loanProduct || 'Personal Loan'}</div>
-          <div><b>Requested Amount &amp; Tenure:</b> ₹${amt.toLocaleString('en-IN')} (${l.tenure || 12} Months)</div>
-          <div style="grid-column:1/-1;"><b>Address:</b> ${l.address || '-'}, ${l.city || ''}, ${l.state || ''} ${l.pincode || ''}</div>
-        </div>
-      </div>
-      <div class="box">
-        <div style="font-weight:800;margin-bottom:8px;color:#071324;">2. BANK &amp; LSP ROUTING STATUS</div>
-        <div class="grid">
-          <div><b>Bank Name:</b> ${l.bankName || '-'}</div>
-          <div><b>Account Number:</b> ${l.accountNo || '-'}</div>
-          <div><b>IFSC Code:</b> ${l.ifsc || '-'}</div>
-          <div><b>Credit Score:</b> ${l.verifiedCreditScore || '--'}</div>
-          <div><b>Current Holder:</b> ${currentHolder}</div>
-          <div><b>Auto LSP Stage:</b> ${autoStage}</div>
-        </div>
-      </div>
-      <div class="box">
-        <div style="font-weight:800;color:#071324;">3. UPLOADED DOCUMENTS</div>
-        ${docsHtml}
-      </div>
-      <div class="ftr">Generated from Kanha Kredit LSP Command Center • Kanha Yujalash Pvt. Ltd.</div>
-      <script>window.onload=function(){setTimeout(function(){window.print();},200);};<\/script>
-    </body></html>`;
-
-    const w = window.open("", "_blank");
-    if (w) {
-      w.document.open();
-      w.document.write(htmlDoc);
-      w.document.close();
-    } else {
-      alert("Pop-up blocked hai—browser mein pop-up allow karke Print/Save PDF dabayein.");
-    }
-  }
-
-  function closeModal() { activeModalLeadId = null; document.getElementById('lead-modal').classList.add('hidden'); }
-  function exportLeadsCSV() {
-    if (!allLeads.length) return;
-    const rows = allLeads.map(l => `"${l.lspRefId||''}","${l.name||''}","${l.phone||''}","${l.department}","${l.amount||l.loanAmount||0}","${getAssignedOwnerLabel(l)}","${computeAutoLspStage(l)}"`);
-    const blob = new Blob([["Ref,Name,Phone,Dept,Amount,Holder,AutoLSPStage", ...rows].join("\n")], { type: "text/csv" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Kanha_Kredit_Reports.csv"; a.click();
-  }
-</script>
-</body>
-</html>
+      tbody.
