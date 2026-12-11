@@ -316,7 +316,7 @@
     .track-step.completed .track-dot { background: #16a34a; }
     .status-pill { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
 
-    .msg { margin-top: 12px; font-size: 12.5px; font-weight: 700; color: #15803d; text-align: center; }
+    .msg { margin-top: 12px; font-size: 12.5px; font-weight: 700; color: #15803d; text-align: center; word-break: break-word; }
     .err { color: #dc2626; }
 
     .bottom-nav {
@@ -396,10 +396,11 @@
         <input type="text" value="+91" readonly style="width:62px; margin:0; text-align:center; background:#f8fafc; font-weight:700;" />
         <input type="tel" id="login-phone" placeholder="9876543210" maxlength="10" style="margin:0;" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
       </div>
+      <div id="recaptcha-container" style="margin-top:8px;"></div>
       <button class="btn-primary" id="send-otp-btn" onclick="sendCustomerOTP()" data-i18n="btn_send_otp">Send Mobile OTP</button>
 
       <div id="otp-verify-box" class="hidden" style="margin-top:8px;">
-        <label data-i18n="lbl_enter_otp">Enter 6-Digit OTP (Dummy: 123456)</label>
+        <label data-i18n="lbl_enter_otp">Enter 6-Digit OTP</label>
         <input type="text" id="otp-code" placeholder="123456" maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
         <button class="btn-gold" id="verify-otp-btn" onclick="verifyCustomerOTP()" data-i18n="btn_verify_otp">Verify OTP &amp; Continue →</button>
       </div>
@@ -683,6 +684,7 @@
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
   const firebaseConfig = {
@@ -695,13 +697,14 @@
     measurementId: "G-H0GH68M4WN"
   };
 
+  let auth = null;
   let db = null;
   try {
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
     db = firebase.firestore();
   } catch (_e) {}
 
-  const DUMMY_OTP_CODE = "123456";
   const SESSION_KEY = "kk_customer_otp_session_v1";
 
   const I18N = {
@@ -712,7 +715,7 @@
       dr_lang: "🌐 Language (EN / HI)", dr_logout: "🚪 Logout",
       login_hero: "Get Loans up to ₹5,00,000", login_sub: "100% Paperless LSP Journey • Partner Bank/NBFC Disbursal",
       lbl_mobile_10: "Mobile Number (10 Digits)", btn_send_otp: "Send Mobile OTP",
-      lbl_enter_otp: "Enter 6-Digit OTP (Dummy: 123456)", btn_verify_otp: "Verify OTP & Continue →",
+      lbl_enter_otp: "Enter 6-Digit OTP", btn_verify_otp: "Verify OTP & Continue →",
       hero_badge: "LSP ELIGIBLE LOAN LIMIT", hero_sub: "LSP Onboarding • Partner Bank/NBFC Credit & Disbursal",
       credit_score_lbl: "Credit Score", not_checked: "Not checked",
       btn_withdraw: "Apply via LSP →", btn_overview_short: "Loan Overview",
@@ -771,7 +774,7 @@
       dr_lang: "🌐 भाषा (EN / HI)", dr_logout: "🚪 लॉगआउट",
       login_hero: "₹5,00,000 तक का लोन पाएं", login_sub: "100% पेपरलेस LSP प्रक्रिया • पार्टनर बैंक/NBFC वितरण",
       lbl_mobile_10: "मोबाइल नंबर (10 अंक)", btn_send_otp: "मोबाइल OTP भेजें",
-      lbl_enter_otp: "6 अंकों का OTP दर्ज करें (डमी: 123456)", btn_verify_otp: "OTP सत्यापित करें और आगे बढ़ें →",
+      lbl_enter_otp: "6 अंकों का OTP दर्ज करें", btn_verify_otp: "OTP सत्यापित करें और आगे बढ़ें →",
       hero_badge: "LSP पात्र लोन सीमा", hero_sub: "LSP ऑनबोर्डिंग • पार्टनर बैंक/NBFC क्रेडिट और वितरण",
       credit_score_lbl: "क्रेडिट स्कोर", not_checked: "जांचा नहीं गया",
       btn_withdraw: "LSP से आवेदन करें →", btn_overview_short: "लोन ओवरव्यू",
@@ -831,9 +834,20 @@
   let currentTrackedLead = null;
   let currentLspRefId = "";
   let pendingOtpPhone = "";
+  let otpConfirmationResult = null;
+  let phoneRecaptchaVerifier = null;
   let activeSession = null;
   let leadsUnsub = null;
   let splashDone = false;
+
+  function escapeHTML(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   function loadStoredSession() {
     try {
@@ -857,6 +871,8 @@
 
   function clearStoredSession() {
     activeSession = null;
+    pendingOtpPhone = "";
+    otpConfirmationResult = null;
     if (leadsUnsub) {
       try { leadsUnsub(); } catch (_e) {}
       leadsUnsub = null;
@@ -865,6 +881,23 @@
       sessionStorage.removeItem(SESSION_KEY);
       localStorage.removeItem(SESSION_KEY);
     } catch (_e) {}
+  }
+
+  function ensureCustomerRecaptcha() {
+    if (!auth) return null;
+    if (!phoneRecaptchaVerifier) {
+      phoneRecaptchaVerifier = new firebase.auth.RecaptchaVerifier("recaptcha-container", {
+        size: "invisible"
+      });
+    }
+    return phoneRecaptchaVerifier;
+  }
+
+  function resetCustomerRecaptcha() {
+    if (phoneRecaptchaVerifier && typeof phoneRecaptchaVerifier.clear === "function") {
+      try { phoneRecaptchaVerifier.clear(); } catch (_e) {}
+    }
+    phoneRecaptchaVerifier = null;
   }
 
   function handleBrandClick() {
@@ -882,8 +915,8 @@
     if (faqBox && Array.isArray(dict.faqs)) {
       faqBox.innerHTML = dict.faqs.map(([q, a]) => `
         <div class="faq-item">
-          <div class="faq-q">${q}</div>
-          <p class="faq-a">${a}</p>
+          <div class="faq-q">${escapeHTML(q)}</div>
+          <p class="faq-a">${escapeHTML(a)}</p>
         </div>
       `).join("");
     }
@@ -960,15 +993,13 @@
       : `Welcome, ${nameLabel.split(" ")[0]} 👋`;
     document.getElementById('dr-name').innerText = nameLabel;
     document.getElementById('dr-phone').innerText = sess.phone;
-    document.getElementById('dr-email').innerText = "OTP Verified";
+    document.getElementById('dr-email').innerText = currentLang === "hi" ? "OTP सत्यापित" : "OTP Verified";
     document.getElementById('prof-name').innerText = nameLabel;
     document.getElementById('prof-contact').innerText = sess.phone;
     document.getElementById('prof-ref').innerText = refCode;
     document.getElementById('ref-code-display').innerText = refCode;
 
-    if (!document.getElementById('custPhone').value) {
-      document.getElementById('custPhone').value = tenDigits;
-    }
+    document.getElementById('custPhone').value = tenDigits;
 
     listenUserLeads(sess.uid, sess.phone);
     goHome();
@@ -1013,34 +1044,76 @@
     if (!/^\d{10}$/.test(ph)) {
       return showMsg(currentLang === "hi" ? "कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें।" : "Please enter a valid 10-digit mobile number.", true);
     }
+    if (!auth) {
+      return showMsg(currentLang === "hi" ? "Firebase Auth उपलब्ध नहीं है।" : "Firebase Auth is not initialized.", true);
+    }
+
+    const sendBtn = document.getElementById('send-otp-btn');
+    sendBtn.disabled = true;
+    sendBtn.innerText = currentLang === "hi" ? "OTP भेजा जा रहा है..." : "Sending OTP...";
     pendingOtpPhone = "+91" + ph;
-    document.getElementById('otp-code').value = DUMMY_OTP_CODE;
-    document.getElementById('otp-verify-box').classList.remove('hidden');
-    showMsg(currentLang === "hi"
-      ? `डमी OTP (${DUMMY_OTP_CODE}) तैयार है — सत्यापित करें बटन दबाएं।`
-      : `Dummy OTP (${DUMMY_OTP_CODE}) ready — click Verify OTP & Continue.`);
+
+    const verifier = ensureCustomerRecaptcha();
+    auth.signInWithPhoneNumber(pendingOtpPhone, verifier)
+      .then((confirmationResult) => {
+        otpConfirmationResult = confirmationResult;
+        sendBtn.disabled = false;
+        applyLanguage();
+        document.getElementById('otp-code').value = "";
+        document.getElementById('otp-verify-box').classList.remove('hidden');
+        document.getElementById('otp-code').focus();
+        showMsg(currentLang === "hi"
+          ? `${pendingOtpPhone} पर OTP भेजा गया है। 6 अंकों का कोड दर्ज करें।`
+          : `OTP sent to ${pendingOtpPhone}. Enter the 6-digit code.`);
+      })
+      .catch((err) => {
+        resetCustomerRecaptcha();
+        sendBtn.disabled = false;
+        applyLanguage();
+        showMsg("OTP Send Error: " + (err.message || "Could not send OTP"), true);
+      });
   }
 
   function verifyCustomerOTP() {
     const code = document.getElementById('otp-code').value.trim();
     const phInput = document.getElementById('login-phone').value.trim();
     const fullPhone = pendingOtpPhone || (/^\d{10}$/.test(phInput) ? "+91" + phInput : "");
+
     if (!/^\d{10}$/.test(fullPhone.replace("+91", ""))) {
       return showMsg(currentLang === "hi" ? "कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें।" : "Please enter a valid 10-digit mobile number.", true);
     }
-    if (code !== DUMMY_OTP_CODE) {
-      return showMsg(currentLang === "hi"
-        ? `कृपया डमी OTP ${DUMMY_OTP_CODE} दर्ज करें।`
-        : `Please enter the dummy OTP ${DUMMY_OTP_CODE}.`, true);
+    if (!otpConfirmationResult) {
+      return showMsg(currentLang === "hi" ? "कृपया पहले OTP भेजें।" : "Please send the OTP first.", true);
     }
-    const uid = "otp_" + fullPhone.replace("+91", "");
-    saveStoredSession({ uid, phone: fullPhone, verifiedAt: Date.now() });
-    applySessionRoute(activeSession);
+    if (!/^\d{6}$/.test(code)) {
+      return showMsg(currentLang === "hi" ? "कृपया मान्य 6 अंकों का OTP दर्ज करें।" : "Please enter a valid 6-digit OTP.", true);
+    }
+
+    const verifyBtn = document.getElementById('verify-otp-btn');
+    verifyBtn.disabled = true;
+    verifyBtn.innerText = currentLang === "hi" ? "सत्यापित हो रहा है..." : "Verifying...";
+
+    otpConfirmationResult.confirm(code)
+      .then((cred) => {
+        verifyBtn.disabled = false;
+        applyLanguage();
+        const fbUser = cred && cred.user;
+        const verifiedPhone = (fbUser && fbUser.phoneNumber) || fullPhone;
+        const uid = (fbUser && fbUser.uid) || ("otp_" + verifiedPhone.replace("+91", ""));
+        saveStoredSession({ uid, phone: verifiedPhone, verifiedAt: Date.now() });
+        applySessionRoute(activeSession);
+      })
+      .catch((err) => {
+        verifyBtn.disabled = false;
+        applyLanguage();
+        showMsg("Invalid OTP: " + (err.message || "Verification failed"), true);
+      });
   }
 
   function logout() {
     clearStoredSession();
     currentTrackedLead = null;
+    if (auth) auth.signOut().catch(() => {});
     applySessionRoute(null);
   }
 
@@ -1146,6 +1219,7 @@
     const localizedProduct = productType === "Business Booster Loan" ? dict.prod_bl : dict.prod_pl;
     document.getElementById('wiz-title').innerText = localizedProduct;
     document.getElementById('empType').value = (productType === "Business Booster Loan") ? "Self-Employed" : "Salaried";
+    document.getElementById('custPhone').value = activeSession.phone.replace("+91", "").slice(-10);
     showStep(2);
   }
 
@@ -1311,7 +1385,7 @@
     const tenure = Number(document.getElementById('tenure-slider').value);
     const lspRefId = currentLspRefId || ("KKLSP-" + Date.now().toString().slice(-6));
     const refUsed = document.getElementById('appliedRefCode').value.trim().toUpperCase();
-    const uid = activeSession.uid || ("otp_" + phoneVal.replace("+91", ""));
+    const uid = (auth && auth.currentUser && auth.currentUser.uid) || activeSession.uid;
 
     const leadData = {
       lspRefId,
@@ -1420,7 +1494,7 @@
     const emi = calcMonthlyEMI(P, N);
     const pf = Math.round(P * 0.02 * 1.18);
     const w = window.open("", "_blank");
-    w.document.write(`<html><body><h2>KANHA KREDIT (LSP) - LOAN STATEMENT</h2><p>LSP Ref: ${l.lspRefId || '--'} | Partner RE: ${l.partnerRE || 'Unassigned'} | Name: ${l.name} | Amount: ₹${P.toLocaleString('en-IN')} | EMI: ₹${emi.toLocaleString('en-IN')} | PF: ₹${pf.toLocaleString('en-IN')}</p><script>window.onload = function(){ window.print(); }<\/script></body></html>`);
+    w.document.write(`<html><body><h2>KANHA KREDIT (LSP) - LOAN STATEMENT</h2><p>LSP Ref: ${escapeHTML(l.lspRefId || '--')} | Partner RE: ${escapeHTML(l.partnerRE || 'Unassigned')} | Name: ${escapeHTML(l.name || '')} | Amount: ₹${P.toLocaleString('en-IN')} | EMI: ₹${emi.toLocaleString('en-IN')} | PF: ₹${pf.toLocaleString('en-IN')}</p><script>window.onload = function(){ window.print(); }<\/script></body></html>`);
     w.document.close();
   }
 
