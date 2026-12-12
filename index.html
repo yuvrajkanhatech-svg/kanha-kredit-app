@@ -762,7 +762,7 @@
         ["5. Can I pay EMI via UPI (GPay, PhonePe, Paytm)?", "Yes, UPI EMI payment and Auto-Debit are supported once a loan is sanctioned and disbursed by the lending partner."],
         ["6. Why does Loan Overview show '--' before approval?", "Active loan details such as Loan ID and EMI schedule appear only once a loan is approved or disbursed."],
         ["7. Why does Credit Score show '--'?", "Your credit score is shown only after a verified credit bureau check is completed on your application."],
-        ["8. Can I use the same mobile number again?", "No. Each mobile number can only be linked to one active or non-rejected application at a time."],
+        ["8. Can I submit multiple active applications on the same verified account?", "No. Only one active or non-rejected application is permitted per verified account at a time."],
         ["9. How does Refer & Earn work?", "Share your unique referral code from the Refer & Earn screen; your friend can enter it during loan application."],
         ["10. How can I contact customer support?", "Email Kanha Yujalash Pvt. Ltd. support at kanhayujalash@gmail.com with your LSP reference ID."]
       ]
@@ -821,7 +821,7 @@
         ["5. क्या UPI (GPay, PhonePe, Paytm) से EMI दे सकते हैं?", "हां, लोन स्वीकृत और वितरित होने के बाद UPI EMI भुगतान और ऑटो-डेबिट उपलब्ध है।"],
         ["6. स्वीकृति से पहले लोन ओवरव्यू में '--' क्यों दिखता है?", "सक्रिय लोन विवरण और EMI शेड्यूल लोन स्वीकृत या वितरित होने के बाद ही दिखता है।"],
         ["7. क्रेडिट स्कोर में '--' क्यों दिखता है?", "सत्यापित क्रेडिट ब्यूरो जांच पूरी होने के बाद ही आपका स्कोर दिखाया जाता है।"],
-        ["8. क्या एक ही मोबाइल नंबर दोबारा इस्तेमाल हो सकता है?", "नहीं। एक मोबाइल नंबर केवल एक सक्रिय या अस्वीकृत न हुए आवेदन से जुड़ा रह सकता है।"],
+        ["8. क्या एक ही सत्यापित खाते पर एक से अधिक सक्रिय आवेदन हो सकते हैं?", "नहीं। एक समय में एक सत्यापित खाते पर केवल एक सक्रिय या अस्वीकृत न हुआ आवेदन मान्य है।"],
         ["9. रेफर और कमाएं कैसे काम करता है?", "रेफर सेक्शन से अपना कोड साझा करें; आपका दोस्त आवेदन के समय वह कोड दर्ज कर सकता है।"],
         ["10. ग्राहक सहायता से कैसे संपर्क करें?", "अपने LSP रेफरेंस ID के साथ kanhayujalash@gmail.com पर कान्हा युजलाश प्रा. लि. से संपर्क करें।"]
       ]
@@ -847,6 +847,51 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function getCurrentAuthUid() {
+    return (auth && auth.currentUser && auth.currentUser.uid)
+      || (activeSession && activeSession.uid)
+      || "";
+  }
+
+  function detectLeadSource(referredCode) {
+    const params = new URLSearchParams(window.location.search || "");
+    const utmSource = (params.get("utm_source") || "").trim().toLowerCase();
+    const utmMedium = (params.get("utm_medium") || "").trim().toLowerCase();
+    const utmCampaign = (params.get("utm_campaign") || "").trim();
+    const refParam = (params.get("ref") || "").trim().toUpperCase();
+    const cleanRef = String(referredCode || refParam || "").trim().toUpperCase();
+
+    let leadSource = "App Organic";
+    let sourceChannel = "Kanha Kredit App";
+
+    if (cleanRef) {
+      leadSource = "Referral / Field";
+      sourceChannel = "Referral Code (" + cleanRef + ")";
+    } else if (
+      utmCampaign ||
+      ["cpc", "ppc", "paid", "ad", "ads", "social"].includes(utmMedium) ||
+      ["fb", "facebook", "ig", "instagram", "yt", "youtube", "google"].includes(utmSource)
+    ) {
+      leadSource = "Ad / Campaign";
+      sourceChannel = utmSource || utmMedium || "Campaign Link";
+    } else if (
+      window.location.hostname.includes("kanhakredit.com") &&
+      !window.matchMedia("(display-mode: standalone)").matches
+    ) {
+      leadSource = "Web";
+      sourceChannel = "Web Portal";
+    }
+
+    return {
+      leadSource,
+      sourceChannel,
+      utmSource: params.get("utm_source") || "",
+      utmMedium: params.get("utm_medium") || "",
+      utmCampaign,
+      referredByCode: cleanRef
+    };
   }
 
   function loadStoredSession() {
@@ -1001,7 +1046,7 @@
 
     document.getElementById('custPhone').value = tenDigits;
 
-    listenUserLeads(sess.uid, sess.phone);
+    listenUserLeads(sess.uid);
     goHome();
   }
 
@@ -1264,17 +1309,14 @@
     reader.readAsDataURL(file);
   }
 
-  function listenUserLeads(uid, phone) {
+  function listenUserLeads(uid) {
     if (leadsUnsub) {
       try { leadsUnsub(); } catch (_e) {}
       leadsUnsub = null;
     }
-    if (!db) return;
-    const queryRef = phone
-      ? db.collection("leads").where("phone", "==", phone)
-      : db.collection("leads").where("uid", "==", uid);
+    if (!db || !uid) return;
 
-    leadsUnsub = queryRef.onSnapshot((snap) => {
+    leadsUnsub = db.collection("leads").where("uid", "==", uid).onSnapshot((snap) => {
       document.getElementById('loan-count-badge').innerText = snap.size;
       if (!snap.empty) {
         const arr = [];
@@ -1318,7 +1360,7 @@
         : "Please accept the RBI LSP consent, Privacy Policy, and Terms.", true);
     }
 
-    const fullPhone = "+91" + phone;
+    const currentUid = getCurrentAuthUid();
     const proceedOffer = () => {
       if (!currentLspRefId) currentLspRefId = "KKLSP-" + Date.now().toString().slice(-6);
       let maxEligible = Math.min(Math.max(income * 8, 25000), 500000);
@@ -1332,17 +1374,17 @@
       showStep(3);
     };
 
-    if (!db) return proceedOffer();
+    if (!db || !currentUid) return proceedOffer();
 
-    db.collection("leads").where("phone", "==", fullPhone).get().then((snap) => {
+    db.collection("leads").where("uid", "==", currentUid).get().then((snap) => {
       if (snap.docs.some(d => d.data().status !== "Rejected")) {
         return showMsg(currentLang === "hi"
-          ? "यह मोबाइल नंबर पहले से एक आवेदन में उपयोग हो चुका है। डुप्लिकेट नंबर की अनुमति नहीं है।"
-          : "This mobile number is already associated with an existing application. Duplicate numbers are not permitted.", true);
+          ? "इस सत्यापित खाते पर पहले से एक सक्रिय आवेदन मौजूद है।"
+          : "An active application already exists for this verified account.", true);
       }
       proceedOffer();
     }).catch((err) => {
-      showMsg("Verification Error: " + err.message, true);
+      showMsg("Verification Error: " + (err.message || "Permission denied"), true);
     });
   }
 
@@ -1385,7 +1427,8 @@
     const tenure = Number(document.getElementById('tenure-slider').value);
     const lspRefId = currentLspRefId || ("KKLSP-" + Date.now().toString().slice(-6));
     const refUsed = document.getElementById('appliedRefCode').value.trim().toUpperCase();
-    const uid = (auth && auth.currentUser && auth.currentUser.uid) || activeSession.uid;
+    const uid = getCurrentAuthUid() || activeSession.uid;
+    const sourceMeta = detectLeadSource(refUsed);
 
     const leadData = {
       lspRefId,
@@ -1394,7 +1437,8 @@
       partnerRE: "Unassigned",
       lenderStatus: "Pending Partner RE Routing",
       loanProduct: selectedLoanProduct,
-      referredByCode: refUsed || "",
+      ...sourceMeta,
+      createdBy: "customer_otp",
       department: "Sales",
       approvalStage: "Staff",
       verifiedCreditScore: null,
@@ -1438,11 +1482,11 @@
 
     if (!db) return finishSuccess();
 
-    db.collection("leads").where("phone", "==", phoneVal).get().then((snap) => {
+    db.collection("leads").where("uid", "==", uid).get().then((snap) => {
       if (snap.docs.some(d => d.data().status !== "Rejected")) {
         btn.disabled = false;
         applyLanguage();
-        return showMsg(currentLang === "hi" ? "डुप्लिकेट मोबाइल नंबर की अनुमति नहीं है।" : "Duplicate mobile number is not allowed.", true);
+        return showMsg(currentLang === "hi" ? "इस खाते पर पहले से सक्रिय आवेदन मौजूद है।" : "An active application already exists for this account.", true);
       }
       const ts = firebase.firestore.FieldValue.serverTimestamp();
       Promise.all([
@@ -1453,18 +1497,19 @@
           lspRefId,
           channel: "LSP",
           loanProduct: selectedLoanProduct,
+          leadSource: sourceMeta.leadSource,
           consentText: "Accepted Kanha Kredit LSP Consent, Privacy Policy, KFS & Terms",
           acceptedAt: ts
         })
       ]).then(finishSuccess).catch((err) => {
         btn.disabled = false;
         applyLanguage();
-        showMsg("Submission Error: " + err.message, true);
+        showMsg("Submission Error: " + (err.message || "Permission denied"), true);
       });
     }).catch((err) => {
       btn.disabled = false;
       applyLanguage();
-      showMsg("Check Error: " + err.message, true);
+      showMsg("Check Error: " + (err.message || "Permission denied"), true);
     });
   }
 
