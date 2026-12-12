@@ -571,25 +571,25 @@
       <div id="step-2">
         <h2 id="wiz-title" style="margin:0 0 4px; font-size:19px;">Instant Personal Loan</h2>
         <label data-i18n="lbl_fullname">Full Name (As per PAN)</label>
-        <input type="text" id="fullName" placeholder="Rahul Sharma" maxlength="100" />
+        <input type="text" id="fullName" placeholder="Rahul Sharma" maxlength="100" oninput="persistCurrentDraft()" />
         <label data-i18n="lbl_mobile_unique">Mobile Number (10 Digits — Unique)</label>
-        <input type="tel" id="custPhone" placeholder="9876543210" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+        <input type="tel" id="custPhone" placeholder="9876543210" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,''); persistCurrentDraft();" />
         <div class="row">
-          <div><label data-i18n="lbl_dob">Date of Birth</label><input type="date" id="dob" /></div>
-          <div><label data-i18n="lbl_gender">Gender</label><select id="gender"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+          <div><label data-i18n="lbl_dob">Date of Birth</label><input type="date" id="dob" onchange="persistCurrentDraft()" /></div>
+          <div><label data-i18n="lbl_gender">Gender</label><select id="gender" onchange="persistCurrentDraft()"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
         </div>
         <div class="row">
-          <div><label data-i18n="lbl_pan">PAN Number</label><input type="text" id="pan" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase;" /></div>
-          <div><label data-i18n="lbl_pin">Pin Code</label><input type="text" id="pincode" placeholder="491441" maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,'')" /></div>
+          <div><label data-i18n="lbl_pan">PAN Number</label><input type="text" id="pan" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase;" oninput="persistCurrentDraft()" /></div>
+          <div><label data-i18n="lbl_pin">Pin Code</label><input type="text" id="pincode" placeholder="491441" maxlength="6" oninput="this.value=this.value.replace(/[^0-9]/g,''); persistCurrentDraft();" /></div>
         </div>
         <div class="row">
-          <div><label data-i18n="lbl_emp">Employment Type</label><select id="empType"><option value="Salaried">Salaried</option><option value="Self-Employed">Self-Employed</option></select></div>
-          <div><label data-i18n="lbl_income">Monthly Income (₹)</label><input type="number" id="income" placeholder="25000" min="1000" max="10000000" /></div>
+          <div><label data-i18n="lbl_emp">Employment Type</label><select id="empType" onchange="persistCurrentDraft()"><option value="Salaried">Salaried</option><option value="Self-Employed">Self-Employed</option></select></div>
+          <div><label data-i18n="lbl_income">Monthly Income (₹)</label><input type="number" id="income" placeholder="25000" min="1000" max="10000000" oninput="persistCurrentDraft()" /></div>
         </div>
         <label data-i18n="lbl_ref_opt">Referral Code (Optional)</label>
-        <input type="text" id="appliedRefCode" placeholder="KK-1234" maxlength="20" style="text-transform:uppercase;" />
+        <input type="text" id="appliedRefCode" placeholder="KK-1234" maxlength="24" style="text-transform:uppercase;" oninput="persistCurrentDraft()" />
         <div class="consent">
-          <input type="checkbox" id="rbiConsent" />
+          <input type="checkbox" id="rbiConsent" onchange="persistCurrentDraft()" />
           <span data-i18n="consent_txt">I provide RBI LSP consent to share my application details with regulated lending partners (Banks/NBFCs) and accept Privacy Policy, KFS &amp; Terms.</span>
         </div>
         <button class="btn-primary" onclick="goToOffer()" data-i18n="btn_check_offer">Check Loan Offer →</button>
@@ -603,11 +603,11 @@
         </div>
         <div class="slider-card" style="margin-bottom:10px;">
           <div class="slider-top"><span data-i18n="lbl_loan_amt">Loan Amount</span><b id="slider-amt-val">₹50,000</b></div>
-          <input type="range" id="loan-slider" min="10000" max="100000" step="5000" value="50000" oninput="calculateEMI()" />
+          <input type="range" id="loan-slider" min="10000" max="100000" step="5000" value="50000" oninput="calculateEMI(); persistCurrentDraft();" />
         </div>
         <div class="slider-card" style="margin-bottom:10px;">
           <div class="slider-top"><span data-i18n="lbl_tenure">Tenure (Months)</span><b id="slider-tenure-val">12 Months</b></div>
-          <input type="range" id="tenure-slider" min="3" max="36" step="3" value="12" oninput="calculateEMI()" />
+          <input type="range" id="tenure-slider" min="3" max="36" step="3" value="12" oninput="calculateEMI(); persistCurrentDraft();" />
         </div>
         <div class="kfs-box">
           <b data-i18n="loan_summary">Key Fact Summary (LSP Indicative)</b>
@@ -624,12 +624,12 @@
       <div id="step-4" class="hidden">
         <h2 style="margin:0 0 4px; font-size:19px;" data-i18n="kyc_title">KYC &amp; Documents</h2>
         <label data-i18n="lbl_aadhaar4">Aadhaar Last 4 Digits</label>
-        <input type="text" id="aadhaarLast4" placeholder="4829" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+        <input type="text" id="aadhaarLast4" placeholder="4829" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,''); persistCurrentDraft();" />
         <label data-i18n="lbl_addr">Current Address</label>
-        <input type="text" id="address" placeholder="House No, Street, Area" maxlength="250" />
+        <input type="text" id="address" placeholder="House No, Street, Area" maxlength="250" oninput="persistCurrentDraft()" />
         <div class="row">
-          <div><label data-i18n="lbl_city">City</label><input type="text" id="city" placeholder="Rajnandgaon" maxlength="60" /></div>
-          <div><label data-i18n="lbl_state">State</label><input type="text" id="state" placeholder="Chhattisgarh" maxlength="60" /></div>
+          <div><label data-i18n="lbl_city">City</label><input type="text" id="city" placeholder="Rajnandgaon" maxlength="60" oninput="persistCurrentDraft()" /></div>
+          <div><label data-i18n="lbl_state">State</label><input type="text" id="state" placeholder="Chhattisgarh" maxlength="60" oninput="persistCurrentDraft()" /></div>
         </div>
         <div class="upload-box"><label style="margin:0;" data-i18n="doc_selfie">1. Live Selfie Photo</label><input type="file" accept="image/*" capture="user" onchange="handleImageUpload(this,'selfie')" /><img id="prev-selfie" class="preview-img" /></div>
         <div class="upload-box"><label style="margin:0;" data-i18n="doc_pan">2. PAN Card Photo</label><input type="file" accept="image/*" onchange="handleImageUpload(this,'pan')" /><img id="prev-pan" class="preview-img" /></div>
@@ -640,12 +640,12 @@
       <div id="step-5" class="hidden">
         <h2 style="margin:0 0 4px; font-size:19px;" data-i18n="bank_title">Bank Account Details</h2>
         <label data-i18n="lbl_acc_name">Account Holder Name</label>
-        <input type="text" id="accName" placeholder="As per Bank Passbook" maxlength="100" />
+        <input type="text" id="accName" placeholder="As per Bank Passbook" maxlength="100" oninput="persistCurrentDraft()" />
         <label data-i18n="lbl_acc_no">Bank Account Number</label>
-        <input type="text" id="accNo" placeholder="Enter Account Number" maxlength="25" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+        <input type="text" id="accNo" placeholder="Enter Account Number" maxlength="25" oninput="this.value=this.value.replace(/[^0-9]/g,''); persistCurrentDraft();" />
         <div class="row">
-          <div><label data-i18n="lbl_ifsc">IFSC Code</label><input type="text" id="ifsc" placeholder="SBIN0001234" maxlength="11" style="text-transform:uppercase;" /></div>
-          <div><label data-i18n="lbl_bank">Bank Name</label><input type="text" id="bankName" placeholder="SBI / HDFC" maxlength="80" /></div>
+          <div><label data-i18n="lbl_ifsc">IFSC Code</label><input type="text" id="ifsc" placeholder="SBIN0001234" maxlength="11" style="text-transform:uppercase;" oninput="persistCurrentDraft()" /></div>
+          <div><label data-i18n="lbl_bank">Bank Name</label><input type="text" id="bankName" placeholder="SBI / HDFC" maxlength="80" oninput="persistCurrentDraft()" /></div>
         </div>
         <div class="upload-box"><label style="margin:0;" data-i18n="doc_bank">3. Bank Passbook / Cheque</label><input type="file" accept="image/*" onchange="handleImageUpload(this,'bank')" /><img id="prev-bank" class="preview-img" /></div>
         <button class="btn-primary" id="submit-btn" onclick="submitFullApplication()" data-i18n="btn_submit_app">Submit LSP Application ✓</button>
@@ -756,13 +756,13 @@
       nl_home: "Home", nl_loans: "Loans", nl_credit: "Credit Score", nl_profile: "Profile",
       faqs: [
         ["1. How does the Kanha Kredit LSP process work?", "Kanha Kredit (Kanha Yujalash Pvt. Ltd.) onboards your application as an LSP and routes eligible applications to regulated partner banks/NBFCs for credit decision and disbursal."],
-        ["2. How long does LSP & partner verification take?", "Once your application, KYC details, and bank details are submitted with RBI consent, verification and partner routing progress are updated in your tracker."],
-        ["3. What documents are required to apply?", "PAN details, Aadhaar last 4 digits, current address, a live selfie, PAN card photo, and bank passbook or cancelled cheque proof."],
+        ["2. Can I apply for the same loan type twice at once?", "No. Only one active or non-rejected application is permitted per loan product at a time."],
+        ["3. What if I go back or leave mid-way while filling a loan?", "Your entered step and details are saved as a draft for that loan product so you can resume right from where you left off."],
         ["4. How are EMI and Processing Fee calculated?", "Monthly EMI is calculated at 18% p.a. reducing balance over your selected tenure, with an indicative processing fee of 2% + GST."],
         ["5. Can I pay EMI via UPI (GPay, PhonePe, Paytm)?", "Yes, UPI EMI payment and Auto-Debit are supported once a loan is sanctioned and disbursed by the lending partner."],
         ["6. Why does Loan Overview show '--' before approval?", "Active loan details such as Loan ID and EMI schedule appear only once a loan is approved or disbursed."],
         ["7. Why does Credit Score show '--'?", "Your credit score is shown only after a verified credit bureau check is completed on your application."],
-        ["8. Can I submit multiple active applications on the same verified account?", "No. Only one active or non-rejected application is permitted per verified account at a time."],
+        ["8. What documents are required to apply?", "PAN details, Aadhaar last 4 digits, current address, a live selfie, PAN card photo, and bank passbook or cancelled cheque proof."],
         ["9. How does Refer & Earn work?", "Share your unique referral code from the Refer & Earn screen; your friend can enter it during loan application."],
         ["10. How can I contact customer support?", "Email Kanha Yujalash Pvt. Ltd. support at kanhayujalash@gmail.com with your LSP reference ID."]
       ]
@@ -815,13 +815,13 @@
       nl_home: "होम", nl_loans: "लोन", nl_credit: "क्रेडिट स्कोर", nl_profile: "प्रोफ़ाइल",
       faqs: [
         ["1. कान्हा क्रेडिट की LSP प्रक्रिया कैसे काम करती है?", "कान्हा क्रेडिट (कान्हा युजलाश प्रा. लि.) LSP के रूप में आपका आवेदन लेता है और क्रेडिट निर्णय व वितरण के लिए पार्टनर बैंक/NBFC तक भेजता है।"],
-        ["2. LSP और पार्टनर सत्यापन में कितना समय लगता है?", "RBI सहमति के साथ आवेदन, KYC और बैंक विवरण जमा होने के बाद सत्यापन और पार्टनर प्रक्रिया ट्रैकर में दिखती है।"],
-        ["3. आवेदन के लिए कौन से दस्तावेज़ चाहिए?", "PAN विवरण, आधार के अंतिम 4 अंक, वर्तमान पता, लाइव सेल्फी, PAN कार्ड फ़ोटो और बैंक पासबुक या कैंसिल चेक।"],
+        ["2. क्या एक ही लोन प्रकार के लिए एक साथ दो सक्रिय आवेदन हो सकते हैं?", "नहीं। एक समय में हर लोन प्रकार के लिए केवल एक सक्रिय या अस्वीकृत न हुआ आवेदन मान्य है।"],
+        ["3. लोन भरते समय बैक जाने या बीच में छोड़ने पर क्या होता है?", "आपका भरा हुआ स्टेप और विवरण उस लोन प्रकार के ड्राफ्ट में सुरक्षित रहता है ताकि आप वहीं से आगे बढ़ सकें।"],
         ["4. EMI और प्रोसेसिंग शुल्क कैसे तय होता है?", "मासिक EMI 18% वार्षिक घटती दर पर अवधि के अनुसार बनती है, और अनुमानित प्रोसेसिंग शुल्क 2% + GST है।"],
         ["5. क्या UPI (GPay, PhonePe, Paytm) से EMI दे सकते हैं?", "हां, लोन स्वीकृत और वितरित होने के बाद UPI EMI भुगतान और ऑटो-डेबिट उपलब्ध है।"],
         ["6. स्वीकृति से पहले लोन ओवरव्यू में '--' क्यों दिखता है?", "सक्रिय लोन विवरण और EMI शेड्यूल लोन स्वीकृत या वितरित होने के बाद ही दिखता है।"],
         ["7. क्रेडिट स्कोर में '--' क्यों दिखता है?", "सत्यापित क्रेडिट ब्यूरो जांच पूरी होने के बाद ही आपका स्कोर दिखाया जाता है।"],
-        ["8. क्या एक ही सत्यापित खाते पर एक से अधिक सक्रिय आवेदन हो सकते हैं?", "नहीं। एक समय में एक सत्यापित खाते पर केवल एक सक्रिय या अस्वीकृत न हुआ आवेदन मान्य है।"],
+        ["8. आवेदन के लिए कौन से दस्तावेज़ चाहिए?", "PAN विवरण, आधार के अंतिम 4 अंक, वर्तमान पता, लाइव सेल्फी, PAN कार्ड फ़ोटो और बैंक पासबुक या कैंसिल चेक।"],
         ["9. रेफर और कमाएं कैसे काम करता है?", "रेफर सेक्शन से अपना कोड साझा करें; आपका दोस्त आवेदन के समय वह कोड दर्ज कर सकता है।"],
         ["10. ग्राहक सहायता से कैसे संपर्क करें?", "अपने LSP रेफरेंस ID के साथ kanhayujalash@gmail.com पर कान्हा युजलाश प्रा. लि. से संपर्क करें।"]
       ]
@@ -831,8 +831,10 @@
   let currentLang = "en";
   let selectedLoanProduct = "Instant Personal Loan";
   let uploadedDocs = { selfie: "", pan: "", bank: "" };
+  let userLeadsList = [];
   let currentTrackedLead = null;
   let currentLspRefId = "";
+  let currentWizardStep = 2;
   let pendingOtpPhone = "";
   let otpConfirmationResult = null;
   let phoneRecaptchaVerifier = null;
@@ -857,6 +859,152 @@
     return (auth && auth.currentUser && auth.currentUser.uid)
       || (activeSession && activeSession.uid)
       || "";
+  }
+
+  function getDraftStorageKey(productType = selectedLoanProduct) {
+    const uid = getCurrentAuthUid() || "guest";
+    const slug = String(productType || "loan").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    return `kk_loan_draft_v1_${uid}_${slug}`;
+  }
+
+  function persistCurrentDraft(forcedStep = currentWizardStep) {
+    if (!activeSession) return;
+    if (document.getElementById("wizard-view").classList.contains("hidden")) return;
+    if (forcedStep === 6) return;
+
+    const draftObj = {
+      step: Math.min(Math.max(Number(forcedStep || 2), 2), 5),
+      lspRefId: currentLspRefId || ("KKLSP-" + Date.now().toString().slice(-6)),
+      fullName: document.getElementById("fullName").value,
+      custPhone: document.getElementById("custPhone").value,
+      dob: document.getElementById("dob").value,
+      gender: document.getElementById("gender").value,
+      pan: document.getElementById("pan").value,
+      pincode: document.getElementById("pincode").value,
+      empType: document.getElementById("empType").value,
+      income: document.getElementById("income").value,
+      appliedRefCode: document.getElementById("appliedRefCode").value,
+      rbiConsent: document.getElementById("rbiConsent").checked,
+      maxEligible: Number(document.getElementById("loan-slider").max || 100000),
+      loanAmount: Number(document.getElementById("loan-slider").value || 50000),
+      tenure: Number(document.getElementById("tenure-slider").value || 12),
+      aadhaarLast4: document.getElementById("aadhaarLast4").value,
+      address: document.getElementById("address").value,
+      city: document.getElementById("city").value,
+      state: document.getElementById("state").value,
+      accName: document.getElementById("accName").value,
+      accNo: document.getElementById("accNo").value,
+      ifsc: document.getElementById("ifsc").value,
+      bankName: document.getElementById("bankName").value,
+      uploadedDocs: { ...uploadedDocs },
+      updatedAt: Date.now()
+    };
+
+    try {
+      localStorage.setItem(getDraftStorageKey(selectedLoanProduct), JSON.stringify(draftObj));
+    } catch (_e) {}
+  }
+
+  function loadDraftForProduct(productType) {
+    try {
+      const raw = localStorage.getItem(getDraftStorageKey(productType));
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  function clearDraftForProduct(productType = selectedLoanProduct) {
+    try {
+      localStorage.removeItem(getDraftStorageKey(productType));
+    } catch (_e) {}
+  }
+
+  function applyDraftToForm(draft, productType) {
+    const tenDigits = activeSession ? activeSession.phone.replace("+91", "").slice(-10) : "";
+    uploadedDocs = { selfie: "", pan: "", bank: "" };
+    ["selfie", "pan", "bank"].forEach((k) => {
+      const imgEl = document.getElementById("prev-" + k);
+      if (imgEl) {
+        imgEl.src = "";
+        imgEl.style.display = "none";
+      }
+    });
+
+    if (!draft) {
+      currentLspRefId = "KKLSP-" + Date.now().toString().slice(-6);
+      document.getElementById("fullName").value = "";
+      document.getElementById("custPhone").value = tenDigits;
+      document.getElementById("dob").value = "";
+      document.getElementById("gender").value = "Male";
+      document.getElementById("pan").value = "";
+      document.getElementById("pincode").value = "";
+      document.getElementById("empType").value = (productType === "Business Booster Loan") ? "Self-Employed" : "Salaried";
+      document.getElementById("income").value = "";
+      document.getElementById("appliedRefCode").value = "";
+      document.getElementById("rbiConsent").checked = false;
+      document.getElementById("aadhaarLast4").value = "";
+      document.getElementById("address").value = "";
+      document.getElementById("city").value = "";
+      document.getElementById("state").value = "";
+      document.getElementById("accName").value = "";
+      document.getElementById("accNo").value = "";
+      document.getElementById("ifsc").value = "";
+      document.getElementById("bankName").value = "";
+      return 2;
+    }
+
+    currentLspRefId = draft.lspRefId || ("KKLSP-" + Date.now().toString().slice(-6));
+    document.getElementById("fullName").value = draft.fullName || "";
+    document.getElementById("custPhone").value = draft.custPhone || tenDigits;
+    document.getElementById("dob").value = draft.dob || "";
+    document.getElementById("gender").value = draft.gender || "Male";
+    document.getElementById("pan").value = draft.pan || "";
+    document.getElementById("pincode").value = draft.pincode || "";
+    document.getElementById("empType").value = draft.empType || ((productType === "Business Booster Loan") ? "Self-Employed" : "Salaried");
+    document.getElementById("income").value = draft.income || "";
+    document.getElementById("appliedRefCode").value = draft.appliedRefCode || "";
+    document.getElementById("rbiConsent").checked = Boolean(draft.rbiConsent);
+
+    const maxElig = Number(draft.maxEligible || 100000);
+    document.getElementById("max-eligible-display").innerText = "₹" + maxElig.toLocaleString("en-IN");
+    const amtSlider = document.getElementById("loan-slider");
+    amtSlider.max = maxElig;
+    amtSlider.value = Math.min(Number(draft.loanAmount || 50000), maxElig);
+    document.getElementById("tenure-slider").value = Number(draft.tenure || 12);
+    calculateEMI();
+
+    document.getElementById("aadhaarLast4").value = draft.aadhaarLast4 || "";
+    document.getElementById("address").value = draft.address || "";
+    document.getElementById("city").value = draft.city || "";
+    document.getElementById("state").value = draft.state || "";
+
+    document.getElementById("accName").value = draft.accName || "";
+    document.getElementById("accNo").value = draft.accNo || "";
+    document.getElementById("ifsc").value = draft.ifsc || "";
+    document.getElementById("bankName").value = draft.bankName || "";
+
+    if (draft.uploadedDocs) {
+      ["selfie", "pan", "bank"].forEach((k) => {
+        if (draft.uploadedDocs[k]) {
+          uploadedDocs[k] = draft.uploadedDocs[k];
+          const prev = document.getElementById("prev-" + k);
+          if (prev) {
+            prev.src = draft.uploadedDocs[k];
+            prev.style.display = "block";
+          }
+        }
+      });
+    }
+
+    return Math.min(Math.max(Number(draft.step || 2), 2), 5);
+  }
+
+  function hasActiveLoanForProduct(productType) {
+    return userLeadsList.some(
+      (l) => (l.loanProduct || "Instant Personal Loan") === productType && l.status !== "Rejected"
+    );
   }
 
   function detectLeadSource(referredCode) {
@@ -889,6 +1037,7 @@
     }
 
     return {
+      source: leadSource,
       leadSource,
       sourceChannel,
       utmSource,
@@ -922,6 +1071,7 @@
     activeSession = null;
     pendingOtpPhone = "";
     otpConfirmationResult = null;
+    userLeadsList = [];
     if (leadsUnsub) {
       try { leadsUnsub(); } catch (_e) {}
       leadsUnsub = null;
@@ -1160,6 +1310,7 @@
   }
 
   function logout() {
+    persistCurrentDraft();
     clearStoredSession();
     currentTrackedLead = null;
     if (auth) auth.signOut().catch(() => {});
@@ -1184,6 +1335,7 @@
   function showLogin() { hideAllScreens(); document.getElementById('login-view').classList.remove('hidden'); }
 
   function goHome() {
+    persistCurrentDraft();
     if (!activeSession) return showLogin();
     hideAllScreens();
     document.getElementById('home-view').classList.remove('hidden');
@@ -1192,31 +1344,38 @@
   }
 
   function openLoansTab() {
+    persistCurrentDraft();
     if (!activeSession) return showLogin();
     hideAllScreens(); document.getElementById('loans-tab-view').classList.remove('hidden'); document.getElementById('nav-loans').classList.add('active');
   }
   function openCreditTab() {
+    persistCurrentDraft();
     if (!activeSession) return showLogin();
     hideAllScreens(); document.getElementById('credit-tab-view').classList.remove('hidden'); document.getElementById('nav-credit').classList.add('active');
   }
   function openProfileTab() {
+    persistCurrentDraft();
     if (!activeSession) return showLogin();
     hideAllScreens(); document.getElementById('profile-tab-view').classList.remove('hidden'); document.getElementById('nav-profile').classList.add('active');
   }
   function openReferralTab() {
+    persistCurrentDraft();
     if (!activeSession) return showLogin();
     hideAllScreens(); document.getElementById('referral-tab-view').classList.remove('hidden');
   }
   function openHelpTab() {
+    persistCurrentDraft();
     if (!activeSession) return showLogin();
     hideAllScreens(); document.getElementById('help-tab-view').classList.remove('hidden');
   }
   function openAboutTab() {
+    persistCurrentDraft();
     if (!activeSession) return showLogin();
     hideAllScreens(); document.getElementById('about-tab-view').classList.remove('hidden');
   }
 
   function openOverviewTab() {
+    persistCurrentDraft();
     if (!activeSession) return showLogin();
     hideAllScreens();
     document.getElementById('overview-tab-view').classList.remove('hidden');
@@ -1263,13 +1422,32 @@
   function startLoanFlow(productType) {
     if (!activeSession) return showLogin();
     selectedLoanProduct = productType;
-    currentLspRefId = "KKLSP-" + Date.now().toString().slice(-6);
+
+    const existingSameType = userLeadsList.find(
+      (l) => (l.loanProduct || "Instant Personal Loan") === productType && l.status !== "Rejected"
+    );
+    if (existingSameType) {
+      clearDraftForProduct(productType);
+      renderTracker(existingSameType);
+      showStep(6);
+      return showMsg(currentLang === "hi"
+        ? `${productType} के लिए आपका आवेदन पहले से मौजूद है — एक समय में एक ही सक्रिय आवेदन मान्य है।`
+        : `You already have an active application for ${productType} — only one active application per loan type is allowed.`, true);
+    }
+
     const dict = I18N[currentLang] || I18N.en;
     const localizedProduct = productType === "Business Booster Loan" ? dict.prod_bl : dict.prod_pl;
     document.getElementById('wiz-title').innerText = localizedProduct;
-    document.getElementById('empType').value = (productType === "Business Booster Loan") ? "Self-Employed" : "Salaried";
-    document.getElementById('custPhone').value = activeSession.phone.replace("+91", "").slice(-10);
-    showStep(2);
+
+    const draft = loadDraftForProduct(productType);
+    const resumeStep = applyDraftToForm(draft, productType);
+    showStep(resumeStep);
+
+    if (draft && resumeStep > 2) {
+      showMsg(currentLang === "hi"
+        ? `आपने ${localizedProduct} का फॉर्म जहाँ छोड़ा था, वहीं से आगे बढ़ें।`
+        : `Resumed ${localizedProduct} right where you left off.`);
+    }
   }
 
   function openTracker() {
@@ -1282,11 +1460,15 @@
     hideAllScreens();
     document.getElementById('wizard-view').classList.remove('hidden');
     document.getElementById('step-' + n).classList.remove('hidden');
+    currentWizardStep = n;
     for (let i = 2; i <= 6; i++) {
       const dot = document.getElementById('dot-' + i);
       dot.classList.remove('active', 'done');
       if (i < n) dot.classList.add('done');
       else if (i === n) dot.classList.add('active');
+    }
+    if (n >= 2 && n <= 5) {
+      persistCurrentDraft(n);
     }
   }
 
@@ -1310,6 +1492,7 @@
         const prev = document.getElementById('prev-' + docKey);
         prev.src = compressed;
         prev.style.display = 'block';
+        persistCurrentDraft();
       };
       img.src = e.target.result;
     };
@@ -1329,6 +1512,7 @@
         const arr = [];
         snap.forEach(d => arr.push(d.data()));
         arr.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        userLeadsList = arr;
         currentTrackedLead = arr[0];
         if (currentTrackedLead.name) {
           const fn = currentTrackedLead.name.split(" ")[0];
@@ -1342,6 +1526,7 @@
         if (!document.getElementById('step-6').classList.contains('hidden')) renderTracker(currentTrackedLead);
         openOverviewTabIfVisible();
       } else {
+        userLeadsList = [];
         currentTrackedLead = null;
         setCreditScoreDisplay(null);
         resetOverviewDisplay();
@@ -1350,6 +1535,12 @@
   }
 
   function goToOffer() {
+    if (hasActiveLoanForProduct(selectedLoanProduct)) {
+      return showMsg(currentLang === "hi"
+        ? `${selectedLoanProduct} के लिए आपका आवेदन पहले से सक्रिय है।`
+        : `You already have an active application for ${selectedLoanProduct}.`, true);
+    }
+
     const name = sanitizeText(document.getElementById('fullName').value, 100);
     const phone = document.getElementById('custPhone').value.trim();
     const pan = sanitizeText(document.getElementById('pan').value, 10).toUpperCase();
@@ -1384,10 +1575,12 @@
     if (!db || !currentUid) return proceedOffer();
 
     db.collection("leads").where("uid", "==", currentUid).get().then((snap) => {
-      if (snap.docs.some(d => d.data().status !== "Rejected")) {
+      const docs = snap.docs.map((d) => d.data());
+      userLeadsList = docs;
+      if (docs.some((d) => (d.loanProduct || "Instant Personal Loan") === selectedLoanProduct && d.status !== "Rejected")) {
         return showMsg(currentLang === "hi"
-          ? "इस सत्यापित खाते पर पहले से एक सक्रिय आवेदन मौजूद है।"
-          : "An active application already exists for this verified account.", true);
+          ? `${selectedLoanProduct} के लिए आपका आवेदन पहले से मौजूद है।`
+          : `You already have an application for ${selectedLoanProduct}.`, true);
       }
       proceedOffer();
     }).catch((err) => {
@@ -1414,12 +1607,20 @@
     if (!/^\d{4}$/.test(aadhaar)) return showMsg(currentLang === "hi" ? "कृपया आधार के अंतिम 4 अंक दर्ज करें।" : "Please enter the last 4 digits of your Aadhaar.", true);
     if (!addr) return showMsg(currentLang === "hi" ? "कृपया वर्तमान पता दर्ज करें।" : "Please enter your current address.", true);
     if (!uploadedDocs.selfie || !uploadedDocs.pan) return showMsg(currentLang === "hi" ? "कृपया लाइव सेल्फी और PAN कार्ड फ़ोटो अपलोड करें।" : "Please upload both Live Selfie and PAN Card photo.", true);
-    document.getElementById('accName').value = sanitizeText(document.getElementById('fullName').value, 100);
+    if (!document.getElementById('accName').value.trim()) {
+      document.getElementById('accName').value = sanitizeText(document.getElementById('fullName').value, 100);
+    }
     showStep(5);
   }
 
   function submitFullApplication() {
     if (!activeSession) return showLogin();
+    if (hasActiveLoanForProduct(selectedLoanProduct)) {
+      return showMsg(currentLang === "hi"
+        ? `${selectedLoanProduct} के लिए आपका आवेदन पहले से सक्रिय है।`
+        : `You already have an active application for ${selectedLoanProduct}.`, true);
+    }
+
     const accNo = document.getElementById('accNo').value.trim();
     const ifsc = sanitizeText(document.getElementById('ifsc').value, 11).toUpperCase();
     if (!/^\d{6,25}$/.test(accNo) || !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc)) {
@@ -1481,6 +1682,8 @@
     const finishSuccess = () => {
       btn.disabled = false;
       applyLanguage();
+      clearDraftForProduct(selectedLoanProduct);
+      userLeadsList = [leadData, ...userLeadsList];
       currentTrackedLead = leadData;
       renderTracker(leadData);
       showStep(6);
@@ -1492,10 +1695,14 @@
     if (!db) return finishSuccess();
 
     db.collection("leads").where("uid", "==", uid).get().then((snap) => {
-      if (snap.docs.some(d => d.data().status !== "Rejected")) {
+      const docs = snap.docs.map((d) => d.data());
+      userLeadsList = docs;
+      if (docs.some((d) => (d.loanProduct || "Instant Personal Loan") === selectedLoanProduct && d.status !== "Rejected")) {
         btn.disabled = false;
         applyLanguage();
-        return showMsg(currentLang === "hi" ? "इस खाते पर पहले से सक्रिय आवेदन मौजूद है।" : "An active application already exists for this account.", true);
+        return showMsg(currentLang === "hi"
+          ? `${selectedLoanProduct} के लिए आवेदन पहले से मौजूद है।`
+          : `An active application for ${selectedLoanProduct} already exists.`, true);
       }
       const ts = firebase.firestore.FieldValue.serverTimestamp();
       Promise.all([
@@ -1551,6 +1758,8 @@
     w.document.write(`<html><body><h2>KANHA KREDIT (LSP) - LOAN STATEMENT</h2><p>LSP Ref: ${escapeHTML(l.lspRefId || '--')} | Partner RE: ${escapeHTML(l.partnerRE || 'Unassigned')} | Name: ${escapeHTML(l.name || '')} | Amount: ₹${P.toLocaleString('en-IN')} | EMI: ₹${emi.toLocaleString('en-IN')} | PF: ₹${pf.toLocaleString('en-IN')}</p><script>window.onload = function(){ window.print(); }<\/script></body></html>`);
     w.document.close();
   }
+
+  window.addEventListener("beforeunload", () => persistCurrentDraft());
 
   activeSession = loadStoredSession();
   applyLanguage();
