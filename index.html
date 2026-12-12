@@ -571,7 +571,7 @@
       <div id="step-2">
         <h2 id="wiz-title" style="margin:0 0 4px; font-size:19px;">Instant Personal Loan</h2>
         <label data-i18n="lbl_fullname">Full Name (As per PAN)</label>
-        <input type="text" id="fullName" placeholder="Rahul Sharma" />
+        <input type="text" id="fullName" placeholder="Rahul Sharma" maxlength="100" />
         <label data-i18n="lbl_mobile_unique">Mobile Number (10 Digits — Unique)</label>
         <input type="tel" id="custPhone" placeholder="9876543210" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
         <div class="row">
@@ -584,10 +584,10 @@
         </div>
         <div class="row">
           <div><label data-i18n="lbl_emp">Employment Type</label><select id="empType"><option value="Salaried">Salaried</option><option value="Self-Employed">Self-Employed</option></select></div>
-          <div><label data-i18n="lbl_income">Monthly Income (₹)</label><input type="number" id="income" placeholder="25000" /></div>
+          <div><label data-i18n="lbl_income">Monthly Income (₹)</label><input type="number" id="income" placeholder="25000" min="1000" max="10000000" /></div>
         </div>
         <label data-i18n="lbl_ref_opt">Referral Code (Optional)</label>
-        <input type="text" id="appliedRefCode" placeholder="KK-1234" style="text-transform:uppercase;" />
+        <input type="text" id="appliedRefCode" placeholder="KK-1234" maxlength="20" style="text-transform:uppercase;" />
         <div class="consent">
           <input type="checkbox" id="rbiConsent" />
           <span data-i18n="consent_txt">I provide RBI LSP consent to share my application details with regulated lending partners (Banks/NBFCs) and accept Privacy Policy, KFS &amp; Terms.</span>
@@ -626,10 +626,10 @@
         <label data-i18n="lbl_aadhaar4">Aadhaar Last 4 Digits</label>
         <input type="text" id="aadhaarLast4" placeholder="4829" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
         <label data-i18n="lbl_addr">Current Address</label>
-        <input type="text" id="address" placeholder="House No, Street, Area" />
+        <input type="text" id="address" placeholder="House No, Street, Area" maxlength="250" />
         <div class="row">
-          <div><label data-i18n="lbl_city">City</label><input type="text" id="city" placeholder="Rajnandgaon" /></div>
-          <div><label data-i18n="lbl_state">State</label><input type="text" id="state" placeholder="Chhattisgarh" /></div>
+          <div><label data-i18n="lbl_city">City</label><input type="text" id="city" placeholder="Rajnandgaon" maxlength="60" /></div>
+          <div><label data-i18n="lbl_state">State</label><input type="text" id="state" placeholder="Chhattisgarh" maxlength="60" /></div>
         </div>
         <div class="upload-box"><label style="margin:0;" data-i18n="doc_selfie">1. Live Selfie Photo</label><input type="file" accept="image/*" capture="user" onchange="handleImageUpload(this,'selfie')" /><img id="prev-selfie" class="preview-img" /></div>
         <div class="upload-box"><label style="margin:0;" data-i18n="doc_pan">2. PAN Card Photo</label><input type="file" accept="image/*" onchange="handleImageUpload(this,'pan')" /><img id="prev-pan" class="preview-img" /></div>
@@ -640,12 +640,12 @@
       <div id="step-5" class="hidden">
         <h2 style="margin:0 0 4px; font-size:19px;" data-i18n="bank_title">Bank Account Details</h2>
         <label data-i18n="lbl_acc_name">Account Holder Name</label>
-        <input type="text" id="accName" placeholder="As per Bank Passbook" />
+        <input type="text" id="accName" placeholder="As per Bank Passbook" maxlength="100" />
         <label data-i18n="lbl_acc_no">Bank Account Number</label>
-        <input type="number" id="accNo" placeholder="Enter Account Number" />
+        <input type="text" id="accNo" placeholder="Enter Account Number" maxlength="25" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
         <div class="row">
           <div><label data-i18n="lbl_ifsc">IFSC Code</label><input type="text" id="ifsc" placeholder="SBIN0001234" maxlength="11" style="text-transform:uppercase;" /></div>
-          <div><label data-i18n="lbl_bank">Bank Name</label><input type="text" id="bankName" placeholder="SBI / HDFC" /></div>
+          <div><label data-i18n="lbl_bank">Bank Name</label><input type="text" id="bankName" placeholder="SBI / HDFC" maxlength="80" /></div>
         </div>
         <div class="upload-box"><label style="margin:0;" data-i18n="doc_bank">3. Bank Passbook / Cheque</label><input type="file" accept="image/*" onchange="handleImageUpload(this,'bank')" /><img id="prev-bank" class="preview-img" /></div>
         <button class="btn-primary" id="submit-btn" onclick="submitFullApplication()" data-i18n="btn_submit_app">Submit LSP Application ✓</button>
@@ -849,6 +849,10 @@
       .replace(/'/g, "&#39;");
   }
 
+  function sanitizeText(str, maxLen = 120) {
+    return String(str ?? "").replace(/[<>]/g, "").trim().slice(0, maxLen);
+  }
+
   function getCurrentAuthUid() {
     return (auth && auth.currentUser && auth.currentUser.uid)
       || (activeSession && activeSession.uid)
@@ -857,11 +861,11 @@
 
   function detectLeadSource(referredCode) {
     const params = new URLSearchParams(window.location.search || "");
-    const utmSource = (params.get("utm_source") || "").trim().toLowerCase();
-    const utmMedium = (params.get("utm_medium") || "").trim().toLowerCase();
-    const utmCampaign = (params.get("utm_campaign") || "").trim();
-    const refParam = (params.get("ref") || "").trim().toUpperCase();
-    const cleanRef = String(referredCode || refParam || "").trim().toUpperCase();
+    const utmSource = sanitizeText(params.get("utm_source") || "", 40).toLowerCase();
+    const utmMedium = sanitizeText(params.get("utm_medium") || "", 40).toLowerCase();
+    const utmCampaign = sanitizeText(params.get("utm_campaign") || "", 60);
+    const refParam = sanitizeText(params.get("ref") || "", 24).toUpperCase();
+    const cleanRef = sanitizeText(referredCode || refParam || "", 24).toUpperCase();
 
     let leadSource = "App Organic";
     let sourceChannel = "Kanha Kredit App";
@@ -887,8 +891,8 @@
     return {
       leadSource,
       sourceChannel,
-      utmSource: params.get("utm_source") || "",
-      utmMedium: params.get("utm_medium") || "",
+      utmSource,
+      utmMedium,
       utmCampaign,
       referredByCode: cleanRef
     };
@@ -1289,6 +1293,9 @@
   function handleImageUpload(input, docKey) {
     const file = input.files[0];
     if (!file) return;
+    if (!file.type || !file.type.startsWith("image/")) {
+      return showMsg(currentLang === "hi" ? "कृपया केवल मान्य इमेज फ़ाइल चुनें।" : "Please select a valid image file.", true);
+    }
     const reader = new FileReader();
     reader.onload = function(e) {
       const img = new Image();
@@ -1343,16 +1350,16 @@
   }
 
   function goToOffer() {
-    const name = document.getElementById('fullName').value.trim();
+    const name = sanitizeText(document.getElementById('fullName').value, 100);
     const phone = document.getElementById('custPhone').value.trim();
-    const pan = document.getElementById('pan').value.trim().toUpperCase();
+    const pan = sanitizeText(document.getElementById('pan').value, 10).toUpperCase();
     const income = Number(document.getElementById('income').value);
     const consent = document.getElementById('rbiConsent').checked;
 
-    if (!name || phone.length !== 10 || !pan || !income) {
+    if (!name || !/^\d{10}$/.test(phone) || !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan) || !income || income < 1000) {
       return showMsg(currentLang === "hi"
-        ? "कृपया नाम, 10 अंकों का मोबाइल नंबर, PAN और मासिक आय भरें।"
-        : "Please fill Name, 10-digit Mobile, PAN, and Monthly Income.", true);
+        ? "कृपया सही नाम, 10 अंकों का मोबाइल नंबर, मान्य PAN और मासिक आय भरें।"
+        : "Please enter valid Name, 10-digit Mobile, PAN, and Monthly Income.", true);
     }
     if (!consent) {
       return showMsg(currentLang === "hi"
@@ -1403,19 +1410,21 @@
 
   function goToBank() {
     const aadhaar = document.getElementById('aadhaarLast4').value.trim();
-    const addr = document.getElementById('address').value.trim();
-    if (aadhaar.length !== 4) return showMsg(currentLang === "hi" ? "कृपया आधार के अंतिम 4 अंक दर्ज करें।" : "Please enter the last 4 digits of your Aadhaar.", true);
+    const addr = sanitizeText(document.getElementById('address').value, 250);
+    if (!/^\d{4}$/.test(aadhaar)) return showMsg(currentLang === "hi" ? "कृपया आधार के अंतिम 4 अंक दर्ज करें।" : "Please enter the last 4 digits of your Aadhaar.", true);
     if (!addr) return showMsg(currentLang === "hi" ? "कृपया वर्तमान पता दर्ज करें।" : "Please enter your current address.", true);
     if (!uploadedDocs.selfie || !uploadedDocs.pan) return showMsg(currentLang === "hi" ? "कृपया लाइव सेल्फी और PAN कार्ड फ़ोटो अपलोड करें।" : "Please upload both Live Selfie and PAN Card photo.", true);
-    document.getElementById('accName').value = document.getElementById('fullName').value.trim();
+    document.getElementById('accName').value = sanitizeText(document.getElementById('fullName').value, 100);
     showStep(5);
   }
 
   function submitFullApplication() {
     if (!activeSession) return showLogin();
     const accNo = document.getElementById('accNo').value.trim();
-    const ifsc = document.getElementById('ifsc').value.trim().toUpperCase();
-    if (!accNo || !ifsc) return showMsg(currentLang === "hi" ? "कृपया बैंक खाता संख्या और IFSC कोड दर्ज करें।" : "Please enter Bank Account Number and IFSC Code.", true);
+    const ifsc = sanitizeText(document.getElementById('ifsc').value, 11).toUpperCase();
+    if (!/^\d{6,25}$/.test(accNo) || !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc)) {
+      return showMsg(currentLang === "hi" ? "कृपया मान्य बैंक खाता संख्या और IFSC कोड दर्ज करें।" : "Please enter a valid Bank Account Number and IFSC Code.", true);
+    }
     if (!uploadedDocs.bank) return showMsg(currentLang === "hi" ? "कृपया बैंक पासबुक या कैंसिल चेक फ़ोटो अपलोड करें।" : "Please upload your Bank Passbook or Cancelled Cheque photo.", true);
 
     const btn = document.getElementById('submit-btn');
@@ -1426,7 +1435,7 @@
     const amount = Number(document.getElementById('loan-slider').value);
     const tenure = Number(document.getElementById('tenure-slider').value);
     const lspRefId = currentLspRefId || ("KKLSP-" + Date.now().toString().slice(-6));
-    const refUsed = document.getElementById('appliedRefCode').value.trim().toUpperCase();
+    const refUsed = sanitizeText(document.getElementById('appliedRefCode').value, 24).toUpperCase();
     const uid = getCurrentAuthUid() || activeSession.uid;
     const sourceMeta = detectLeadSource(refUsed);
 
@@ -1445,20 +1454,20 @@
       uid,
       email: "",
       phone: phoneVal,
-      name: document.getElementById('fullName').value.trim(),
-      dob: document.getElementById('dob').value,
-      gender: document.getElementById('gender').value,
-      pan: document.getElementById('pan').value.trim().toUpperCase(),
-      pincode: document.getElementById('pincode').value.trim(),
-      empType: document.getElementById('empType').value,
+      name: sanitizeText(document.getElementById('fullName').value, 100),
+      dob: sanitizeText(document.getElementById('dob').value, 20),
+      gender: sanitizeText(document.getElementById('gender').value, 20),
+      pan: sanitizeText(document.getElementById('pan').value, 10).toUpperCase(),
+      pincode: sanitizeText(document.getElementById('pincode').value, 6),
+      empType: sanitizeText(document.getElementById('empType').value, 30),
       monthlyIncome: Number(document.getElementById('income').value),
       amount,
       tenure,
       aadhaarLast4: document.getElementById('aadhaarLast4').value.trim(),
-      address: document.getElementById('address').value.trim(),
-      city: document.getElementById('city').value.trim(),
-      state: document.getElementById('state').value.trim(),
-      bankName: document.getElementById('bankName').value.trim(),
+      address: sanitizeText(document.getElementById('address').value, 250),
+      city: sanitizeText(document.getElementById('city').value, 60),
+      state: sanitizeText(document.getElementById('state').value, 60),
+      bankName: sanitizeText(document.getElementById('bankName').value, 80),
       accountNo: accNo,
       ifsc,
       docSelfie: uploadedDocs.selfie,
