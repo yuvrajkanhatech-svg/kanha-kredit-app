@@ -144,7 +144,6 @@
     <button type="button" class="tab-btn hidden" id="tab-btn-consents" onclick="switchTab('consents', this)">RBI Consents</button>
   </div>
 
-  <!-- ALL REPORTS & SALES -->
   <div id="sec-leads" class="card">
     <div id="super-charts" class="charts-row">
       <div class="chart-box">
@@ -211,7 +210,6 @@
     </table>
   </div>
 
-  <!-- OPERATIONS & CREDIT -->
   <div id="sec-ops" class="card hidden">
     <div class="toolbar">
       <div>
@@ -259,7 +257,6 @@
     </table>
   </div>
 
-  <!-- TECH & PRODUCT -->
   <div id="sec-tech" class="card hidden">
     <div class="toolbar">
       <div>
@@ -283,7 +280,6 @@
     </table>
   </div>
 
-  <!-- FINANCE & ACCOUNTS EOD -->
   <div id="sec-finance" class="card hidden">
     <div class="toolbar">
       <div>
@@ -358,7 +354,6 @@
     </table>
   </div>
 
-  <!-- ADMIN & HR -->
   <div id="sec-hr" class="card hidden">
     <div class="toolbar">
       <div>
@@ -410,7 +405,6 @@
     </table>
   </div>
 
-  <!-- TEAM HIERARCHY -->
   <div id="sec-team" class="card hidden">
     <h3 style="margin-top:0;">Team Hierarchy Roster (Super Admin → Head → Manager → TL → Staff)</h3>
     <table>
@@ -419,7 +413,6 @@
     </table>
   </div>
 
-  <!-- RBI CONSENTS -->
   <div id="sec-consents" class="card hidden">
     <h3 style="margin-top:0;">RBI Digital Lending Consent Logs</h3>
     <table>
@@ -429,7 +422,6 @@
   </div>
 </div>
 
-<!-- LEAD DETAILS MODAL -->
 <div id="lead-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeModal()">
   <div class="modal-box">
     <div class="modal-header">
@@ -440,7 +432,6 @@
   </div>
 </div>
 
-<!-- CHANGE DESIGNATION MODAL -->
 <div id="desig-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeDesigModal()">
   <div class="modal-box" style="max-width:440px;">
     <div class="modal-header">
@@ -468,7 +459,6 @@
   </div>
 </div>
 
-<!-- DEPARTMENT HEAD ISSUE MODAL -->
 <div id="dept-issue-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeDeptIssueModal()">
   <div class="modal-box" style="max-width:480px;">
     <div class="modal-header">
@@ -488,7 +478,6 @@
   </div>
 </div>
 
-<!-- TECH RESOLUTION / ESCALATION MODAL -->
 <div id="tech-issue-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeTechIssueModal()">
   <div class="modal-box" style="max-width:480px;">
     <div class="modal-header">
@@ -792,7 +781,7 @@
 
   function getLeadResourceCategory(lead) {
     const src = String(lead.source || lead.leadSource || lead.channel || lead.resource || "").toLowerCase();
-    if (src.includes("ad") || src.includes("meta") || src.includes("google") || src.includes("campaign") || lead.campaign) return "Ad / Campaign";
+    if (src.includes("ad") || src.includes("meta") || src.includes("google") || src.includes("campaign") || lead.campaign || lead.utmCampaign) return "Ad / Campaign";
     if (src.includes("web") || src.includes("website") || lead.website) return "Web";
     if (src.includes("ref") || src.includes("field") || lead.referredByCode) return "Referral / Field";
     return "App Organic";
@@ -802,6 +791,14 @@
     const cat = getLeadResourceCategory(lead);
     if (cat === "Referral / Field" && lead.referredByCode) return "Referral (" + lead.referredByCode + ")";
     return cat;
+  }
+
+  function getLeadSourceDetail(lead) {
+    const parts = [];
+    if (lead.sourceChannel) parts.push(lead.sourceChannel);
+    if (lead.utmCampaign) parts.push("Camp: " + lead.utmCampaign);
+    if (!parts.length && lead.channel) parts.push(lead.channel);
+    return parts.join(" • ");
   }
 
   function getLeadFormCompletionLabel(lead) {
@@ -1773,7 +1770,7 @@
       if (!isSuper && currentUser.department === "Sales" && l.department !== "Sales") return false;
       const resCat = getLeadResourceCategory(l);
       if (chosenResource && chosenResource !== "ALL" && resCat !== chosenResource) return false;
-      const srcFull = getLeadSourceLabel(l).toLowerCase();
+      const srcFull = (getLeadSourceLabel(l) + " " + getLeadSourceDetail(l)).toLowerCase();
       return (l.name || '').toLowerCase().includes(q)
         || (l.phone || '').toLowerCase().includes(q)
         || (l.lspRefId || '').toLowerCase().includes(q)
@@ -1790,11 +1787,12 @@
       const stage = l.approvalStage || "Staff";
       const amt = Number(l.amount || l.loanAmount || 0);
       const srcLabel = getLeadSourceLabel(l);
+      const srcDetail = getLeadSourceDetail(l);
       const formStatus = getLeadFormCompletionLabel(l);
       const autoStage = l.autoStage || computeAutoLspStage(l);
       const safeId = escapeJsAttr(l.id);
       const safeStage = escapeJsAttr(stage);
-      tbody.innerHTML += `<tr><td>${escapeHtml(dt)}</td><td><b>${escapeHtml(l.lspRefId || '-')}</b></td><td><b>${escapeHtml(l.name || '-')}</b></td><td>${escapeHtml(l.phone || '-')}</td><td><span class="dept-pill">${escapeHtml(srcLabel)}</span></td><td><small>${escapeHtml(formStatus)}</small></td><td>₹${amt.toLocaleString('en-IN')}</td><td><b>${escapeHtml(autoStage)}</b></td><td style="display:flex;gap:5px;"><button type="button" class="btn btn-amber" onclick="sendForApproval('leads','${safeId}','${safeStage}')">Send Up</button><button type="button" class="btn btn-navy" onclick="viewLead('${safeId}')">View</button></td></tr>`;
+      tbody.innerHTML += `<tr><td>${escapeHtml(dt)}</td><td><b>${escapeHtml(l.lspRefId || '-')}</b></td><td><b>${escapeHtml(l.name || '-')}</b></td><td>${escapeHtml(l.phone || '-')}</td><td><span class="dept-pill">${escapeHtml(srcLabel)}</span>${srcDetail ? `<br/><small style="color:#64748b;">${escapeHtml(srcDetail)}</small>` : ''}</td><td><small>${escapeHtml(formStatus)}</small></td><td>₹${amt.toLocaleString('en-IN')}</td><td><b>${escapeHtml(autoStage)}</b></td><td style="display:flex;gap:5px;"><button type="button" class="btn btn-amber" onclick="sendForApproval('leads','${safeId}','${safeStage}')">Send Up</button><button type="button" class="btn btn-navy" onclick="viewLead('${safeId}')">View</button></td></tr>`;
     });
   }
 
@@ -1972,6 +1970,7 @@
           <div><b>Account No:</b> ${escapeHtml(l.accountNo || '-')}</div>
           <div><b>Verified Credit Score:</b> ${escapeHtml(l.verifiedCreditScore || '--')}</div>
           <div><b>Lender Status (Synced):</b> ${escapeHtml(l.lenderStatus || 'Pending Lender Sync')}</div>
+          <div style="grid-column:1/-1;"><b>Resource / Source:</b> ${escapeHtml(getLeadSourceLabel(l))}${getLeadSourceDetail(l) ? ' (' + escapeHtml(getLeadSourceDetail(l)) + ')' : ''}</div>
         </div>
       </div>
       <div class="detail-section">
