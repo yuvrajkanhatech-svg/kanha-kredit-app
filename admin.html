@@ -503,6 +503,7 @@
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -516,9 +517,19 @@
     measurementId: "G-H0GH68M4WN"
   };
 
+  const RECAPTCHA_ENTERPRISE_SITE_KEY = "6LcjFUYuAAAAAO5pzoa6BZf_5gQY5cpEMZsbJ9tv";
+
   if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
   }
+
+  if (firebase.appCheck && RECAPTCHA_ENTERPRISE_SITE_KEY && !RECAPTCHA_ENTERPRISE_SITE_KEY.startsWith("PASTE_YOUR_")) {
+    firebase.appCheck().activate(
+      new firebase.appCheck.ReCaptchaEnterpriseProvider(RECAPTCHA_ENTERPRISE_SITE_KEY),
+      true
+    );
+  }
+
   const auth = firebase.auth();
   const db = firebase.firestore();
 
