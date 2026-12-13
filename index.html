@@ -684,6 +684,7 @@
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -697,10 +698,18 @@
     measurementId: "G-H0GH68M4WN"
   };
 
+  const RECAPTCHA_ENTERPRISE_SITE_KEY = "6LcjFUYuAAAAAO5pzoa6BZf_5gQY5cpEMZsbJ9tv";
+
   let auth = null;
   let db = null;
   try {
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    if (firebase.appCheck && RECAPTCHA_ENTERPRISE_SITE_KEY) {
+      firebase.appCheck().activate(
+        new firebase.appCheck.ReCaptchaEnterpriseProvider(RECAPTCHA_ENTERPRISE_SITE_KEY),
+        true
+      );
+    }
     auth = firebase.auth();
     db = firebase.firestore();
   } catch (_e) {}
@@ -791,7 +800,7 @@
       help_title: "सहायता और समर्थन — अक्सर पूछे जाने वाले प्रश्न",
       help_sub: "LSP प्रक्रिया, EMI, UPI, KYC और स्टेटमेंट से जुड़ी सभी जानकारी।",
       about_title: "कान्हा क्रेडिट के बारे में",
-      about_body: "<b>कंपनी:</b> कान्हा युजलाश प्रा. लि. (LSP)<br/><b>उद्यम पंजीकरण:</b> UDYAM-CG-15-0041488<br/><b>LSP प्रक्रिया:</b> कान्हा क्रेडिट एक लेंडिंग सर्विस प्रोवाइडर (LSP) के रूप में कार्य करता है; क्रेडिट जांच, स्वीकृति और वितरण RBI सहमति के साथ पार्टनर बैंक/NBFC द्वारा किए जाते हैं।",
+      about_body: "<b>कंपनी:</b> कान्हा युजलाश प्रा. लि. (LSP)<br/><b>उद्यम पंजीकरण:</b> UDYAM-CG-15-0041488<br/><b>LSP प्रक्रिया:</b> कान्हा क्रेडिट एक लेंडिंग सर्विस प्रोवाइडर (LSP) के रूप में कार्य करता है; क्रेडिट निर्णय, स्वीकृति और वितरण RBI सहमति के साथ पार्टनर बैंक/NBFC द्वारा किए जाते हैं।",
       avail_loans_title: "उपलब्ध लोन उत्पाद", btn_apply_now: "LSP से आवेदन करें →",
       prof_title: "मेरी प्रोफ़ाइल", lbl_name_short: "नाम:", lbl_contact: "संपर्क:",
       lbl_score_short: "क्रेडिट स्कोर:", lbl_ref_short: "रेफरल कोड:", logout_plain: "लॉगआउट",
